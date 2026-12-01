@@ -116,8 +116,8 @@ export const ProjectSchematic = ({
         </defs>
 
         <rect x='16' y='18' width='132' height='60' rx='2' className={styles.node} />
-        <text x='82' y='43' textAnchor='middle' className={styles.nodeTitle}>Win Launcher</text>
-        <text x='82' y='61' textAnchor='middle' className={styles.nodeSub}>Process Lifecycle</text>
+        <text x='82' y='43' textAnchor='middle' className={styles.nodeTitle}>WPF Desktop</text>
+        <text x='82' y='61' textAnchor='middle' className={styles.nodeSub}>.NET 10 · 6 Pages</text>
 
         <rect x='174' y='18' width='136' height='60' rx='2' className={styles.nodeAccent} />
         <text x='242' y='43' textAnchor='middle' className={styles.nodeTitle}>Ingest &amp; Chunk</text>
@@ -150,8 +150,8 @@ export const ProjectSchematic = ({
       </svg>
       <figcaption className={styles.figcaption}>
         {isKo
-          ? '로컬 실행 런처 기반 RAG 처리 흐름과 Docker 미실행 환경 자동 스토리지 폴백 구조'
-          : 'Local launcher RAG execution flow with automatic Docker-to-SQLite storage fallback'}
+          ? '통합 .NET 10/WPF 데스크톱 앱 기반 로컬 RAG 처리 흐름과 Docker 미실행 환경 자동 스토리지 폴백 구조'
+          : 'Unified .NET 10/WPF desktop RAG execution flow with automatic Docker-to-SQLite storage fallback'}
       </figcaption>
     </figure>
   );

@@ -24,8 +24,8 @@ const SELECTED_OUTCOME: Record<number, { ko: string; en: string }> = {
     en: 'Pretrained CNN features, Memory Bank & Coreset Sampling built (ONNX/TRT in progress)',
   },
   18: {
-    ko: 'Windows 런처 · 프로세스 트리 정리 · Docker/SQLite 스토리지 자동 폴백 구현',
-    en: 'Windows launcher, process-tree cleanup & adaptive Docker/SQLite storage fallback built',
+    ko: '통합 .NET 10/WPF 데스크톱 앱(v0.3.3), External/Managed 서비스 오케스트레이션, Evidence·PDF 미리보기 및 Velopack 자동 업데이트 구현 (xUnit 50 + pytest 68 통과)',
+    en: 'Unified .NET 10/WPF desktop app (v0.3.3), External/Managed service orchestration, Evidence/PDF preview & Velopack auto-updates (50 xUnit + 68 pytest passing)',
   },
 };
 
@@ -49,13 +49,6 @@ export const Projects = ({
     selectedMainCategory === 'all'
       ? projects.items
       : projects.items.filter((p) => p.category === selectedMainCategory);
-
-  const leadWithPhoto = isVisionTrack
-    ? filteredMainProjects.find((p) => Boolean(p.imgUrl))
-    : undefined;
-  const secondaryMainProjects = leadWithPhoto
-    ? filteredMainProjects.filter((p) => p.id !== leadWithPhoto.id)
-    : filteredMainProjects;
 
   const otherConfig = projects.otherProjects;
   const otherItems = otherConfig?.items ?? [];
@@ -109,35 +102,30 @@ export const Projects = ({
             />
           )}
 
-          {leadWithPhoto && (
-            <div className={styles.leadFeature}>
-              <ProjectCard
-                language={language}
-                variant='featureRow'
-                period={
-                  leadWithPhoto.period
-                    ? getText(language, leadWithPhoto.period)
-                    : undefined
-                }
-                statusBadge={
-                  leadWithPhoto.statusBadge
-                    ? getText(language, leadWithPhoto.statusBadge)
-                    : undefined
-                }
-                title={getText(language, leadWithPhoto.title)}
-                summary={getText(language, leadWithPhoto.description)}
-                outcome={SELECTED_OUTCOME[leadWithPhoto.id]?.[language]}
-                techs={leadWithPhoto.techs}
-                maxTechsDesktop={6}
-                imgUrl={leadWithPhoto.imgUrl || undefined}
-                onClick={() => onProjectClick(leadWithPhoto.id)}
-              />
+          {isVisionTrack ? (
+            <div className={styles.selectedStack}>
+              {filteredMainProjects.map((item) => (
+                <ProjectCard
+                  key={item.id}
+                  language={language}
+                  variant='featureRow'
+                  period={item.period ? getText(language, item.period) : undefined}
+                  statusBadge={
+                    item.statusBadge ? getText(language, item.statusBadge) : undefined
+                  }
+                  title={getText(language, item.title)}
+                  summary={getText(language, item.description)}
+                  outcome={SELECTED_OUTCOME[item.id]?.[language]}
+                  techs={item.techs}
+                  maxTechsDesktop={6}
+                  imgUrl={item.imgUrl || undefined}
+                  onClick={() => onProjectClick(item.id)}
+                />
+              ))}
             </div>
-          )}
-
-          {secondaryMainProjects.length > 0 && (
+          ) : (
             <div className={styles.twoColGrid}>
-              {secondaryMainProjects.map((item) => (
+              {filteredMainProjects.map((item) => (
                 <ProjectCard
                   key={item.id}
                   language={language}

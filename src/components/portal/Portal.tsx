@@ -19,13 +19,13 @@ const PRIMARY_HIGHLIGHTS = {
     '시냅스이미징(Synapse Imaging) — C++/MFC 산업용 Vision 검사 SW 개발 및 안정화',
     'Industrial Vision Intelligence Platform — Monitoring · Teaching · Engineering 및 설비 IPC 연동',
     'Micro-Pipette Detection & OCR — ONNX Runtime · TensorRT 최적화 (300ms → 80ms, -73.3%)',
-    'PatchCore Visual Anomaly Detection (진행 중) & Offline RAG Platform (2026.07~2026.10)',
+    'PatchCore Visual Anomaly Detection (진행 중) & Offline RAG Platform (dograc v0.3.3, 2026.07–2026.11)',
   ],
   en: [
     'Synapse Imaging — C++/MFC Industrial Vision Inspection SW Development & Reliability',
     'Industrial Vision Intelligence Platform — Monitoring, Teaching, Engineering & Equipment IPC',
     'Micro-Pipette Detection & OCR — ONNX Runtime & TensorRT Optimization (300ms → 80ms, -73.3%)',
-    'PatchCore Visual Anomaly Detection (In Progress) & Offline RAG Platform (2026.07–2026.10)',
+    'PatchCore Visual Anomaly Detection (In Progress) & Offline RAG Platform (dograc v0.3.3, 2026.07–2026.11)',
   ],
 };
 
@@ -39,8 +39,8 @@ const SECONDARY_TRACKS: {
     label: { ko: 'AI Systems', en: 'AI Systems' },
     highlights: [
       {
-        ko: 'Offline RAG Platform (dograc) — FastAPI · 로컬 LLM · Windows 런처 · 스토리지 폴백',
-        en: 'Offline RAG Platform (dograc) — FastAPI, Local LLM, Windows Launcher & Storage Fallback',
+        ko: 'Offline RAG Platform (dograc v0.3.3) — 통합 .NET 10/WPF 앱 · FastAPI · 로컬 LLM · Velopack 자동 업데이트',
+        en: 'Offline RAG Platform (dograc v0.3.3) — Unified .NET 10/WPF App, FastAPI, Local LLM & Velopack Auto-Updates',
       },
       {
         ko: 'ChwieolUp-AI — Ubuntu Server · Docker · Ollama AI 서빙 마이크로서비스',

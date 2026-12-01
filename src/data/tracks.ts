@@ -375,20 +375,20 @@ const allCards = {
   dograc: (category: string): ProjectCardInfo => ({
     id: 18,
     category,
-    imgUrl: '',
+    imgUrl: '/img/tech/dograc_chat_evidence.png',
     title: {
       ko: 'Offline RAG Platform for Document Question Answering',
       en: 'Offline RAG Platform for Document Question Answering',
     },
     description: {
-      ko: '외부 네트워크 의존성을 줄인 로컬 RAG 문서 검색·질의응답 플랫폼. 문서 파싱·청킹·임베딩·벡터 검색·로컬 LLM 생성과 Windows 런처·프로세스 관리·스토리지 폴백을 구현했습니다.',
-      en: 'Local RAG document retrieval and Q&A platform minimizing external network dependency, featuring parsing, chunking, embedding, vector search, local LLM generation, Windows launcher, process management, and storage fallback.',
+      ko: '외부 데이터 유출 제로(Zero Data Egress)를 지향하는 통합 .NET 10/WPF + FastAPI 로컬 RAG 워크스페이스(dograc v0.3.3). 인라인 인용·Evidence 감사·PDF 미리보기, External/Managed 서비스 오케스트레이션, Docker/SQLite 폴백 및 Velopack 자동 업데이트 구현.',
+      en: 'Zero Data Egress unified .NET 10/WPF + FastAPI local RAG workspace (dograc v0.3.3) with inline citations, Evidence/PDF preview, External/Managed service orchestration, Docker/SQLite fallback, and Velopack auto-updates.',
     },
     period: {
-      ko: '2026.07 ~ 2026.10',
-      en: '2026.07 ~ 2026.10',
+      ko: '2026.07 – 2026.11',
+      en: '2026.07 – 2026.11',
     },
-    techs: ['Python', 'FastAPI', 'Local LLM', 'Qdrant', 'Windows Launcher', 'SQLite'],
+    techs: ['C# .NET 10', 'WPF', 'FastAPI', 'Qdrant', 'Ollama', 'Velopack'],
   }),
 
   chwieolUpAi: (category: string): ProjectCardInfo => ({
@@ -580,8 +580,8 @@ export const tracksData: Record<TrackId, TrackData> = {
       },
       summary: [
         {
-          ko: 'Next.js 14 + FastAPI + Qdrant + Ollama 기반 사내 기밀 유출 제로(Zero Data Egress) 데스크톱-웹 RAG 플랫폼 "dograc" 단독 구축 (원클릭 런처, Docker/SQLite 자동 폴백, pytest 59건 통과)',
-          en: 'Solely architected Zero Data Egress desktop-web hybrid RAG platform "dograc" with Next.js 14, FastAPI, Qdrant, Ollama, one-click launcher, and Docker/SQLite fallback (59 pytests passed).',
+          ko: '.NET 10/WPF + FastAPI + Qdrant + Ollama 기반 사내 기밀 유출 제로(Zero Data Egress) 통합 데스크톱 RAG 플랫폼 "dograc v0.3.3" 단독 구축 (Docker/SQLite 폴백, Velopack 자동 업데이트, xUnit 50 + pytest 68 통과)',
+          en: 'Solely architected Zero Data Egress unified .NET 10/WPF + FastAPI RAG workspace "dograc v0.3.3" with Qdrant, Ollama, Docker/SQLite fallback, and Velopack auto-updates (50 xUnit + 68 pytest passing).',
         },
         {
           ko: 'Ubuntu Server 24.04 LTS 및 Docker 기반 Ollama(Gemma) 채용 메일 전형 분석 & 면접 회고 질문 생성 AI 서빙 서버 "ChwieolUp-AI" 구축 및 백엔드 연동',
@@ -620,17 +620,17 @@ export const tracksData: Record<TrackId, TrackData> = {
       ],
       projects: [
         {
-          title: 'dograc (사내 기밀 유출 제로 로컬 데스크톱-웹 RAG 플랫폼)',
-          role: 'Full-Stack & AI Engineer (1인 단독 개발, 100%)',
-          tech: 'Next.js 14, FastAPI 0.115, Python, Qdrant, Ollama(Qwen2.5), bge-m3, Tkinter, Velopack, Docker/SQLite',
+          title: 'dograc v0.3.3 (사내 기밀 유출 제로 통합 WPF 데스크톱 RAG 워크스페이스)',
+          role: 'Systems & AI Engineer (1인 단독 개발, 100%)',
+          tech: 'C# .NET 10, WPF, WebView2, FastAPI 0.115, PostgreSQL 16, Qdrant, Ollama(Qwen2.5), bge-m3, Velopack, Docker/SQLite',
           bullets: [
             {
-              ko: '사내 기밀 유출 제로(Zero Data Egress) 원칙 하에 로컬 LLM/임베딩 기반 데스크톱-웹 하이브리드 RAG 플랫폼 100% 단독 구축',
-              en: 'Solely architected Zero Data Egress desktop-web hybrid RAG platform powered by local LLMs and on-device embeddings.',
+              ko: '사내 기밀 유출 제로(Zero Data Egress) 원칙 하에 .NET 10/WPF 통합 데스크톱 앱(6개 페이지·Light/Dark KDS UI·WebView2 PDF 미리보기)과 FastAPI RAG 백엔드 단독 구축',
+              en: 'Solely built a Zero Data Egress unified .NET 10/WPF desktop app (6 pages, Light/Dark KDS UI, WebView2 PDF preview) backed by async FastAPI.',
             },
             {
-              ko: '원클릭 Tkinter 런처(파이프 데드락 방지, 1초 헬스체크), Docker/SQLite 무중단 자동 폴백, 인라인 인용 배지 및 Trace 감사 드로어 구현 (pytest 59건 전건 통과)',
-              en: 'Implemented one-click Tkinter launcher, Docker/SQLite auto-fallback, inline citation badges, and Trace audit drawer with 59 pytests passing 100%.',
+              ko: 'External/Managed 로컬 서비스 오케스트레이션, Docker/SQLite 자동 폴백, 인라인 인용·Evidence 감사 및 Velopack 원클릭 자동 업데이트 구현 (xUnit 50 + pytest 68 통과)',
+              en: 'Implemented External/Managed service orchestration, Docker/SQLite auto-fallback, inline citation Evidence audit, and Velopack auto-updates (50 xUnit + 68 pytests passing).',
             },
           ],
         },
@@ -955,8 +955,8 @@ export const tracksData: Record<TrackId, TrackData> = {
           en: 'Built a YOLO + Custom CNN + PaddleOCR vision pipeline during undergraduate research, reducing measured latency from 300ms to 80ms (~73.3% reduction) via ONNX Runtime and TensorRT.',
         },
         {
-          ko: 'PatchCore 기반 비지도 이상 탐지(사전학습 CNN 특징 추출·Memory Bank·Coreset Sampling, 진행 중) 및 로컬 RAG 문서 질의응답 플랫폼(FastAPI·Windows 런처·스토리지 폴백, 2026.07~2026.10) 개발',
-          en: 'Developing PatchCore visual anomaly detection (pretrained CNN features, Memory Bank, Coreset Sampling, in progress) and built an Offline RAG Platform (FastAPI, Windows launcher, storage fallback, 2026.07~2026.10).',
+          ko: 'PatchCore 기반 비지도 이상 탐지(사전학습 CNN 특징 추출·Memory Bank·Coreset Sampling, 진행 중) 및 로컬 RAG 통합 WPF 데스크톱 플랫폼(dograc v0.3.3, .NET 10/WPF·FastAPI·스토리지 폴백·Velopack, 2026.07~2026.11) 개발',
+          en: 'Developing PatchCore visual anomaly detection (pretrained CNN features, Memory Bank, Coreset Sampling, in progress) and built an Offline RAG Platform (dograc v0.3.3, .NET 10/WPF, FastAPI, storage fallback & Velopack, 2026.07–2026.11).',
         },
         {
           ko: '한국정보기술학회(KIIT) 2년 연속 우수논문상(2026 금상, 2025 은상) 수상 및 KCI 등재 학술지 논문 게재',
@@ -1013,17 +1013,17 @@ export const tracksData: Record<TrackId, TrackData> = {
           ],
         },
         {
-          title: 'Offline RAG Platform for Document Question Answering (2026.07 ~ 2026.10)',
-          role: 'Solo Systems & AI Project (dograc)',
-          tech: 'Python, FastAPI, Ollama, Qdrant, SQLite, Windows Launcher, Next.js',
+          title: 'Offline RAG Platform for Document Question Answering (2026.07 – 2026.11)',
+          role: 'Solo Systems & AI Project (dograc v0.3.3)',
+          tech: 'C# .NET 10, WPF, FastAPI, PostgreSQL, Qdrant, Ollama, SQLite, Velopack',
           bullets: [
             {
-              ko: '외부 네트워크 의존성을 줄인 로컬 문서 파싱·청킹·임베딩·벡터 검색·로컬 LLM 질의응답 파이프라인 구현',
-              en: 'Implemented local document parsing, chunking, embedding, vector retrieval, and local LLM Q&A with minimal external dependency.',
+              ko: '외부 데이터 유출 제로(Zero Data Egress) 통합 .NET 10/WPF 데스크톱 앱과 FastAPI 로컬 RAG 파이프라인(인라인 인용·Evidence 감사·WebView2 PDF 미리보기) 단독 구현',
+              en: 'Built a Zero Data Egress unified .NET 10/WPF desktop app and async FastAPI local RAG pipeline with inline citations, Evidence audit, and WebView2 PDF preview.',
             },
             {
-              ko: 'Windows 데스크톱 런처, 자식 프로세스 수명주기 관리 및 Docker/SQLite 환경 적응형 스토리지 폴백 구현',
-              en: 'Built Windows desktop launcher, child-process lifecycle management, and adaptive Docker/SQLite storage fallback.',
+              ko: 'External/Managed 로컬 서비스 오케스트레이션, Docker/SQLite 자동 폴백, xUnit 50·pytest 68 테스트 및 Velopack v0.3.3 자동 업데이트 배포 구축',
+              en: 'Implemented External/Managed service orchestration, adaptive Docker/SQLite fallback, 50 xUnit + 68 pytest suites, and Velopack v0.3.3 auto-update releases.',
             },
           ],
         },
@@ -1499,8 +1499,8 @@ export const tracksData: Record<TrackId, TrackData> = {
       },
       summary: [
         {
-          ko: 'Next.js 14 + FastAPI + Qdrant 기반 사내 기밀 유출 제로(Zero Data Egress) 데스크톱-웹 RAG 플랫폼 "dograc" 단독 구축 (원클릭 런처, Docker/SQLite 자동 폴백)',
-          en: 'Solely architected Zero Data Egress desktop-web hybrid RAG platform "dograc" with Next.js 14, FastAPI, Qdrant, one-click launcher, and Docker/SQLite fallback.',
+          ko: '.NET 10/WPF + FastAPI + Qdrant 기반 사내 기밀 유출 제로(Zero Data Egress) 통합 데스크톱 RAG 플랫폼 "dograc v0.3.3" 단독 구축 (Docker/SQLite 자동 폴백, Velopack 자동 업데이트)',
+          en: 'Solely architected Zero Data Egress unified .NET 10/WPF + FastAPI RAG workspace "dograc v0.3.3" with Qdrant, Docker/SQLite fallback, and Velopack auto-updates.',
         },
         {
           ko: 'Ubuntu Server 24.04 LTS 및 Docker 기반 채용 메일 분석·회고 질문 생성 AI 서버 "ChwieolUp-AI" 구축 및 백엔드 연동',
@@ -1539,17 +1539,17 @@ export const tracksData: Record<TrackId, TrackData> = {
       ],
       projects: [
         {
-          title: 'dograc (사내 기밀 유출 제로 로컬 데스크톱-웹 RAG 플랫폼)',
+          title: 'dograc v0.3.3 (사내 기밀 유출 제로 통합 WPF 데스크톱 RAG 워크스페이스)',
           role: 'Full-Stack & AI Engineer (1인 단독 개발, 100%)',
-          tech: 'Next.js 14, FastAPI 0.115, Python, Qdrant, Ollama, bge-m3, Tkinter, Velopack, Docker/SQLite',
+          tech: 'C# .NET 10, WPF, WebView2, FastAPI 0.115, PostgreSQL 16, Qdrant, Ollama, bge-m3, Velopack, Docker/SQLite',
           bullets: [
             {
-              ko: '외부 전송 데이터 0 바이트 보장 데스크톱-웹 하이브리드 RAG 플랫폼 단독 구축 및 Windows 원클릭 런처 패키징',
-              en: 'Solo architected Zero Data Egress desktop-web hybrid RAG platform with Windows one-click desktop launcher packaging.',
+              ko: '외부 전송 데이터 0 바이트 보장 .NET 10/WPF 통합 데스크톱 앱과 FastAPI RAG 백엔드 단독 구축 및 Velopack v0.3.3 원클릭 설치/자동 업데이트 배포',
+              en: 'Solely built a Zero Data Egress unified .NET 10/WPF desktop app and FastAPI backend with Velopack v0.3.3 installer and auto-update releases.',
             },
             {
-              ko: 'Docker 가동/미가동 환경 적응형 무중단 자동 폴백(Postgres/Qdrant ↔ SQLite/In-Memory), 인라인 인용 배지 및 Trace 감사 드로어 개발 (pytest 59건 통과)',
-              en: 'Developed adaptive Docker/SQLite auto-fallback, inline citation badges, and Trace audit drawer (59 pytests passing 100%).',
+              ko: 'External/Managed 서비스 오케스트레이션, Docker/SQLite 자동 폴백, 인라인 인용·Evidence·PDF 미리보기 개발 (xUnit 50 + pytest 68 통과)',
+              en: 'Developed External/Managed service orchestration, adaptive Docker/SQLite fallback, and inline citation/Evidence/PDF preview (50 xUnit + 68 pytests passing).',
             },
           ],
         },

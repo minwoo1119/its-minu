@@ -2791,242 +2791,292 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       en: 'Offline RAG Platform for Document Question Answering',
     },
     oneLiner: {
-      ko: '외부 네트워크 의존성을 줄인 로컬 RAG 문서 검색·질의응답 플랫폼 (dograc) — FastAPI, 로컬 LLM, 벡터 검색, Windows 런처 및 스토리지 폴백 구현',
-      en: 'A local RAG document retrieval and Q&A platform (dograc) minimizing external network dependency, with FastAPI, local LLM, vector search, Windows launcher, and storage fallback.',
+      ko: '외부 데이터 유출 제로(Zero Data Egress)를 지향하는 통합 .NET 10/WPF + FastAPI 로컬 RAG AI 리서치 워크스페이스 (dograc v0.3.3)',
+      en: 'A Zero Data Egress local AI research workspace (dograc v0.3.3) uniting a native .NET 10/WPF desktop app, async FastAPI backend, local Ollama/bge-m3 RAG, and Velopack auto-updates.',
     },
     overview: {
-      ko: '민감한 문서를 외부 클라우드 API로 전송하지 않고 로컬 환경에서 검색·질의응답할 수 있도록 구축한 오프라인 지향 RAG 플랫폼(dograc)입니다. 문서 파싱, 청킹, 임베딩, 벡터 검색, 로컬 LLM 답변 생성 파이프라인과 함께 Windows 데스크톱 런처, 자식 프로세스 수명주기 관리, Docker 유무에 따른 스토리지 폴백 등 실제 서비스 실행과 운영 안정성을 중심으로 구현했습니다.',
-      en: 'A local-first RAG platform (dograc) built to index and query sensitive documents without relying on external cloud APIs. Focused on practical system engineering across document parsing, chunking, embedding, vector retrieval, local LLM generation, a Windows desktop launcher, child-process lifecycle management, and adaptive storage fallback.',
+      ko: '사내 규정, 계약서, 특허 명세서, 기술 문서를 외부 클라우드 API로 전송하지 않고 로컬 환경에서 탐색·질의응답·검증하는 통합 WPF 데스크톱 RAG 플랫폼(dograc)입니다. 초기 Python Tkinter 런처와 Next.js 웹 UI를 v0.2.0~v0.3.3에서 단일 네이티브 Windows .NET 10/WPF 애플리케이션(apps/desktop)으로 통합했으며, FastAPI 비동기 백엔드, Docker(PostgreSQL 16·Qdrant·MinIO) 및 SQLite/로컬 폴백, 인라인 인용·Evidence 감사·WebView2 PDF 원문 미리보기, Velopack 원클릭 자동 업데이트까지 완결했습니다.',
+      en: 'A local-first AI research workspace (dograc) for indexing, querying, and auditing sensitive documents without external cloud APIs. Unified the initial Python Tkinter launcher and Next.js web UI into a single native Windows .NET 10/WPF desktop application (v0.2.0–v0.3.3) backed by async FastAPI, Docker (PostgreSQL 16, Qdrant, MinIO) with SQLite/local fallback, inline citations with Evidence/WebView2 PDF preview, and Velopack one-click auto-updates.',
     },
     problemStatement: {
-      ko: '사내 규정이나 기술 문서를 상용 클라우드 LLM에 업로드하면 데이터 유출 우려와 API 비용이 발생합니다. 또한 기존 오픈소스 RAG 스택은 Docker·DB·백엔드·프론트엔드를 수동으로 실행해야 해 일반 사용자가 로컬 환경에서 바로 구동하기 어렵고, Windows 서브프로세스 관리 시 파이프 버퍼 데드락이나 잔여 프로세스 문제가 발생하기 쉽습니다.',
-      en: 'Uploading internal documents to cloud LLM APIs introduces privacy concerns and recurring costs. Meanwhile, self-hosted RAG stacks often require manual Docker, database, and server orchestration, and Windows launchers are prone to pipe-buffer deadlocks and orphaned child processes.',
+      ko: '사내 기밀 문서를 상용 클라우드 LLM에 업로드하면 데이터 유출 위험과 종량제 비용이 발생합니다. 기존 셀프호스팅 RAG 스택은 Docker·DB·백엔드·프론트엔드를 개별 실행해야 해 진입 장벽이 높고, 로컬 서비스 소유권 충돌(이미 실행 중인 서비스 종료 위험)이나 인용 근거 검증·PDF 원문 대조 UX가 부족했습니다.',
+      en: 'Uploading confidential documents to cloud LLM APIs introduces data-leakage risk and recurring API costs. Meanwhile, self-hosted RAG stacks require manual Docker/DB/server orchestration, risk clobbering already-running local services on exit, and often lack transparent evidence auditing and PDF page verification.',
     },
     constraints: [
       {
-        type: { ko: '로컬 실행 환경', en: 'Local Execution' },
+        type: { ko: 'Zero Data Egress (100% 로컬 구동)', en: 'Zero Data Egress (100% Local)' },
         description: {
-          ko: '외부 클라우드 API 의존성을 줄이고 로컬 LLM(Ollama) 및 온디바이스 임베딩 모델로 문서 검색·응답 수행',
-          en: 'Minimize external cloud API dependency by running local LLMs (Ollama) and on-device embeddings.',
+          ko: '외부 클라우드 API 호출 없이 로컬 Ollama(Qwen2.5 등) 및 온디바이스 BAAI/bge-m3 임베딩만으로 폐쇄망 자립 구동',
+          en: 'Operates offline with zero external API calls using local Ollama models (e.g., qwen2.5:7b) and on-device BAAI/bge-m3 embeddings.',
         },
       },
       {
-        type: { ko: '실행 환경 적응성', en: 'Environment Adaptability' },
+        type: { ko: '이중 인가 및 데이터 격리', en: 'Dual Authorization & Isolation' },
         description: {
-          ko: 'Docker Desktop 가동 환경과 미가동 환경 모두에서 서비스가 기동되도록 스토리지 폴백 구조 필요',
-          en: 'Require adaptive storage fallback so the platform runs both with and without Docker Desktop.',
+          ko: 'Qdrant 벡터 검색 결과를 PostgreSQL 워크스페이스 소유권 및 문서 ready 상태와 관계형 조인으로 재검증',
+          en: 'Re-validates Qdrant vector search hits against PostgreSQL workspace ownership and ready-document state via relational joins.',
+        },
+      },
+      {
+        type: { ko: '서비스 소유권 구분 및 폴백', en: 'Service Ownership & Storage Fallback' },
+        description: {
+          ko: 'External(외부 실행)과 Managed(앱 관리) 서비스를 구분해 종료 시 안전하게 정리하고, Docker 미가동 시 SQLite·로컬 스토리지 폴백 지원',
+          en: 'Distinguishes External vs. Managed services for safe teardown, and falls back to SQLite/local storage when Docker is unavailable.',
+        },
+      },
+      {
+        type: { ko: '근거 없는 추측 차단', en: 'Refusal on Unbacked Queries' },
+        description: {
+          ko: '문서 문맥에 근거가 없는 질문에는 추측하지 않고 답변 불가를 명시하며, 모든 답변에 페이지 인용과 Trace 근거를 연결',
+          en: 'Explicitly refuses questions unsupported by indexed documents while attaching page-level citations and full retrieval traces.',
         },
       },
     ],
     architectureSteps: [
       {
         step: '01',
-        title: { ko: 'Windows Desktop Launcher & Process Lifecycle', en: 'Windows Desktop Launcher & Process Lifecycle' },
+        title: { ko: 'Unified WPF Desktop Shell (.NET 10 / 3-Layer)', en: 'Unified WPF Desktop Shell (.NET 10 / 3-Layer)' },
         description: {
-          ko: '비동기 로그 스트림 리더, 소켓 기반 포트 헬스체크 및 종료 시 프로세스 트리 일괄 정리(taskkill /F /T)',
-          en: 'Async log stream reader, socket-based port health checks, and full process-tree cleanup on exit (taskkill /F /T).',
+          ko: 'Dograc.Core·Dograc.Infrastructure·Dograc.App 3계층 구조, 6개 페이지(Chat·Documents·Workspaces·Models·System·Settings), KDS Light/Dark/System 테마 및 WebView2 PDF 미리보기',
+          en: 'Clean 3-layer WPF architecture (Core, Infrastructure, App) with 6 pages, KDS Light/Dark/System themes, and inline WebView2 PDF preview.',
         },
       },
       {
         step: '02',
-        title: { ko: 'Document Ingestion & Chunking', en: 'Document Ingestion & Chunking' },
+        title: { ko: 'StartupOrchestrator & LocalServiceManager', en: 'StartupOrchestrator & LocalServiceManager' },
         description: {
-          ko: 'PDF 텍스트 추출(PyMuPDF), 단락 경계 보존 청킹(800자 / 120자 오버랩) 및 임베딩 벡터 색인',
-          en: 'PDF text extraction (PyMuPDF), paragraph-preserving chunking (800 chars / 120 overlap), and dense vector indexing.',
+          ko: '앱 실행 즉시 Main Shell 진입 후 백그라운드에서 Docker·Ollama·FastAPI 비동기 점검·자동 기동, External/Managed 소유권 구분 및 진단 로그·진단 보고서 제공',
+          en: 'Opens Main Shell immediately while asynchronously probing/starting Docker, Ollama, and FastAPI with External/Managed ownership tracking and diagnostics.',
         },
       },
       {
         step: '03',
-        title: { ko: 'Hybrid Storage Fallback & Retrieval', en: 'Hybrid Storage Fallback & Retrieval' },
+        title: { ko: 'FastAPI Async RAG & Hybrid Storage', en: 'FastAPI Async RAG & Hybrid Storage' },
         description: {
-          ko: 'Docker 가동 시 PostgreSQL·Qdrant·MinIO 연동, 미가동 시 SQLite·인메모리 Qdrant·로컬 스토리지 자동 폴백',
-          en: 'Connects to Postgres/Qdrant/MinIO when Docker is active, falling back automatically to SQLite, in-memory Qdrant, and local disk.',
+          ko: 'PyMuPDF 파싱, 단락 경계 청킹(800자/120자 오버랩), bge-m3 1024차원 Qdrant 검색 + PostgreSQL 이중 인가 및 Docker/SQLite 자동 폴백',
+          en: 'PyMuPDF ingestion, paragraph-preserving chunking (800/120), 1024-dim bge-m3 Qdrant search with PostgreSQL dual auth and SQLite local fallback.',
         },
       },
       {
         step: '04',
-        title: { ko: 'Local LLM Generation & Trace Audit', en: 'Local LLM Generation & Trace Audit' },
+        title: { ko: 'Evidence Audit & Velopack Auto-Update', en: 'Evidence Audit & Velopack Auto-Update' },
         description: {
-          ko: 'FastAPI 비동기 API, 로컬 Ollama 추론 어댑터, 출처 페이지 인용 및 검색·생성 Trace 조회 UI 제공',
-          en: 'Async FastAPI backend, local Ollama inference adapter, page-level citation markers, and retrieval/generation trace inspection.',
+          ko: '클릭 가능한 인라인 인용 배지([파일명, p.N]) → Evidence(유사도·지연·청크·프롬프트)·PDF Preview 연동 및 GitHub Releases 기반 Velopack 원클릭 자동 업데이트',
+          en: 'Clickable inline citations linking to Evidence (similarity, latency, chunks, prompt) & PDF Preview, plus GitHub Releases Velopack one-click auto-updates.',
         },
       },
     ],
     startDate: new Date('2026-07-01'),
-    endDate: new Date('2026-10-31'),
+    endDate: new Date('2026-11-30'),
     periodText: {
-      ko: '2026.07 ~ 2026.10',
-      en: '2026.07 ~ 2026.10',
+      ko: '2026.07 – 2026.11',
+      en: '2026.07 – 2026.11',
     },
     teamInfo: {
       ko: '개인 프로젝트 (1인 개발)',
       en: 'Solo Project',
     },
     contribution: {
-      ko: 'Windows 데스크톱 런처 및 프로세스 관리, FastAPI 비동기 백엔드, Docker/SQLite 하이브리드 스토리지 폴백, 로컬 임베딩·LLM RAG 파이프라인, Next.js 웹 인터페이스와 백엔드 자동화 테스트를 단독 설계·구현했습니다.',
-      en: 'Independently designed and implemented the Windows desktop launcher and process manager, async FastAPI backend, Docker/SQLite storage fallback, local RAG pipeline, Next.js web UI, and backend automated tests.',
+      ko: '통합 .NET 10/WPF 데스크톱 클라이언트(3계층·6개 페이지·KDS Light/Dark 디자인 토큰·WebView2 PDF Preview), LocalServiceManager 오케스트레이션, FastAPI 0.115 비동기 RAG 백엔드, Docker/SQLite 하이브리드 스토리지, xUnit 50건·pytest 68건 자동화 테스트 및 Velopack v0.3.3 릴리스 파이프라인 전체를 단독 설계·구현했습니다.',
+      en: 'Solely designed and built the unified .NET 10/WPF desktop app (3-layer, 6 pages, KDS Light/Dark tokens, WebView2 PDF preview), LocalServiceManager orchestration, async FastAPI 0.115 RAG backend, Docker/SQLite hybrid storage, 50 xUnit + 68 pytest automated tests, and Velopack v0.3.3 release automation.',
     },
-    images: [],
+    images: [
+      image(
+        '/img/tech/dograc_chat_evidence.png',
+        'dograc v0.3.3 통합 WPF 메인 워크스페이스 — 대화형 RAG 답변, 인라인 인용 배지 및 우측 Evidence(모델·응답 시간·유사도·매칭 청크) 패널',
+        'dograc v0.3.3 unified WPF workspace showing RAG answer with inline citation badges and right-side Evidence panel (model, latency, similarity, chunks)'
+      ),
+    ],
     techChoices: [
       {
-        name: 'Python / FastAPI (Async)',
+        name: 'C# · .NET 10 · WPF · WebView2 (CommunityToolkit.Mvvm)',
         reason: {
-          ko: '문서 업로드·파싱·검색·응답 생성 API와 어댑터 계층(LLM·임베딩·저장소)을 프레임워크 종속성 없이 Python Protocol 기반으로 분리 구현했습니다.',
-          en: 'Implemented async ingestion, retrieval, and Q&A APIs with decoupled LLM, embedding, and storage adapters via Python Protocols.',
+          ko: '기존 Tkinter 런처와 Next.js 웹 앱을 단일 네이티브 Windows 워크스페이스로 통합하고, KDS Reading-First Light/Dark 토큰·6개 독립 페이지·인라인 PDF 미리보기를 구현했습니다.',
+          en: 'Unified the earlier Tkinter launcher and Next.js UI into a single native Windows workspace with KDS Light/Dark tokens, 6 pages, and inline WebView2 PDF preview.',
         },
       },
       {
-        name: 'Windows Launcher (Tkinter & Subprocess Management)',
+        name: 'Python · FastAPI 0.115 · SQLAlchemy 2.0 (Async)',
         reason: {
-          ko: '백엔드·프론트엔드·스토리지 실행을 단일 런처로 묶고, 비동기 로그 리더와 소켓 헬스체크, 종료 시 자식 프로세스 트리 정리까지 시스템 실행 안정성을 확보했습니다.',
-          en: 'Unified service startup in a single Windows launcher with async log draining, socket health checks, and clean child-process shutdown.',
+          ko: '문서 업로드·파싱·검색·응답 생성 API와 어댑터 계층(LLM·임베딩·저장소)을 Python Protocol 기반으로 분리하고 실행 Trace를 영속화했습니다.',
+          en: 'Implemented async ingestion, retrieval, and Q&A APIs with Protocol-decoupled adapters and persistent retrieval/generation Trace records.',
         },
       },
       {
-        name: 'Adaptive Storage (Docker Compose / SQLite & Qdrant)',
+        name: 'PostgreSQL 16 · Qdrant · MinIO (+ SQLite Local Fallback)',
         reason: {
-          ko: 'Docker 가동 시 PostgreSQL·Qdrant·MinIO를 사용하고, Docker 미가동 환경에서도 SQLite·인메모리 Qdrant·로컬 디렉터리로 자동 폴백해 실행 장벽을 낮췄습니다.',
-          en: 'Uses Postgres/Qdrant/MinIO with Docker and automatically falls back to SQLite, in-memory Qdrant, and local disk without Docker.',
+          ko: 'Docker 환경에서는 PostgreSQL 이중 인가·Qdrant HNSW·MinIO S3 원본 보관을 제공하고, Docker 미가동 환경에서는 SQLite·인메모리 Qdrant·로컬 디스크로 자동 폴백합니다.',
+          en: 'Combines PostgreSQL dual authorization, Qdrant HNSW, and MinIO S3 in Docker mode, with automatic SQLite/local fallback when Docker is unavailable.',
         },
       },
       {
-        name: 'Local LLM (Ollama) & BAAI/bge-m3',
+        name: 'Ollama (Qwen2.5) · BAAI/bge-m3 · PyMuPDF',
         reason: {
-          ko: '외부 API 호출 없이 로컬 환경에서 한국어 문서 임베딩과 질의응답 생성을 수행하기 위해 구성했습니다.',
-          en: 'Enabled local Korean document embedding and answer generation without external API calls.',
+          ko: '외부 전송 데이터 0 바이트로 한국어 PDF 문서 파싱, 1024차원 온디바이스 임베딩, 로컬 모델 자동 감지 및 원클릭 모델 전환을 구현했습니다.',
+          en: 'Enabled zero-egress Korean PDF ingestion, 1024-dim on-device embeddings, and automatic local Ollama model discovery and switching.',
         },
       },
       {
-        name: 'Next.js & TypeScript',
+        name: 'Velopack 1.2.161 · GitHub Actions · xUnit & pytest',
         reason: {
-          ko: '문서 목록 관리, 출처 페이지 인용 표시 및 검색 유사도·지연시간 Trace 확인용 웹 인터페이스를 구현했습니다.',
-          en: 'Built the web workspace for document management, inline source citations, and retrieval/latency trace inspection.',
+          ko: 'v*.*.* 태그 푸시 시 pytest 68건과 xUnit 50건을 자동 검증한 뒤 Setup.exe·Portable ZIP·델타 업데이트 패키지를 GitHub Releases에 자동 배포합니다.',
+          en: 'Automated CI verification (68 pytests + 50 xUnit tests) and Velopack Setup.exe/Portable/delta release publishing on version tags.',
         },
       },
     ],
     keyFeatures: [
       {
         title: {
-          ko: '구현 완료: 문서 파싱·청킹·임베딩 및 로컬 LLM 질의응답 파이프라인',
-          en: 'Implemented: Document Parsing, Chunking, Embedding & Local LLM Q&A',
+          ko: '클릭 가능한 인라인 인용, Evidence 감사 및 PDF 원문 미리보기',
+          en: 'Clickable Inline Citations, Evidence Audit & PDF Preview',
         },
         description: {
-          ko: 'PyMuPDF 기반 PDF 페이지 텍스트 추출, 단락 경계를 유지하는 재귀적 청킹(800자 / 120자 오버랩), 로컬 임베딩(bge-m3), 벡터 검색 및 로컬 Ollama LLM 답변 생성을 구현했습니다. 답변에 문서·페이지 출처를 표시하고 Trace 화면에서 검색된 청크와 유사도 점수를 확인할 수 있습니다.',
-          en: 'Implemented PyMuPDF page extraction, recursive paragraph-aware chunking (800 chars / 120 overlap), local bge-m3 embeddings, vector retrieval, and local Ollama answer generation with page citations and a Trace view.',
+          ko: '답변 내 인라인 인용 배지([1]~[4])를 클릭하면 우측 Evidence 탭에서 생성 모델, 응답 지연 시간(ms), 코사인 유사도(%), 매칭 청크 원문과 LLM 주입 프롬프트 전문을 확인하고, Preview 탭에서 인용 페이지 원문 발췌 또는 WebView2 PDF(#page=N)로 즉시 대조할 수 있습니다.',
+          en: 'Clicking inline citation badges opens the Evidence tab (model, latency, cosine similarity, matched chunk text, and full prompt) and switches to the Preview tab for excerpt verification or WebView2 inline PDF (#page=N) inspection.',
         },
-        images: [],
+        images: [
+          image(
+            '/img/tech/dograc_chat_preview.png',
+            'Preview 탭 — 인용 문서(사내_정보보안_규정.pdf p.3) 발췌 원문 대조 및 로컬 원본 파일 연결 UI',
+            'Preview tab showing cited document excerpt verification (page 3) and local source-file linking'
+          ),
+        ],
       },
       {
         title: {
-          ko: '구현 완료: Windows 데스크톱 런처 및 프로세스 수명주기 관리',
-          en: 'Implemented: Windows Desktop Launcher & Process Lifecycle Management',
+          ko: '로컬 Ollama 모델 자동 감지·전환 및 워크스페이스·문서 관리',
+          en: 'Local Ollama Model Discovery & Workspace/Document Management',
         },
         description: {
-          ko: 'Tkinter 기반 Windows 런처에서 백엔드와 프론트엔드를 일괄 기동하고, 비동기 UTF-8 로그 리더로 파이프 버퍼 블로킹을 방지했습니다. 소켓 기반 포트 헬스체크로 준비 상태를 확인하며, 런처 종료 시 taskkill /F /T로 자식 프로세스 트리를 정리하도록 구현했습니다.',
-          en: 'Built a Tkinter Windows launcher that starts backend and frontend services together, drains stdout/stderr asynchronously to avoid pipe deadlocks, checks port readiness via sockets, and cleans up child process trees with taskkill /F /T on exit.',
+          ko: 'Models 페이지에서 로컬 Ollama(/api/tags) 설치 모델(qwen2.5:7b, llama3.1:8b 등)을 자동 감지해 원클릭으로 전환하며, Documents·Workspaces 페이지에서 부서/주제별 문서 격리, 드래그앤드롭 색인 상태(색인 완료·처리 중·실패 단계)를 관리합니다.',
+          en: 'Auto-discovers installed local Ollama models (/api/tags) for one-click switching on the Models page, while Documents and Workspaces manage isolated corpora and per-stage indexing states.',
         },
-        images: [],
+        images: [
+          image(
+            '/img/tech/dograc_models.png',
+            'Models 페이지 — 로컬 Ollama 연결 상태, 설치된 모델 원클릭 전환 및 로컬 전용(Zero Data Egress) 모드 안내',
+            'Models page displaying local Ollama connectivity, one-click model switching, and local-only zero-egress status'
+          ),
+        ],
       },
       {
         title: {
-          ko: '구현 완료: Docker / SQLite 환경 적응형 스토리지 폴백',
-          en: 'Implemented: Adaptive Docker / SQLite Storage Fallback',
+          ko: 'External/Managed 서비스 소유권 제어, 실시간 진단 로그 및 자동 폴백·업데이트',
+          en: 'External/Managed Service Ownership, Live Diagnostics & Auto-Updates',
         },
         description: {
-          ko: '기동 시 Docker 인프라 가용 여부를 확인해 가동 중이면 PostgreSQL·Qdrant·MinIO에 연결하고, 미가동 환경에서는 SQLite·인메모리 Qdrant·로컬 디렉터리 스토리지로 자동 전환되도록 영속성 계층을 추상화했습니다.',
-          en: 'Abstracted the persistence layer to detect Docker availability at startup—connecting to Postgres/Qdrant/MinIO when running, or falling back automatically to SQLite, in-memory Qdrant, and local disk storage.',
+          ko: '앱 실행 즉시 Main Shell을 열고 백그라운드에서 Infra(Docker)·Ollama·API 상태를 비동기 점검·기동합니다. 외부 실행(External)과 앱 관리(Managed) 소유권을 구분해 안전하게 종료하며, System 페이지의 실시간 필터링 로그·진단 보고서 내보내기와 Velopack 원클릭 자동 업데이트를 지원합니다.',
+          en: 'Opens Main Shell immediately while asynchronously probing/starting Infra (Docker), Ollama, and API services. Tracks External vs. Managed ownership for safe shutdown, provides filterable live logs and diagnostic report export on the System page, and supports Velopack one-click updates.',
         },
-        images: [],
+        images: [
+          image(
+            '/img/tech/dograc_system_diagnostics.png',
+            'System 페이지 — Infra·Ollama(외부 실행)와 API(앱 관리) 소유권 구분, Output & Diagnostics 실시간 로그 및 진단 보고서',
+            'System page showing External vs. Managed service ownership, filterable Output & Diagnostics logs, and diagnostic report export'
+          ),
+        ],
       },
     ],
     roleDetails: [
       {
-        ko: 'FastAPI 비동기 REST API 및 Python Protocol 기반 LLM·임베딩·저장소 어댑터 계층 구현',
-        en: 'Implemented async FastAPI REST APIs and Protocol-based LLM, embedding, and storage adapters.',
+        ko: '기존 Tkinter 런처 + Next.js 웹 UI를 단일 .NET 10/WPF 통합 데스크톱 앱(Dograc.Core·Infrastructure·App)으로 마이그레이션 및 기능 동등성 검증',
+        en: 'Migrated the earlier Tkinter launcher and Next.js web UI into a unified .NET 10/WPF desktop app (Core, Infrastructure, App) with verified feature parity.',
       },
       {
-        ko: 'Windows 데스크톱 런처: 비동기 로그 리더, 포트 헬스체크, 프로세스 트리 정리(taskkill /F /T) 구현',
-        en: 'Implemented the Windows desktop launcher with async log readers, port health checks, and process-tree cleanup.',
+        ko: 'StartupOrchestrator & LocalServiceManager 기반 Docker·Ollama·FastAPI 비동기 기동, External/Managed 소유권 분리 및 전역 오류·진단 보고서 UX 구현',
+        en: 'Implemented StartupOrchestrator and LocalServiceManager for async Docker/Ollama/FastAPI startup, External/Managed ownership tracking, and global diagnostics UX.',
       },
       {
-        ko: 'Docker(Postgres/Qdrant/MinIO) ↔ 로컬(SQLite/In-Memory Qdrant/로컬 파일) 자동 폴백 영속성 계층 구현',
-        en: 'Implemented automatic storage fallback between Docker containers and local SQLite/in-memory Qdrant/disk storage.',
+        ko: 'FastAPI 비동기 REST API, PyMuPDF 파싱·청킹, Qdrant+PostgreSQL 이중 인가 검색 및 Docker ↔ SQLite/로컬 자동 폴백 영속성 계층 구현',
+        en: 'Built async FastAPI REST APIs, PyMuPDF parsing/chunking, Qdrant+PostgreSQL dual-authorization retrieval, and adaptive Docker/SQLite storage fallback.',
       },
       {
-        ko: 'Next.js 웹 작업대, 페이지 출처 인용 표시, 검색·생성 Trace 조회 화면 및 백엔드 단위/통합 테스트 작성',
-        en: 'Built the Next.js workspace, page citation display, Trace audit view, and backend automated tests.',
+        ko: 'xUnit 50건·pytest 68건 단위/통합·장애 주입 테스트 및 GitHub Actions + Velopack v0.3.3 자동 릴리스 파이프라인 구축',
+        en: 'Authored 50 xUnit + 68 pytest automated/hardening tests and built the GitHub Actions + Velopack v0.3.3 release pipeline.',
       },
     ],
     troubleshooting: [
       {
         problem: {
-          ko: 'Windows 런처에서 서브프로세스 실행 시 파이프 버퍼(64KB)가 가득 차면 프로세스가 멈추는 데드락이 발생했고, 런처 종료 후에도 자식 프로세스가 포트를 점유하는 문제가 있었습니다.',
-          en: 'Launching subprocesses on Windows caused pipe-buffer deadlocks when stdout filled up, and orphaned child processes held onto ports after launcher exit.',
+          ko: '초기 Tkinter 런처와 브라우저 기반 Next.js 웹 앱이 분리되어 있어 파이프 버퍼(64KB) 데드락, 종료 후 잔여 프로세스 점유, 창 전환 단절 등 데스크톱 사용성 문제가 있었습니다.',
+          en: 'Splitting the Tkinter launcher and browser-based Next.js app caused 64KB pipe-buffer deadlocks, orphaned child processes on exit, and a fragmented desktop UX.',
         },
         solution: {
-          ko: '별도 비동기 로그 리더 스레드로 파이프 출력을 지속적으로 소비하고, 소켓 바인딩으로 서비스 준비 상태를 확인한 뒤 종료 시 taskkill /F /T로 프로세스 트리를 일괄 종료하도록 구현했습니다.',
-          en: 'Added dedicated async log reader threads to drain pipes continuously, socket readiness probes, and taskkill /F /T teardown for the entire process tree.',
+          ko: 'v0.2.0~v0.3.3에서 클라이언트를 단일 .NET 10/WPF 앱으로 통합하고, LocalServiceManager가 External(외부 기동)과 Managed(앱 기동) 소유권을 구분해 직접 시작한 프로세스만 안전하게 정리하도록 재설계했습니다.',
+          en: 'Unified the client into a single .NET 10/WPF desktop app (v0.2.0–v0.3.3) where LocalServiceManager distinguishes External vs. Managed services and cleanly terminates only app-owned processes.',
         },
         result: {
-          ko: '파이프 블로킹으로 인한 기동 멈춤과 종료 후 잔여 프로세스 문제를 해결했습니다.',
-          en: 'Resolved startup pipe-blocking freezes and lingering orphan processes after exit.',
+          ko: '실행 즉시 Main Shell에 진입하면서도 서비스 기동 멈춤, 외부 서비스 오종료, 잔여 프로세스 문제를 해결하고 네이티브 데스크톱 완결성을 확보했습니다.',
+          en: 'Achieved instant Main Shell startup with reliable background orchestration, zero accidental termination of external services, and clean native teardown.',
         },
       },
       {
         problem: {
-          ko: 'Docker Desktop이 없는 PC에서는 PostgreSQL·Qdrant·MinIO 컨테이너를 구동할 수 없어 실행 자체가 불가능했습니다.',
-          en: 'Machines without Docker Desktop could not start Postgres, Qdrant, or MinIO containers.',
+          ko: 'Docker Desktop이 없는 PC에서는 PostgreSQL·Qdrant·MinIO 컨테이너를 구동할 수 없어 실행 자체가 불가능했고, 장애 발생 시 사용자가 원인을 파악하기 어려웠습니다.',
+          en: 'PCs without Docker Desktop could not run Postgres/Qdrant/MinIO containers, and service or parsing failures were difficult for users to diagnose.',
         },
         solution: {
-          ko: '저장소·벡터 인덱스 인터페이스를 추상화해 Docker 미가동 시 SQLite, 인메모리 Qdrant, 로컬 디스크 스토리지로 자동 전환되는 폴백 경로를 구현했습니다.',
-          en: 'Abstracted relational, vector, and object storage interfaces to fall back automatically to SQLite, in-memory Qdrant, and local disk.',
+          ko: '저장소·벡터 인덱스 어댑터를 추상화해 Docker 미가동 시 SQLite·인메모리 Qdrant·로컬 디스크로 자동 폴백하도록 구현하고, 구조화 오류 카탈로그(CHAT-001, IDX-001 등)와 진단 보고서 내보내기를 추가했습니다.',
+          en: 'Abstracted persistence adapters for automatic SQLite/in-memory Qdrant/local-disk fallback and added structured error codes (CHAT-001, IDX-001) with diagnostic report export.',
         },
         result: {
-          ko: 'Docker 설치 여부에 관계없이 로컬 환경에서 문서 업로드·검색·질의응답을 실행할 수 있게 했습니다.',
-          en: 'Enabled local document ingestion, retrieval, and Q&A execution with or without Docker.',
+          ko: 'Docker 유무와 관계없이 로컬 RAG를 구동할 수 있게 되었고, 문서 색인 실패나 모델 연결 오류를 UI에서 즉시 추적·복구할 수 있습니다.',
+          en: 'Enabled local RAG execution with or without Docker while surfacing actionable recovery paths for indexing or model errors directly in the UI.',
         },
       },
     ],
     resultMetrics: [
       {
-        label: { ko: '로컬 실행 아키텍처', en: 'Local-First Architecture' },
-        value: { ko: '로컬 LLM + 온디바이스 임베딩', en: 'Local LLM + On-Device Embedding' },
+        label: { ko: '테스트 및 릴리스', en: 'Tests & Release' },
+        value: { ko: 'xUnit 50 + pytest 68 · v0.3.3', en: '50 xUnit + 68 pytest · v0.3.3' },
         description: {
-          ko: '외부 클라우드 API 의존성을 줄인 문서 파싱·검색·응답 생성 파이프라인 구현',
-          en: 'End-to-end local parsing, vector retrieval, and LLM generation pipeline',
+          ko: '클라이언트·백엔드 자동화 단위/통합·장애 주입 테스트 통과 및 GitHub Releases Velopack 원클릭 설치/업데이트 배포',
+          en: 'Passing client & backend automated/hardening suites with Velopack Setup.exe, Portable ZIP, and auto-update releases on GitHub',
         },
       },
       {
-        label: { ko: '시스템 실행 안정성', en: 'Runtime Reliability' },
-        value: { ko: 'Launcher + Storage Fallback', en: 'Launcher + Storage Fallback' },
+        label: { ko: '로컬 아키텍처', en: 'Local Architecture' },
+        value: { ko: 'Zero Data Egress · 통합 WPF 앱', en: 'Zero Data Egress · Unified WPF' },
         description: {
-          ko: 'Windows 프로세스 수명주기 관리 및 Docker/SQLite 환경 적응형 스토리지 전환 구현',
-          en: 'Windows process lifecycle management and adaptive Docker/SQLite storage fallback',
+          ko: '외부 전송 0 바이트 로컬 Ollama/bge-m3 추론, Qdrant+PostgreSQL 이중 인가 및 Docker/SQLite 환경 적응형 폴백',
+          en: 'Zero external data egress via local Ollama/bge-m3, Qdrant+PostgreSQL dual authorization, and adaptive Docker/SQLite fallback',
+        },
+      },
+      {
+        label: { ko: '로컬 벤치마크 (20문항 실측)', en: 'Local Benchmark (20 Queries)' },
+        value: { ko: '트랩 질문 거절 100% (5/5)', en: '100% Trap Refusal (5/5)' },
+        description: {
+          ko: 'qwen2.5:7b + BAAI/bge-m3 실측 기준(사내 규정 PDF 3종, 유효 15·트랩 5문항) 미근거 주장률 0.0%, 충실도 73.3%',
+          en: 'Measured on 3 policy PDFs (15 valid + 5 trap queries) with qwen2.5:7b + bge-m3: 0.0% unsupported claim rate and 73.3% faithfulness',
         },
       },
     ],
     lessonsLearned: [
       {
-        ko: '로컬 AI 서비스는 모델 연동 자체보다 프로세스 실행·종료 관리, 환경별 스토리지 폴백, 검색과 생성 단계의 분리 추적(Trace) 같은 시스템 구현 완성도가 실사용성을 좌우한다는 점을 확인했습니다.',
-        en: 'Confirmed that usability of local AI software depends heavily on systems engineering—process lifecycle control, storage fallbacks, and transparent retrieval/generation tracing.',
+        ko: '로컬 AI 제품은 모델 성능만큼이나 원클릭 실행 경험, External/Managed 서비스 수명주기 제어, 인용 근거·원문 대조 UI, 구조화된 오류 진단 같은 시스템 엔지니어링 완성도가 실사용성을 좌우함을 확인했습니다.',
+        en: 'Confirmed that practical local AI software depends as much on systems engineering—one-click launch, External/Managed lifecycle control, citation verification, and structured diagnostics—as on the underlying LLM.',
       },
     ],
     limitations: [
       {
-        ko: '구현 범위 기준 PDF 문서 파싱과 밀집 벡터(Dense) 검색 중심으로 구성되어 있으며, DOCX·PPTX·Markdown 파서 확장과 키워드(BM25) 결합 하이브리드 검색은 미구현 상태입니다.',
-        en: 'Current completed scope focuses on PDF parsing and dense vector retrieval; DOCX/PPTX/Markdown parsers and BM25 hybrid search remain unimplemented.',
+        ko: '현재 파싱 범위는 PDF·TXT 문서와 밀집 벡터(Dense) 검색 중심이며, DOCX·PPTX·Markdown 파서 확장과 키워드(BM25) 결합 하이브리드 검색은 향후 과제로 남아 있습니다.',
+        en: 'Current ingestion targets PDF/TXT documents with dense vector retrieval; DOCX/PPTX/Markdown parsers and BM25 hybrid search remain future work.',
       },
     ],
     nextSteps: [
       {
-        ko: '향후 확장 과제: DOCX·PPTX·Markdown 문서 파서 추가, BM25 + 벡터 하이브리드 검색 및 Reranker 도입 검토.',
-        en: 'Future scope: adding DOCX/PPTX/Markdown parsers and evaluating BM25 + vector hybrid search with reranking.',
+        ko: 'DOCX·PPTX·Markdown 문서 파서 추가, BM25 + 벡터 하이브리드 검색 및 Reranker 도입을 통한 검색 재현율 개선 검토.',
+        en: 'Expanding parsers to DOCX/PPTX/Markdown and evaluating BM25 + dense hybrid search with reranking to improve retrieval recall.',
       },
     ],
     links: [
       {
         label: { ko: 'GitHub 저장소 (dograc)', en: 'GitHub Repository (dograc)' },
         url: 'https://github.com/minwoo1119/dograc',
+      },
+      {
+        label: { ko: 'GitHub Releases (v0.3.3 설치 파일)', en: 'GitHub Releases (v0.3.3 Installer)' },
+        url: 'https://github.com/minwoo1119/dograc/releases/latest',
       },
     ],
   },
