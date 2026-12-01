@@ -564,226 +564,286 @@ export const projectsDetailData: ProjectDetailInfo[] = [
     id: 3,
     category: 'featuredVision',
     title: {
-      ko: 'Video-based 7-Segment OCR System',
-      en: 'Video-based 7-Segment OCR System',
+      ko: 'VideOCR : 7-Segment 동영상 OCR 데스크톱 도구',
+      en: 'VideOCR: Video-based 7-Segment OCR Tool',
     },
     oneLiner: {
-      ko: 'LightSVTR와 ONNX Runtime, 시간축 보정 알고리즘을 적용한 실시간 7-Segment 비전 OCR',
-      en: 'A real-time 7-segment vision OCR application with LightSVTR, ONNX Runtime, and time-series calibration.',
+      ko: '동영상 속 7-Segment 디스플레이 숫자를 다중 ROI, 로컬 ONNX Runtime(Tinnci LightSVTR), 시간 보정·검토 워크플로로 추출·시각화하는 .NET 10/WPF 데스크톱 애플리케이션',
+      en: 'A .NET 10/WPF Windows desktop application that extracts and visualizes 7-segment display values from video using multi-ROI, local ONNX Runtime (Tinnci LightSVTR), and temporal validation.',
     },
     overview: {
-      ko: '생산 현장 및 측정 장비의 7-Segment 디스플레이 영상을 분석하여 LED 플리커 현상, 조명 변화, 부분 가림 환경에서도 안정적으로 숫자를 인식하는 WPF 기반 비전 소프트웨어입니다. LightSVTR 경량 모델과 ONNX Runtime, 시간축 연속성 보정 필터를 통합했습니다.',
-      en: 'A WPF-based vision application that analyzes 7-segment display video feeds from production and measurement equipment, reliably recognizing numeric values despite LED flicker, lighting changes, and partial occlusions via LightSVTR, ONNX Runtime, and time-series consistency filtering.',
+      ko: '계측기, 전원 공급 장치, 실험 장비 등에 표시되는 7-Segment 숫자를 동영상에서 일정 시간 간격으로 자동 추출·기록하는 Windows 데스크톱 OCR 도구입니다. Domain·Application·Infrastructure·Presentation(WPF) 4계층 Clean Architecture로 영상 디코딩(OpenCvSharp), 로컬 ONNX 추론(Tinnci LightSVTR), 시간 보정·검토 워크플로, ScottPlot 5 시각화, CSV/JSON 및 .vocr 프로젝트 저장, Velopack 자동 업데이트까지 엔드투엔드로 구현했습니다.',
+      en: 'A Windows desktop OCR tool that automatically extracts and logs 7-segment display readings from video recordings of power supplies, meters, and lab instruments at configurable time intervals. Built with 4-layer Clean Architecture (Domain, Application, Infrastructure, WPF Presentation) combining OpenCvSharp frame extraction, local ONNX Runtime inference (Tinnci LightSVTR), temporal validation, ScottPlot 5 plotting, CSV/JSON/.vocr persistence, and Velopack auto-updates.',
     },
     problemStatement: {
-      ko: '산업용 아날로그/디지털 계측 장비의 수치를 자동 로깅하기 위해 카메라로 7-Segment LED 화면을 촬영할 때, 교류 전원 주파수에 의한 LED 플리커(Flicker) 현상과 주변 조명 반사로 인해 일반적인 OCR이 특정 프레임에서 숫자를 심각하게 오인식하는 문제가 있었습니다. 30 FPS 실시간 비디오 스트림에서 플리커 노이즈를 시간축으로 보정하고 수치를 안정적으로 인식하는 시스템이 필요했습니다.',
-      en: 'Automated logging of 7-segment digital displays from analog/digital measuring instruments was plagued by LED flickering caused by AC power cycles, causing standard OCRs to intermittently misread values in video feeds. The project required a robust real-time vision system with temporal consistency filtering to eliminate flicker-induced recognition failures at 30 FPS.',
+      ko: '실험 및 장비 측정 동영상에서 7-Segment 수치를 수동으로 받아 적는 작업은 반복 부담과 오기 위험이 큽니다. 반면 일반 OCR을 단순 적용하면 LED 플리커(깜빡임), 조명 편차, 저신뢰 프레임으로 인해 순간 오인식이 발생하고, 다채널 계측기(전압·전류 등)의 복수 영역을 동시에 관리하거나 오인식 항목만 선별 검토·수정하며 원본 의미를 보존하는 작업 흐름이 부족했습니다.',
+      en: 'Manually transcribing 7-segment readings from instrument video recordings is tedious and error-prone, while naive single-frame OCR suffers from LED flicker, brightness variation, and low-confidence frames. A practical engineering tool needed multi-ROI channel management (e.g., voltage and current), local offline inference, temporal validation for suspicious frames, and an auditable review/correction workflow that never silently replaces failures with zeros.',
     },
     constraints: [
       {
-        type: { ko: '실시간 비디오 프레임', en: 'Real-time Video Throughput' },
+        type: { ko: '100% 로컬 오프라인 추론', en: '100% Local Offline Inference' },
         description: {
-          ko: '카메라 영상 입력 기준 30 FPS (33ms 이내) 프레임 드롭 없는 고속 연속 추론',
-          en: 'Continuous 30 FPS (<33ms per frame) inference without frame drops on camera feeds.',
+          ko: '동영상과 측정 데이터를 외부 API로 전송하지 않고 로컬 ONNX Runtime CPU 환경에서 안정적으로 추론 및 모델 교체 지원',
+          en: 'Runs all video decoding and ONNX Runtime inference locally without external API calls, supporting drop-in model folders.',
         },
       },
       {
-        type: { ko: 'LED 플리커 제약', en: 'LED Flickering Constraints' },
+        type: { ko: 'LED 플리커 및 저신뢰 대응', en: 'Flicker & Low-Confidence Handling' },
         description: {
-          ko: '카메라 셔터 스피드와 LED 구동 주파수 차이로 발생하는 세그먼트 소실 방어',
-          en: 'Overcoming momentary segment disappearance caused by camera shutter and LED PWM cycles.',
+          ko: '깜빡임·신뢰도 저하·자릿수 변화·급격한 수치 변동을 이상 신호로 감지하고 인접 프레임 재검증 및 검토 상태를 구분',
+          en: 'Detects flicker, low confidence, digit-count shifts, and sudden value jumps, re-checking neighboring frames and flagging items for review.',
         },
       },
       {
-        type: { ko: '경량 엣지 하드웨어', en: 'Lightweight CPU Target' },
+        type: { ko: '원본 데이터 무결성 보존', en: 'Data Integrity Preservation' },
         description: {
-          ko: '고가 외장 GPU 없이 일반 산업용 PC CPU 환경에서 안정적 구동',
-          en: 'Reliable real-time operation on standard industrial PC CPUs without dedicated GPUs.',
+          ko: '인식 실패나 결측값을 임의의 0으로 치환하지 않고 원문·신뢰도·보정 근거·수동 수정 이력을 명확히 보존',
+          en: 'Preserves raw OCR text, confidence, temporal evidence, and manual overrides without ever silently substituting 0 for failed readings.',
+        },
+      },
+      {
+        type: { ko: 'Clean Architecture 계층 분리', en: 'Clean Architecture Isolation' },
+        description: {
+          ko: 'Domain·Application 계층이 WPF, OpenCvSharp, ONNX Runtime 구체 구현에 의존하지 않도록 포트·어댑터 구조 유지',
+          en: 'Keeps Domain and Application layers independent of WPF, OpenCvSharp, and ONNX Runtime via port/adapter interfaces.',
         },
       },
     ],
     architectureSteps: [
       {
         step: '01',
-        title: { ko: 'Dynamic ROI Selection', en: 'Dynamic ROI Selection' },
+        title: { ko: 'Multi-ROI & OpenCvSharp Frame Extraction', en: 'Multi-ROI & OpenCvSharp Frame Extraction' },
         description: {
-          ko: '사용자 지정 또는 자동 템플릿 매칭을 통한 7-Segment 디스플레이 영역 크롭',
-          en: 'Interactive or template-matching based ROI cropping of the 7-segment display area.',
+          ko: '원본 해상도 기준 정규화 좌표로 복수 ROI(이름·단위·임계값·모드·전처리)를 관리하고, 타임스탬프별 프레임 추출 후 Clone() 기반 연속 메모리 버퍼로 크롭',
+          en: 'Manages multiple resolution-independent ROIs (name, unit, threshold, mode, preprocessing) and extracts contiguous cropped frame buffers via OpenCvSharp Clone().',
         },
       },
       {
         step: '02',
-        title: { ko: 'Contrast & Adaptive Binarization', en: 'Contrast & Adaptive Binarization' },
+        title: { ko: 'Preprocess & Tinnci LightSVTR ONNX Inference', en: 'Preprocess & Tinnci LightSVTR ONNX Inference' },
         description: {
-          ko: 'LED 세그먼트 발광 대비를 강조하고 외부 조명 반사를 차단하는 적응형 이진화',
-          en: 'Adaptive thresholding isolating luminous LED segments from ambient glare.',
+          ko: 'ROI별 전처리 프리셋(Original/MinMax/CLAHE/AdaptiveThreshold)과 높이 128 비율 리사이즈·우측 패딩([1,1,128,256] NCHW) 후 ONNX Runtime 추론 및 CTC Greedy 디코딩 수행',
+          en: 'Applies per-ROI preprocessing presets, height-128 aspect-preserving resize with right zero-padding ([1,1,128,256] NCHW), local ONNX Runtime inference, and CTC greedy decoding.',
         },
       },
       {
         step: '03',
-        title: { ko: 'LightSVTR ONNX Inference', en: 'LightSVTR ONNX Inference' },
+        title: { ko: 'Anomaly Detection & Temporal Validation', en: 'Anomaly Detection & Temporal Validation' },
         description: {
-          ko: '경량 트랜스포머 기반 LightSVTR 모델의 ONNX Runtime CPU 고속 추론',
-          en: 'Lightweight transformer LightSVTR inference running on ONNX Runtime CPU engine.',
+          ko: 'RecognitionAnomalyDetector가 저신뢰·자릿수 변화·급변동을 탐지하고, TemporalCorrectionEvaluator가 인접 시점(±오프셋) 프레임 합의로 보정 또는 ReviewRequired 판정',
+          en: 'RecognitionAnomalyDetector flags low confidence, digit-count changes, or sudden jumps; TemporalCorrectionEvaluator cross-checks ±offset neighboring frames or marks ReviewRequired.',
         },
       },
       {
         step: '04',
-        title: { ko: 'Time-Series Continuity Calibration', en: 'Time-Series Continuity Calibration' },
+        title: { ko: 'WPF 3-Pane Workspace, ScottPlot 5 & Velopack', en: 'WPF 3-Pane Workspace, ScottPlot 5 & Velopack' },
         description: {
-          ko: '슬라이딩 윈도우 신뢰도 가중치 기반 인접 프레임 시간축 이상치 필터링 및 복원',
-          en: 'Sliding-window temporal consistency filtering eliminating single-frame flicker anomalies.',
+          ko: '라이트/다크 3-Pane UI, 레코드 검사기 수동 수정·원본 복원, 영상-그래프 타임라인 양방향 동기화(ScottPlot 5), CSV/JSON/.vocr 저장 및 Velopack 자동 업데이트 연동',
+          en: 'Provides a light/dark 3-pane workspace, record inspector for manual edits/revert, video-synchronized ScottPlot 5 charts, CSV/JSON/.vocr persistence, and Velopack auto-updates.',
         },
       },
     ],
-    performanceComparisons: [
-      {
-        metric: { ko: '플리커 오인식률 (Error Rate)', en: 'Flicker Misread Rate' },
-        before: { ko: '단일 프레임 OCR: 14.8% (깜빡임 오류)', en: 'Single-frame OCR: 14.8%' },
-        after: { ko: '시간축 보정 필터: 0.0% (완전 제거)', en: 'Temporal filtering: 0.0% (Zero flicker error)' },
-        improvement: { ko: '플리커 오인식 완벽 방어', en: '100% Elimination of Flicker Glitches' },
-      },
-      {
-        metric: { ko: 'CPU 추론 속도 (FPS)', en: 'CPU Inference FPS' },
-        before: { ko: '표준 딥러닝 OCR: 9 FPS (지연 발생)', en: 'Standard OCR: 9 FPS' },
-        after: { ko: 'LightSVTR ONNX: 32 FPS (실시간 보장)', en: 'LightSVTR ONNX: 32 FPS' },
-        improvement: { ko: '+255% 속도 향상', en: '+255% FPS Increase on CPU' },
-      },
-    ],
-    startDate: new Date('2026-07-01'),
-    endDate: new Date('2026-09-30'),
-    teamInfo: { ko: 'Vision & AI Developer', en: 'Vision & AI Developer' },
+    startDate: new Date('2026-08-06'),
+    endDate: new Date('2026-11-30'),
+    periodText: { ko: '2026.08 – 2026.11', en: '2026.08 – 2026.11' },
+    teamInfo: { ko: '개인 프로젝트 (1인 개발)', en: 'Solo Project' },
     contribution: {
-      ko: 'LightSVTR 모델 ONNX 변환 및 추론 파이프라인, 시간축 이상치 보정 알고리즘, Clean Architecture 계층 분리를 구현했습니다.',
-      en: 'Implemented LightSVTR ONNX conversion, inference pipeline, time-series outlier calibration, and Clean Architecture layering.',
+      ko: '4계층 Clean Architecture 설계, OpenCvSharp 영상·크롭 서비스, Tinnci LightSVTR ONNX 전처리·CTC 디코더, 시간 보정·검토 파이프라인, 상용형 WPF 3-Pane 라이트/다크 UI, ScottPlot 5 그래프, xUnit 테스트 및 Velopack 릴리스 자동화 전체를 구현했습니다.',
+      en: 'Designed and built the entire 4-layer Clean Architecture app, OpenCvSharp frame/crop services, Tinnci LightSVTR ONNX preprocessing & CTC decoder, temporal validation pipeline, light/dark 3-pane WPF UI, ScottPlot 5 charts, xUnit test suite, and Velopack GitHub Releases automation.',
     },
     images: [
-      image('/img/tech/seven_segment_ocr_dashboard.png', '7-Segment OCR 분석 화면', '7-Segment OCR analysis interface'),
+      image(
+        '/img/tech/seven_segment_ocr_dashboard.png',
+        'VideOCR 라이트 테마 3-Pane 메인 워크스페이스 (Multi-ROI Voltage·Current 인식, 결과표 및 레코드 검사기)',
+        'VideOCR light-theme 3-pane workspace with Multi-ROI (Voltage/Current), results table, and record inspector'
+      ),
     ],
     techChoices: [
       {
-        name: 'LightSVTR + ONNX Runtime',
+        name: 'C# · .NET 10 · WPF (CommunityToolkit.Mvvm)',
         reason: {
-          ko: '경량 텍스트 인식 트랜스포머 모델을 ONNX Runtime으로 구동하여 CPU 환경에서도 30fps 영상 처리를 보장했습니다.',
-          en: 'Ran a lightweight text recognition transformer on ONNX Runtime to guarantee 30 fps video processing on CPU.',
+          ko: 'Windows 데스크톱 환경에서 비동기 분석 실행(UI 스레드 분리), MVVM 데이터 바인딩, 접이식 3-Pane 레이아웃과 라이트/다크 테마를 안정적으로 구현하기 위해 선택했습니다.',
+          en: 'Enabled responsive Windows desktop UI with background async analysis, MVVM binding, collapsible 3-pane layout, and light/dark themes.',
         },
       },
       {
-        name: 'Time-Series Calibration Filter',
+        name: 'ONNX Runtime 1.28 · Tinnci LightSVTR',
         reason: {
-          ko: 'LED 디스플레이의 주기적인 플리커로 인한 순간적 오인식을 인접 프레임 간 연속성 검증으로 완벽히 제거했습니다.',
-          en: 'Eliminated momentary misreads caused by LED flicker using inter-frame temporal continuity validation.',
+          ko: '외부 API 없이 로컬에서 7-Segment 숫자를 고속 추론하고, models/ 디렉터리 메타데이터(model.json, labels.json) 기반으로 인식 모델을 교체·확장할 수 있도록 구성했습니다.',
+          en: 'Provided local offline 7-segment inference with pluggable model directories driven by model.json and labels.json metadata.',
         },
       },
       {
-        name: 'Clean Architecture & Factory Pattern',
+        name: 'OpenCvSharp 4.13',
         reason: {
-          ko: '추후 다른 OCR 모델이나 비전 알고리즘으로 손쉽게 교체할 수 있도록 도메인/인프라/UI 계층을 분리했습니다.',
-          en: 'Separated domain, infrastructure, and UI layers with factory patterns for easy model swapping.',
+          ko: 'MP4·AVI·MOV·MKV 등 다양한 동영상의 타임스탬프 기반 프레임 추출, 정규화 ROI 크롭 및 대비 스트레칭·CLAHE·적응형 이진화 전처리를 일관되게 처리했습니다.',
+          en: 'Handled multi-format video decoding, timestamp-based frame seeking, normalized ROI cropping, and contrast/threshold preprocessing.',
+        },
+      },
+      {
+        name: 'ScottPlot 5 · Serilog · xUnit · Velopack 1.2',
+        reason: {
+          ko: 'ScottPlot 5로 영상 타임라인과 동기화된 고성능 수치 그래프(PNG/JPEG/SVG 저장)를 구현하고, xUnit 3계층 테스트와 GitHub Actions + Velopack으로 Setup.exe/Portable/자동 업데이트 배포를 자동화했습니다.',
+          en: 'Delivered video-synchronized ScottPlot 5 plotting (PNG/JPEG/SVG export), 3-layer xUnit automated testing, and GitHub Actions + Velopack installer/portable auto-update releases.',
         },
       },
     ],
     keyFeatures: [
       {
-        title: { ko: '동적 ROI 설정 및 실시간 프레임 스트리밍', en: 'Dynamic ROI Setup & Real-time Frame Streaming' },
+        title: {
+          ko: '다중 ROI 탐색기, ROI별 개별 설정 및 라이트·다크 테마',
+          en: 'Multi-ROI Explorer, Per-ROI Config & Light/Dark Themes',
+        },
         description: {
-          ko: '카메라 및 비디오 입력에서 관심 영역(ROI)을 드래그하여 지정하고 즉시 추론을 개시하는 사용자 친화적 UI를 제공합니다.',
-          en: 'Enables users to drag-select ROIs on video inputs and start real-time inference immediately.',
+          ko: '하나의 계측기 영상에서 Voltage(V), Current(A) 등 복수 ROI를 정규화 좌표로 동시에 정의하고, ROI마다 단위·신뢰도 임계값·인식 모드(StableValue 등)·전처리 프리셋을 개별 지정할 수 있습니다. 접이식 사이드 패널과 라이트/다크 테마를 지원합니다.',
+          en: 'Define multiple resolution-independent ROIs (e.g., Voltage, Current) on a single video with per-ROI unit, confidence threshold, recognition mode (StableValue), and preprocessing preset, inside a collapsible light/dark desktop workspace.',
         },
         images: [
-          image('/img/tech/seven_segment_roi_streaming.png', 'ROI 지정 및 스트리밍', 'ROI selection and streaming view'),
+          image(
+            '/img/tech/seven_segment_roi_streaming.png',
+            '다크 테마 UI 및 좌측 ROI 탐색기·ROI 속성(단위, 임계값, 인식 모드, 전처리, 정규화 좌표)',
+            'Dark-theme workspace showing the ROI Explorer and per-ROI properties (unit, threshold, mode, preprocessing, normalized coordinates)'
+          ),
         ],
       },
       {
-        title: { ko: '시간축 이상치 필터링 및 복원', en: 'Time-series Outlier Filtering & Reconstruction' },
+        title: {
+          ko: '시간 보정(Temporal Validation) 및 레코드 검사·수정 워크플로',
+          en: 'Temporal Validation & Record Review/Correction Workflow',
+        },
         description: {
-          ko: '급격한 인식값 변동(Jitter)이 발생할 때 이전 프레임의 신뢰도 가중치와 이동 평균을 비교하여 오인식을 자동 보정합니다.',
-          en: 'Automatically calibrates erratic reading spikes (jitter) by comparing prior frame confidence and moving averages.',
+          ko: '신뢰도 미만, 자릿수 변화, 급격한 수치 변동이 감지되면 인접 시점(±오프셋) 프레임을 재인식해 합의 결과를 근거와 함께 기록합니다. 우측 결과 패널의 전체·검토 필요·보정·수정 필터 탭과 레코드 검사기에서 OCR 원문을 보존한 채 최종값을 수동 수정하거나 원본으로 복원할 수 있습니다.',
+          en: 'Re-evaluates neighboring frames (±offset) when low confidence, digit-count shifts, or sudden jumps occur. Filter tabs (All / Needs Review / Corrected) and the Record Inspector allow manual overrides and one-click revert while preserving raw OCR output.',
         },
         images: [
-          image('/img/tech/seven_segment_time_series_calibration.png', '시간축 데이터 보정 그래프', 'Time-series data calibration graph'),
+          image(
+            '/img/tech/seven_segment_time_series_calibration.png',
+            '보정·수정 필터 탭 및 레코드 검사기를 통한 저신뢰 항목 검토·수동 수정 적용 화면',
+            'Corrected/Edited filter tab and Record Inspector applying a manual correction while preserving raw OCR values'
+          ),
         ],
       },
       {
-        title: { ko: '측정 데이터 로깅 및 CSV/Excel 내보내기', en: 'Measurement Data Logging & Export' },
+        title: {
+          ko: 'ScottPlot 5 시간별 수치 그래프 동기화 및 CSV/JSON·.vocr 저장',
+          en: 'Video-Synchronized ScottPlot 5 Charts & CSV/JSON/.vocr Persistence',
+        },
         description: {
-          ko: '시간대별 인식 숫자와 변화 추이를 차트로 시각화하고 품질 관리용 리포트 파일로 즉시 출력합니다.',
-          en: 'Visualizes time-series digit trends in charts and exports reports to CSV/Excel for QA logging.',
+          ko: '내장 수치 그래프 탭과 독립 그래프 창에서 다중 ROI 시계열 추이를 확인하고, 그래프 시점 클릭 시 해당 동영상 프레임과 결과 행으로 즉시 이동합니다. 분석 결과는 UTF-8 BOM CSV·JSON으로 내보내고, 작업 상태 전체를 .vocr 프로젝트 파일로 원자적 저장·복원할 수 있습니다.',
+          en: 'Displays multi-ROI time-series trends in an embedded graph tab or pop-out window synchronized with the video playback cursor. Exports UTF-8 BOM CSV/JSON and saves/restores full workspaces atomically as .vocr project files.',
         },
         images: [
-          image('/img/tech/seven_segment_data_logging_stats.png', '데이터 로깅 및 통계 시각화', 'Data logging and trend analytics'),
+          image(
+            '/img/tech/seven_segment_data_logging_stats.png',
+            'ScottPlot 5 수치 그래프 탭(Voltage/Current 다중 시리즈, 5초 시점 동기화 커서 및 이미지 저장·CSV/JSON 내보내기)',
+            'Embedded ScottPlot 5 graph tab plotting Voltage/Current series synchronized with the 5s playback cursor and CSV/JSON export controls'
+          ),
         ],
       },
     ],
     roleDetails: [
       {
-        ko: 'LightSVTR 모델을 커스텀 7-Segment 데이터로 미세조정 후 ONNX로 변환',
-        en: 'Fine-tuned LightSVTR on custom 7-segment data and converted it to ONNX format.',
+        ko: 'Domain·Application·Infrastructure·Presentation(WPF) 4계층 Clean Architecture 및 DI 호스트 구성',
+        en: 'Structured 4-layer Clean Architecture (Domain, Application, Infrastructure, WPF Presentation) with Microsoft.Extensions.Hosting DI.',
       },
       {
-        ko: 'C# OpenCvSharp 기반 실시간 비디오 프레임 파이프라인 및 CTC Greedy Decoder 구현',
-        en: 'Implemented C# OpenCvSharp video frame pipeline and CTC greedy decoder.',
+        ko: 'Tinnci LightSVTR ONNX 모델의 [1,1,128,256] NCHW 전처리 파이프라인, CTC Greedy 디코더 및 모델 자동 스캔 팩토리 구현',
+        en: 'Implemented [1,1,128,256] NCHW preprocessing, CTC greedy decoder, and dynamic model-folder discovery for Tinnci LightSVTR ONNX.',
       },
       {
-        ko: '시간축 이동 윈도우 보정 알고리즘을 통한 플리커 오인식률 제로화',
-        en: 'Zeroed flicker-related misreads using a sliding temporal window calibration algorithm.',
+        ko: 'RecognitionAnomalyDetector와 TemporalCorrectionEvaluator 기반 인접 프레임 재검증·StableValue 모드 및 레코드 검사기 구현',
+        en: 'Built RecognitionAnomalyDetector, TemporalCorrectionEvaluator (±offset neighbor verification & StableValue mode), and the Record Inspector.',
+      },
+      {
+        ko: '다중 ROI 탐색기, ScottPlot 5 그래프-영상 동기화, UTF-8 BOM CSV/JSON 내보내기 및 원자적 .vocr 프로젝트 저장·복원 구현',
+        en: 'Built Multi-ROI explorer, video-synchronized ScottPlot 5 graphs, UTF-8 BOM CSV/JSON export, and atomic .vocr project save/restore.',
+      },
+      {
+        ko: 'Domain·Application·Infrastructure 3계층 xUnit 자동화 테스트(18개 테스트 파일)와 GitHub Actions + Velopack v1.0.0 릴리스 파이프라인 구축',
+        en: 'Added 18 xUnit test files across Domain/Application/Infrastructure and automated win-x64 Velopack v1.0.0 releases via GitHub Actions.',
       },
     ],
     troubleshooting: [
       {
         problem: {
-          ko: '카메라 셔터 속도와 7-Segment LED 점멸 주기가 간섭하여 특정 프레임에서 숫자의 일부 획이 사라져 오인식이 발생했습니다.',
-          en: 'Interference between camera shutter speed and LED multiplexing caused missing segment strokes in isolated frames.',
+          ko: 'OpenCvSharp에서 원본 프레임의 ROI 서브매트릭스를 그대로 Marshal.Copy할 경우 비연속 메모리 stride 때문에 크롭 이미지가 깨지거나 오인식이 발생하는 문제가 있었습니다.',
+          en: 'Copying an OpenCvSharp ROI sub-matrix directly without contiguous stride caused distorted cropped buffers and recognition failures.',
         },
         solution: {
-          ko: '단일 프레임 판단 대신 최근 5개 프레임의 소프트맥스 확률 분포를 누적하여 종합 판정하는 시간축 누적 디코딩을 설계했습니다.',
-          en: 'Designed temporal accumulated decoding that aggregates softmax probability distributions across 5 consecutive frames.',
+          ko: 'OpenCvFrameCropService에서 서브매트릭스에 .Clone()을 적용해 정확한 ROI stride의 연속 메모리 버퍼를 보장하고, 단위 테스트로 픽셀 무결성을 검증했습니다.',
+          en: 'Applied .Clone() to the ROI sub-matrix in OpenCvFrameCropService to guarantee contiguous memory stride and covered it with unit tests.',
         },
         result: {
-          ko: '플리커로 인한 누락 프레임이 발생해도 100% 온전한 숫자 시퀀스를 안정적으로 복원했습니다.',
-          en: 'Successfully restored 100% complete digit sequences even during severe flickering.',
+          ko: '다양한 해상도와 다중 ROI 좌표 조합에서도 안정적인 크롭 입력과 Colab 기준 전처리 1:1 정합성을 확보했습니다.',
+          en: 'Guaranteed clean cropped buffers across resolutions and multi-ROI coordinates, matching the Colab reference preprocessing pipeline.',
+        },
+      },
+      {
+        problem: {
+          ko: '7-Segment LED 플리커나 저신뢰 프레임에서 단일 시점 OCR이 오인식되더라도 자동 보정값이 사용자 확인 없이 확정되면 측정 신뢰도가 훼손될 위험이 있었습니다.',
+          en: 'Single-frame LED flicker or low-confidence readings risked corrupting logged data if silently overwritten without operator visibility.',
+        },
+        solution: {
+          ko: '이상 신호 감지 시 인접 프레임(±오프셋) 합의로 보정 근거를 남기되 자동 보정 항목도 ReviewRequired 상태로 가시화하고, 레코드 검사기에서 OCR 원문 확인·수동 수정·원본 복원이 가능하도록 설계했습니다.',
+          en: 'Recorded neighbor-frame evidence for temporal corrections while keeping corrected items flagged as ReviewRequired for verification, manual override, or revert in the Record Inspector.',
+        },
+        result: {
+          ko: '인식 실패값을 임의의 0으로 대체하지 않고 원문과 보정 이력을 투명하게 추적할 수 있는 감사 가능한(Auditable) 검토 워크플로를 완성했습니다.',
+          en: 'Established an auditable review workflow that preserves raw OCR output and correction history without silent zero-substitution.',
         },
       },
     ],
     resultMetrics: [
       {
-        label: { ko: '처리 속도', en: 'Processing FPS' },
-        value: { ko: '45+ FPS (CPU)', en: '45+ FPS (CPU)' },
+        label: { ko: '아키텍처 및 테스트', en: 'Architecture & Tests' },
+        value: { ko: '4계층 Clean Architecture · xUnit 18종', en: '4-Layer Clean Arch · 18 Test Suites' },
         description: {
-          ko: 'GPU 없이 일반 인텔 CPU 환경에서 45fps 실시간 처리 달성',
-          en: 'Achieved 45+ fps real-time throughput on standard Intel CPUs without GPU',
+          ko: 'Domain·Application·Infrastructure 3계층 단위·통합 테스트(ROI·시간 보정·ONNX·Colab 정합성·내보내기) 구축',
+          en: 'Automated xUnit suites covering Domain rules, multi-ROI pipeline, temporal validation, ONNX/Colab parity, and exporters',
         },
       },
       {
-        label: { ko: '연속 인식 안정성', en: 'Continuous Stability' },
-        value: { ko: '99.2%', en: '99.2%' },
+        label: { ko: '배포 및 업데이트', en: 'Packaging & Release' },
+        value: { ko: 'Velopack v1.0.0 · win-x64', en: 'Velopack v1.0.0 · win-x64' },
         description: {
-          ko: '플리커 및 조명 변동 상황에서의 연속 인식 성공률',
-          en: 'Continuous recognition success rate under flicker and ambient lighting shifts',
+          ko: 'GitHub Actions 태그 기반 자동 테스트, Setup.exe/Portable ZIP 패키징 및 앱 내 GitHub Releases 자동 업데이트 구현',
+          en: 'Automated GitHub Actions tag releases producing Setup.exe, Portable ZIP, delta packages, and in-app auto-updates',
+        },
+      },
+      {
+        label: { ko: '핵심 워크플로', en: 'Core Workflow' },
+        value: { ko: '100% 로컬 ONNX · Multi-ROI', en: '100% Local ONNX · Multi-ROI' },
+        description: {
+          ko: '외부 API 없이 다중 채널 동시 인식, 시간 보정·레코드 검사기, ScottPlot 5 그래프 동기화 및 .vocr 프로젝트 저장 지원',
+          en: 'Offline multi-channel OCR with temporal validation, record inspector, video-synced ScottPlot 5 graphs, and .vocr project persistence',
         },
       },
     ],
     lessonsLearned: [
       {
-        ko: '영상 기반 인식 시스템에서는 단일 프레임의 AI 정확도보다 프레임 간의 시간적 연속성을 모델링하는 것이 실환경 안정성에 결정적임을 깨달았습니다.',
-        en: 'Learned that modeling temporal continuity across frames is crucial for real-world reliability in video-based recognition.',
+        ko: '계측 데이터 도구에서는 자동 보정 정확도만큼이나 원문 보존, 검토 상태 가시화, 수동 수정·복원 경로를 제공하는 설계가 실무 신뢰성을 좌우한다는 점을 확인했습니다.',
+        en: 'Learned that in measurement tools, preserving raw readings, surfacing review status, and providing reversible manual overrides are just as critical as model accuracy.',
+      },
+      {
+        ko: 'Domain·Application을 OpenCV·ONNX·WPF에서 분리해 두었기 때문에 상용형 3-Pane UI 개편과 다중 ROI·프로젝트 저장 확장을 핵심 파이프라인 훼손 없이 진행할 수 있었습니다.',
+        en: 'Keeping Domain and Application decoupled from OpenCV, ONNX, and WPF allowed adding multi-ROI, project persistence, and a 3-pane UI redesign without destabilizing core logic.',
       },
     ],
     limitations: [
       {
-        ko: '카메라 초점이 완전히 흐려진 Defocus 블러 상황에 대한 보정은 추가적인 복원 필터가 필요합니다.',
-        en: 'Severe defocus blur requires additional image deblurring filters.',
+        ko: 'Windows x64 WPF 전용으로 구현되어 있으며, 배포 바이너리의 코드 서명(Authenticode)은 인증서 준비 시 파이프라인에 추가할 수 있도록 분리되어 있습니다.',
+        en: 'Targets Windows x64 WPF only; Authenticode code signing is prepared as a future release-pipeline extension once a certificate is provisioned.',
       },
     ],
     nextSteps: [
       {
-        ko: '다중 ROI 동시 인식 기능과 산업용 PLC 프로토콜(Modbus/TCP) 연동 모듈을 추가할 계획입니다.',
-        en: 'Planning to add multi-ROI simultaneous tracking and industrial PLC (Modbus/TCP) integration.',
+        ko: '다양한 조명·기울기 환경의 7-Segment 커스텀 데이터셋 확장과 실시간 카메라 스트림 입력 어댑터 추가를 검토하고 있습니다.',
+        en: 'Exploring expanded custom 7-segment datasets for challenging glare/tilt conditions and a live camera stream provider adapter.',
       },
     ],
     links: [
       {
-        label: { ko: 'GitHub 저장소', en: 'GitHub Repository' },
+        label: { ko: 'GitHub 저장소 (VideOCR)', en: 'GitHub Repository (VideOCR)' },
         note: privateRepoNote,
       },
     ],

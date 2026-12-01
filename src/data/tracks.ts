@@ -165,14 +165,14 @@ const allCards = {
     category,
     imgUrl: '/img/tech/seven_segment_ocr_dashboard.png',
     title: {
-      ko: 'Video-based 7-Segment OCR System : 실시간 계측기 디지털 수치 인식',
-      en: 'Video-based 7-Segment OCR System',
+      ko: 'VideOCR : 7-Segment 동영상 OCR 데스크톱 도구',
+      en: 'VideOCR: Video-based 7-Segment OCR Tool',
     },
     description: {
-      ko: 'C++/MFC 멀티스레드 영상 링 버퍼 및 OpenCV 기반 연속 비디오 스트림에서 7-Segment 디스플레이 자동 검출 및 디지털 수치 고속 실시간 판독',
-      en: 'High-speed C++/MFC multi-threaded ring buffer and OpenCV vision system detecting and reading 7-segment displays in real-time video streams.',
+      ko: '.NET 10·WPF·Clean Architecture 기반 동영상 7-Segment OCR 앱 — 다중 ROI, 로컬 ONNX Runtime(Tinnci LightSVTR), 시간 보정·검토 워크플로, ScottPlot 5 그래프 및 Velopack 자동 업데이트',
+      en: 'Windows .NET 10/WPF Clean Architecture desktop tool for 7-segment video OCR with multi-ROI, local ONNX Runtime (Tinnci LightSVTR), temporal validation, ScottPlot 5 graphing, and Velopack auto-updates.',
     },
-    techs: ['C++', 'MFC', 'OpenCV', 'Multithreading', 'Ring Buffer', 'Template Matching'],
+    techs: ['C# .NET 10', 'WPF', 'ONNX Runtime', 'OpenCvSharp', 'ScottPlot 5', 'Velopack'],
   }),
 
   qlogAnalyzer: (category: string): ProjectCardInfo => ({
