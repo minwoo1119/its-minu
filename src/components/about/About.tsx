@@ -8,46 +8,46 @@ interface AboutProps {
 
 const FOCUS_CONTENT = {
   ko: {
-    title: '엔지니어링 집중 영역',
+    title: '계측·검사 R&D 집중 영역',
     description:
-      '실제 장비와 운영 환경에서 동작하는 소프트웨어를 구현하며 실행 성능과 시스템 안정성을 개선하는 데 집중합니다.',
+      '광학·노이즈·연산 한계를 문제로 정의하고, 영상 알고리즘과 실시간 SW 아키텍처로 해결한 뒤 정량 검증하는 데 집중합니다.',
     pillars: [
       {
-        title: 'C++ & Windows Inspection SW',
+        title: 'Real-Time C++ Inspection SW',
         detail:
-          '기존 C++/MFC 검사 코드베이스를 분석해 양품조건 ROI 판정과 Variation 분리 로깅을 구현하고, 멀티스레드 결과 저장 안정성을 추적합니다.',
+          '기존 C++/MFC 검사 경로를 분석해 ROI 판정과 Variation 분리 로깅을 구현하고, 멀티스레드 결과 저장 안정성을 추적합니다. 검증 범위는 [수치 입력 필요]입니다.',
       },
       {
-        title: 'Computer Vision & AI Inference',
+        title: 'Metrology & Vision Algorithms',
         detail:
-          'YOLO·Custom CNN·PaddleOCR 파이프라인의 ONNX Runtime·TensorRT 추론 최적화(300ms → 80ms)와 결함 분석·비지도 이상 탐지를 수행합니다.',
+          'CLAHE·Watershed·Distance Transform 기반 입자 분리와 캘리브레이션 기반 Feret Diameter 계측, 저대비·노이즈 영상 분석을 수행합니다.',
       },
       {
-        title: 'Equipment IPC & AI Platforms',
+        title: 'Inference Optimization & Equipment Integration',
         detail:
-          'Python 설비 Client, WebSocket·Windows Named Pipe IPC, 원자적 모델 배포, C# DLL 연동, AI Experiment Lab과 로컬 RAG 시스템을 연결합니다.',
+          'ONNX Runtime·TensorRT로 실측 지연을 300ms에서 80ms로 단축하고, Python Client·WebSocket·Windows Named Pipe IPC·C# DLL로 장비와 AI 워크플로를 연결합니다.',
       },
     ],
   },
   en: {
-    title: 'Engineering Focus',
+    title: 'Metrology & Inspection R&D Focus',
     description:
-      'Focused on building software that runs reliably in production systems—improving execution latency, runtime stability, and equipment integration.',
+      'Focused on defining optical, noise, and compute constraints, solving them through vision algorithms and real-time software architecture, and validating the result quantitatively.',
     pillars: [
       {
-        title: 'C++ & Windows Inspection SW',
+        title: 'Real-Time C++ Inspection Software',
         detail:
-          'Extending legacy C++/MFC inspection codebases with good-condition ROI logic and separated Variation logging while investigating multi-threaded stability.',
+          'Extended a legacy C++/MFC inspection pipeline with ROI decisions and separated Variation logging while investigating multithreaded persistence; validation scope: [수치 입력 필요].',
       },
       {
-        title: 'Computer Vision & AI Inference',
+        title: 'Metrology & Vision Algorithms',
         detail:
-          'Optimizing YOLO, Custom CNN, and PaddleOCR pipelines via ONNX Runtime & TensorRT (300ms → 80ms), alongside defect analytics and visual anomaly detection.',
+          'Applied CLAHE, Watershed, and distance transforms for particle separation, followed by calibration-based Feret diameter and geometric measurement.',
       },
       {
-        title: 'Equipment IPC & AI Platforms',
+        title: 'Inference Optimization & Equipment Integration',
         detail:
-          'Connecting factory equipment and AI workflows via Python Clients, WebSocket/Named Pipe IPC, atomic model deployment, C# DLLs, and local RAG systems.',
+          'Reduced measured inference latency from 300 ms to 80 ms with ONNX Runtime and TensorRT, and connected equipment through Python clients, WebSocket/Named Pipe IPC, and C# DLLs.',
       },
     ],
   },

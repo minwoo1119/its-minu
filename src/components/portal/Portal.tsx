@@ -111,17 +111,17 @@ export const Portal = ({
       <main className={styles.main}>
         <section className={styles.hero}>
           <p className={styles.metaTop}>
-            C++ / Computer Vision / Systems Engineering
+            Metrology / Inspection Algorithms / Real-Time Vision
           </p>
           <h1>
             {isKo
-              ? '직무 영역별 포트폴리오를 선택해 확인하세요.'
-              : 'Explore engineering tracks by domain.'}
+              ? '계측·검사 알고리즘 R&D 포트폴리오'
+              : 'Metrology & Inspection Algorithm R&D Portfolio'}
           </h1>
           <p className={styles.lead}>
             {isKo
-              ? '핵심 전문 분야인 C++ · Computer Vision · Systems Engineering을 중심으로, 확장 영역인 AI Systems, Mobile, Full-Stack 트랙을 별도로 정리했습니다.'
-              : 'Centered on C++, Computer Vision, and Systems Engineering as the primary focus, with supporting tracks across AI Systems, Mobile, and Full-Stack development.'}
+              ? '산업용 계측·검사 알고리즘과 실시간 C++ Vision SW를 중심으로, 추론 최적화·AI 시스템 및 제품 소프트웨어 경험을 함께 정리했습니다.'
+              : 'Centered on industrial metrology and inspection algorithms with real-time C++ vision software, supported by inference optimization, AI systems, and product-software experience.'}
           </p>
           <div className={styles.ctaRow}>
             <button
@@ -130,8 +130,8 @@ export const Portal = ({
               onClick={() => onSelectTrack('computer-vision')}
             >
               {isKo
-                ? '메인 포트폴리오 열기 (C++ / Vision / Systems) →'
-                : 'Open Primary Portfolio (C++ / Vision / Systems) →'}
+                ? '메인 포트폴리오 열기 (Metrology / Vision / C++) →'
+                : 'Open Primary Portfolio (Metrology / Vision / C++) →'}
             </button>
             {onArchiveClick && (
               <button
@@ -149,8 +149,8 @@ export const Portal = ({
           <SectionHeading
             title={
               isKo
-                ? '메인 트랙 · C++ / Computer Vision / Systems'
-                : 'Primary Track · C++ / Computer Vision / Systems'
+                ? '메인 트랙 · Metrology / Inspection / Real-Time C++'
+                : 'Primary Track · Metrology / Inspection / Real-Time C++'
             }
             compact
           />
@@ -174,8 +174,8 @@ export const Portal = ({
 
               <h3 className={styles.entryTitle}>
                 {isKo
-                  ? '산업용 Vision 검사 SW, AI 추론 최적화 및 시스템 연동'
-                  : 'Industrial Vision Software, AI Inference & Systems Integration'}
+                  ? '산업용 계측·검사 알고리즘, 실시간 Vision SW 및 추론 최적화'
+                  : 'Industrial Metrology Algorithms, Real-Time Vision & Inference Optimization'}
               </h3>
 
               <p className={styles.entryDesc}>

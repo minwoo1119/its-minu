@@ -11,12 +11,12 @@ interface ProfessionalWorkProps {
 
 const OUTCOME_BY_ID: Record<number, { ko: string; en: string }> = {
   31: {
-    ko: '양품조건 ROI 통합 · Variation 분리 로깅 구현 완료 (Heap Corruption 분석 진행 중)',
-    en: 'Good-condition ROI & separated Variation logging implemented (Heap Corruption analysis in progress)',
+    ko: 'ROI 판정·Variation 분리 로깅 구현 · 330개 후보 p50 76.3→44.8ms(-41%) · Heap Corruption 분석 진행 중',
+    en: 'ROI decisions and separated Variation logging · 330-candidate p50 76.3→44.8ms (-41%) · heap-corruption analysis in progress',
   },
   30: {
-    ko: 'Monitoring·Teaching·Engineering 연동, Client UI 프리징 해결 및 원자적 모델 배포 구현',
-    en: 'Monitoring/Teaching/Engineering integrated, Client UI freeze resolved & atomic model deployment built',
+    ko: 'Monitoring·Teaching·Engineering 연동 및 원자적 모델 배포 · 7개 호기·21대 PC, 현장 3개월 운용',
+    en: 'Integrated Monitoring/Teaching/Engineering and atomic model deployment · 7 machines, 21 PCs, 3 months in field operation',
   },
 };
 
@@ -34,8 +34,8 @@ export const ProfessionalWork = ({
           title={language === 'ko' ? '실무 프로젝트' : 'Professional Projects'}
           description={
             language === 'ko'
-              ? '시냅스이미징(Synapse Imaging)에서 수행 중인 산업용 Vision 검사 소프트웨어와 통합 운영 플랫폼 프로젝트입니다.'
-              : 'Industrial vision inspection software and integrated operations platform engineering at Synapse Imaging.'
+              ? '시냅스이미징에서 수행한 산업용 계측·검사 알고리즘, 실시간 C++ Vision SW 및 AI 운영 플랫폼 프로젝트입니다.'
+              : 'Industrial metrology and inspection algorithms, real-time C++ vision software, and AI operations platform engineering at Synapse Imaging.'
           }
         />
 

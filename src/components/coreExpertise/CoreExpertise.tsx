@@ -8,10 +8,10 @@ interface CoreExpertiseProps {
 
 const expertise = [
   {
-    title: { ko: 'C++ & Windows Development', en: 'C++ & Windows Development' },
+    title: { ko: 'Real-Time C++ Inspection SW', en: 'Real-Time C++ Inspection Software' },
     description: {
-      ko: 'C++/MFC 기반 산업용 Vision 검사 소프트웨어의 ROI 판정 로직과 결과 로깅 구조를 개발하고, Windows Named Pipe IPC 및 DLL 인터페이스를 연동했습니다.',
-      en: 'Developed ROI decision logic and separated result logging in C++/MFC industrial vision inspection software, and implemented Windows Named Pipe IPC and DLL interfaces.',
+      ko: 'C++/MFC 검사 경로에 ROI 판정·Variation 분리 로깅과 Windows IPC·DLL을 연동하고, HALCON 특징 백엔드 330개 후보 p50을 76.3ms에서 44.8ms로 단축했습니다.',
+      en: 'Extended a C++/MFC inspection pipeline with ROI decisions, separated Variation logging, Windows IPC, and DLL integration while cutting 330-candidate HALCON feature p50 from 76.3ms to 44.8ms.',
     },
     tools: ['C++', 'MFC', 'Windows', 'Named Pipe IPC', 'DLL'],
   },
@@ -24,20 +24,20 @@ const expertise = [
     tools: ['Multithreading', 'Debugging', 'Heap Diagnostics', 'Crash Recovery'],
   },
   {
-    title: { ko: 'Computer Vision & AI Inference', en: 'Computer Vision & AI Inference' },
+    title: { ko: 'Metrology & Vision Algorithms', en: 'Metrology & Vision Algorithms' },
     description: {
-      ko: 'YOLO·Custom CNN·PaddleOCR 파이프라인의 ONNX Runtime·TensorRT 추론 최적화(300ms → 80ms)와 C# 기반 HDBSCAN·Gaussian KDE 결함 분석, PatchCore·EfficientAD 이상 탐지 검토를 수행했습니다.',
-      en: 'Optimized YOLO/CNN/PaddleOCR inference via ONNX Runtime & TensorRT (300ms to 80ms), built C# HDBSCAN/Gaussian KDE defect analytics, and worked on PatchCore/EfficientAD anomaly detection.',
+      ko: 'CLAHE·Distance Transform·Watershed 기반 입자 분리와 캘리브레이션 기반 Feret Diameter 계측을 구현하고, HDBSCAN·Gaussian KDE 결함 분포 분석을 개발했습니다.',
+      en: 'Implemented CLAHE, distance-transform, and Watershed particle separation with calibration-based Feret diameter measurement, plus HDBSCAN/Gaussian KDE defect-distribution analytics.',
     },
     tools: ['OpenCV', 'ONNX Runtime', 'TensorRT', 'HDBSCAN / KDE', 'PatchCore'],
   },
   {
-    title: { ko: 'Systems & AI Platform Integration', en: 'Systems & AI Platform Integration' },
+    title: { ko: 'Inference Optimization & Edge AI', en: 'Inference Optimization & Edge AI' },
     description: {
-      ko: '관리자 웹, Python 설비 Client TUI, WebSocket 통신, 대용량 파일 스트리밍, DINOv2·DINOv3 기반 AI Experiment Lab 및 로컬 RAG 서비스 런처·스토리지 폴백을 구현했습니다.',
-      en: 'Built Admin Web, Python Client TUI, WebSocket communication, large-file streaming, DINOv2/DINOv3 AI Experiment Lab, and local RAG service launcher with storage fallback.',
+      ko: 'YOLO·CNN·OCR 실시간 영상 인식을 TensorRT로 최적화해 300ms에서 80ms로 단축했습니다. PatchCore는 Jetson C++/TensorRT/CUDA 런타임과 15개 MVTec AD 범주 평가까지 확장했습니다.',
+      en: 'Optimized real-time YOLO/CNN/OCR video recognition with TensorRT from 300ms to 80ms, and extended PatchCore through a Jetson C++/TensorRT/CUDA runtime and all 15 MVTec AD categories.',
     },
-    tools: ['Python', 'C#', 'WebSocket', 'REST API', 'FastAPI'],
+    tools: ['ONNX Runtime', 'TensorRT', 'PatchCore', 'Python', 'C++'],
   },
 ];
 
@@ -46,11 +46,11 @@ export const CoreExpertise = ({ language }: CoreExpertiseProps) => (
     <div className={styles.container}>
       <SectionHeading
         id='expertise-title'
-        title={language === 'ko' ? '핵심 기술 역량' : 'Core Technical Skills'}
+        title={language === 'ko' ? '계측·검사 R&D 핵심 역량' : 'Core Metrology & Inspection Skills'}
         description={
           language === 'ko'
-            ? '실무와 선별 프로젝트에서 직접 구현하거나 분석한 기술을 4개 영역으로 정리했습니다.'
-            : 'Core engineering domains directly implemented or investigated across production and selected projects.'
+            ? '산업용 검사 SW, 영상 계측, 시스템 안정화, 추론 최적화에서 직접 구현하거나 검증 중인 기술입니다.'
+            : 'Technologies directly implemented or under validation across industrial inspection software, image metrology, system reliability, and inference optimization.'
         }
       />
 

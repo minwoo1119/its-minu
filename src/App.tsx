@@ -239,10 +239,16 @@ function App() {
   };
 
   const handlePdfDownload = () => {
-    const previousTitle = document.title;
-    document.title = activeTrackData.pdfFilename[language];
-    window.print();
-    document.title = previousTitle;
+    const base = import.meta.env.BASE_URL || '/';
+    const file = language === 'ko' ? 'pdf/resume_ko.pdf' : 'pdf/resume_en.pdf';
+    const downloadName =
+      language === 'ko' ? '이민우_이력서.pdf' : 'Minwoo_Lee_Resume.pdf';
+    const link = document.createElement('a');
+    link.href = `${base}${file}`;
+    link.download = downloadName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   useEffect(() => {

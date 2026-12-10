@@ -116,14 +116,14 @@ const allCards = {
       en: 'PatchCore-Based Visual Anomaly Detection',
     },
     description: {
-      ko: '정상 이미지 기반 비지도 이상 탐지 프로젝트. 사전학습 CNN 특징 추출, Memory Bank 및 Coreset Sampling 기반 특징 저장 최적화를 구현하며 ONNX/TensorRT 기반 추론 연동을 진행 중입니다.',
-      en: 'Unsupervised visual anomaly detection trained on normal images, implementing pretrained CNN feature extraction, Memory Bank, and Coreset Sampling, with ONNX/TensorRT inference work in progress.',
+      ko: '정상 이미지 기반 비지도 이상 탐지 프로젝트. 사전학습 CNN 특징 추출·Memory Bank·Coreset Sampling과 ONNX/TensorRT C++17·CUDA 런타임을 구현해 MVTec AD 15개 카테고리 macro image AUROC 0.9833, bottle 기준 CPU 대비 end-to-end 28.43× 가속을 기록했습니다.',
+      en: 'Unsupervised visual anomaly detection with pretrained CNN features, Memory Bank, Coreset Sampling, and an ONNX/TensorRT C++17 + CUDA runtime; recorded 0.9833 macro image AUROC across 15 MVTec AD categories and a 28.43× end-to-end speedup over CPU on bottle.',
     },
     statusBadge: {
-      ko: '진행 중',
-      en: 'In Progress',
+      ko: '논문 정리 중',
+      en: 'Benchmark Done',
     },
-    techs: ['Python', 'PyTorch', 'PatchCore', 'Coreset Sampling', 'OpenCV'],
+    techs: ['Python', 'PyTorch', 'PatchCore', 'ONNX', 'TensorRT', 'C++17', 'CUDA'],
   }),
 
   pipetOcr: (category: string): ProjectCardInfo => ({
@@ -718,16 +718,16 @@ export const tracksData: Record<TrackId, TrackData> = {
     canonicalPath: '/computer-vision',
     aliases: ['computervision', 'vision', 'cv', 'cpp-vision'],
     navTitle: {
-      ko: 'C++ Software Engineer',
-      en: 'C++ Software Engineer',
+      ko: '계측·검사 알고리즘 엔지니어',
+      en: 'Metrology & Inspection Algorithm Engineer',
     },
     badge: {
-      ko: 'Primary Track · C++ / Windows / Computer Vision',
-      en: 'Primary Track · C++ / Windows / Computer Vision',
+      ko: 'Primary Track · Metrology / Inspection / Real-Time Vision',
+      en: 'Primary Track · Metrology / Inspection / Real-Time Vision',
     },
     portalDescription: {
-      ko: 'C++/MFC 기반 Windows 애플리케이션 기능 개발, 기존 코드 개선, 멀티스레드 디버깅과 컴퓨터 비전 알고리즘 개발 경험',
-      en: 'Experience in C++/MFC Windows application development, existing-code improvement, multithreaded debugging, and computer vision algorithms.',
+      ko: '산업용 계측·검사 환경에서 C++/MFC 실시간 Vision SW, 영상 계측 알고리즘, 멀티스레드 안정화 및 AI 추론 최적화를 수행합니다.',
+      en: 'Developing real-time C++/MFC vision software, image metrology algorithms, multithreaded reliability, and optimized AI inference for industrial inspection systems.',
     },
     heroTags: [
       'C++',
@@ -741,8 +741,8 @@ export const tracksData: Record<TrackId, TrackData> = {
     ],
     intro: {
       title: {
-        ko: 'C++ 기반 소프트웨어를 개발하고 개선합니다.',
-        en: 'Building and improving software with C++.',
+        ko: '계측·검사 알고리즘을 실시간 Vision SW로 구현합니다.',
+        en: 'Engineering metrology and inspection algorithms for real-time vision systems.',
       },
       role: {
         ko: '',
@@ -753,8 +753,8 @@ export const tracksData: Record<TrackId, TrackData> = {
         en: '',
       },
       sub: {
-        ko: '산업용 Vision 검사 SW와 AI 시스템을 개발하며, 영상처리 알고리즘부터 Windows 애플리케이션, 시스템 연동 및 AI 추론까지 경험을 쌓고 있습니다.',
-        en: 'I develop industrial vision software and AI systems, working across computer vision, Windows applications, system integration, and AI inference.',
+        ko: '광학·노이즈·연산 제약이 있는 산업용 검사 환경에서 영상처리와 치수 계측, C++/Windows 실시간 처리, 장비 연동 및 AI 추론 최적화를 연결합니다.',
+        en: 'I connect image processing and dimensional measurement with real-time C++/Windows execution, equipment integration, and AI inference optimization under optical, noise, and compute constraints.',
       },
     },
     competencies: {
@@ -770,12 +770,12 @@ export const tracksData: Record<TrackId, TrackData> = {
         {
           icon: 'C++',
           title: {
-            ko: 'Real-Time Vision & High-Performance C++',
-            en: 'Real-Time Vision & High-Performance C++',
+            ko: 'Real-Time Inspection SW & C++',
+            en: 'Real-Time Inspection Software & C++',
           },
           description: {
-            ko: 'C++/MFC 기반 Windows 검사 소프트웨어의 기능을 개발하고 기존 코드의 처리 흐름을 분석·수정했습니다.',
-            en: 'Developed features for C++/MFC Windows inspection software and analyzed and modified existing execution flows.',
+            ko: '기존 C++/MFC 검사 실행 경로를 추적해 ROI 판정과 Variation 분리 로깅을 구현하고, HALCON 특징 백엔드 330개 후보 처리 p50을 76.3ms에서 44.8ms로 41% 단축(288개 합성 변형 bit-identical 검증)했습니다.',
+            en: 'Extended ROI decisions and separated Variation logging in a legacy C++/MFC inspection pipeline, and cut HALCON feature-backend p50 for 330 candidates from 76.3 ms to 44.8 ms (41%) with bit-identical output across 288 synthetic variants.',
           },
         },
         {
@@ -785,19 +785,19 @@ export const tracksData: Record<TrackId, TrackData> = {
             en: 'Precision Computer Vision & Measurement',
           },
           description: {
-            ko: 'OpenCV / HALCON 기반 서브픽셀 엣지 검출, Watershed 입자 분할, 거리 변환, Feret Diameter 및 2D/3D 기하 형상 정밀 치수 계측 알고리즘 구현',
-            en: 'Implementing sub-pixel edge detection, Watershed segmentation, distance transforms, and precise 2D/3D geometric measurement algorithms via OpenCV and HALCON.',
+            ko: '저대비·응집 입자 영상에 CLAHE, Distance Transform, Watershed를 적용하고 캘리브레이션 기반 Feret Diameter와 형상 지표를 산출했습니다.',
+            en: 'Applied CLAHE, distance transforms, and Watershed to low-contrast aggregated-particle images, then computed calibration-based Feret diameters and geometric metrics.',
           },
         },
         {
           icon: 'TensorRT',
           title: {
-            ko: 'Edge AI Acceleration & Embedded Inference',
-            en: 'Edge AI Acceleration & Embedded Inference',
+            ko: 'Inference Optimization & Edge AI',
+            en: 'Inference Optimization & Edge AI',
           },
           description: {
-            ko: 'PyTorch → ONNX → TensorRT FP16/INT8 양자화 가속 엔진 빌드, Jetson Orin Nano 타겟 C++ 런타임 최적화로 14ms 초저지연 실시간 이상 탐지 달성',
-            en: 'Exporting PyTorch models to ONNX and compiling TensorRT FP16/INT8 engines, achieving 14ms low-latency anomaly detection on Jetson Orin Nano.',
+            ko: 'YOLO·CNN·OCR 파이프라인을 ONNX Runtime·TensorRT로 최적화해 실측 지연을 300ms에서 80ms로 단축했습니다. PatchCore ONNX/TensorRT C++·CUDA 런타임에서는 bottle 기준 end-to-end 28.43× 가속(MVTec AD 15개 카테고리 macro image AUROC 0.9833)을 기록했습니다.',
+            en: 'Optimized a YOLO/CNN/OCR pipeline with ONNX Runtime and TensorRT, reducing measured latency from 300 ms to 80 ms. In the PatchCore ONNX/TensorRT C++ + CUDA runtime, achieved a 28.43× end-to-end speedup over CPU on bottle (0.9833 macro image AUROC across 15 MVTec AD categories).',
           },
         },
         {
@@ -876,8 +876,8 @@ export const tracksData: Record<TrackId, TrackData> = {
     },
     projects: {
       subText: {
-        ko: '영상 인식·추론 최적화, 비지도 이상 탐지, 로컬 RAG 시스템 구현 역량을 보여주는 선별 프로젝트입니다.',
-        en: 'Selected projects demonstrating computer vision inference optimization, visual anomaly detection, and local RAG system engineering.',
+        ko: '광학·노이즈·연산 제약을 정의하고 영상 알고리즘, 추론 런타임, 검증 지표로 해결한 선별 R&D 프로젝트입니다.',
+        en: 'Selected R&D projects that define optical, noise, and compute constraints and address them through vision algorithms, inference runtimes, and measurable validation.',
       },
       titleText: {
         ko: '개인·연구 프로젝트',
@@ -934,12 +934,12 @@ export const tracksData: Record<TrackId, TrackData> = {
     },
     printableResume: {
       role: {
-        ko: 'C++ Software Engineer | Computer Vision & AI Inference | Windows & Systems Integration',
-        en: 'C++ Software Engineer | Computer Vision & AI Inference | Windows & Systems Integration',
+        ko: 'Metrology & Inspection Algorithm Engineer | Real-Time C++ Vision | Edge AI',
+        en: 'Metrology & Inspection Algorithm Engineer | Real-Time C++ Vision | Edge AI',
       },
       bio: {
-        ko: '산업용 Vision 검사 SW와 AI 시스템을 개발하며, 영상처리 알고리즘부터 Windows 애플리케이션, 시스템 연동 및 AI 추론 최적화까지 실제 시스템의 성능과 안정성을 개선하는 소프트웨어 엔지니어 이민우입니다.',
-        en: 'Software engineer developing industrial vision inspection software and AI systems across computer vision algorithms, Windows applications, system integration, and AI inference optimization.',
+        ko: '산업용 계측·검사 시스템에서 영상처리와 치수 계측 알고리즘을 C++/Windows 실시간 SW로 구현하고, 장비 연동과 AI 추론 최적화까지 연결하는 R&D 엔지니어 이민우입니다.',
+        en: 'R&D engineer implementing image-processing and dimensional-metrology algorithms in real-time C++/Windows inspection software, with experience spanning equipment integration and optimized AI inference.',
       },
       summary: [
         {
@@ -955,8 +955,8 @@ export const tracksData: Record<TrackId, TrackData> = {
           en: 'Built a YOLO + Custom CNN + PaddleOCR vision pipeline during undergraduate research, reducing measured latency from 300ms to 80ms (~73.3% reduction) via ONNX Runtime and TensorRT.',
         },
         {
-          ko: 'PatchCore 기반 비지도 이상 탐지(사전학습 CNN 특징 추출·Memory Bank·Coreset Sampling, 진행 중) 및 로컬 RAG 통합 WPF 데스크톱 플랫폼(dograc v0.3.3, .NET 10/WPF·FastAPI·스토리지 폴백·Velopack, 2026.07~2026.11) 개발',
-          en: 'Developing PatchCore visual anomaly detection (pretrained CNN features, Memory Bank, Coreset Sampling, in progress) and built an Offline RAG Platform (dograc v0.3.3, .NET 10/WPF, FastAPI, storage fallback & Velopack, 2026.07–2026.11).',
+          ko: 'PatchCore 기반 비지도 이상 탐지(ONNX/TensorRT C++17·CUDA 런타임, MVTec AD 15개 카테고리 macro image AUROC 0.9833·bottle 28.43× 가속) 및 로컬 RAG 통합 WPF 데스크톱 플랫폼(dograc v0.3.3, .NET 10/WPF·FastAPI·스토리지 폴백·Velopack, 2026.07~2026.11) 개발',
+          en: 'Built PatchCore visual anomaly detection (ONNX/TensorRT C++17 + CUDA runtime, 0.9833 macro image AUROC across 15 MVTec AD categories, 28.43× bottle speedup) and an Offline RAG Platform (dograc v0.3.3, .NET 10/WPF, FastAPI, storage fallback & Velopack, 2026.07–2026.11).',
         },
         {
           ko: '한국정보기술학회(KIIT) 2년 연속 우수논문상(2026 금상, 2025 은상) 수상 및 KCI 등재 학술지 논문 게재',
@@ -998,17 +998,17 @@ export const tracksData: Record<TrackId, TrackData> = {
           ],
         },
         {
-          title: 'PatchCore-Based Visual Anomaly Detection (In Progress)',
+          title: 'PatchCore-Based Visual Anomaly Detection (2026)',
           role: 'Personal / Vision R&D Project',
-          tech: 'Python, PyTorch, PatchCore, Coreset Sampling, OpenCV',
+          tech: 'Python, PyTorch, PatchCore, ONNX, TensorRT, C++17, CUDA, Jetson Orin Nano',
           bullets: [
             {
-              ko: '정상 이미지만으로 학습하는 비지도 이상 탐지 파이프라인에서 사전학습 CNN 특징 추출, Memory Bank, Coreset Sampling 최적화 구현',
-              en: 'Implemented pretrained CNN feature extraction, Memory Bank, and Coreset Sampling for normal-only unsupervised anomaly detection.',
+              ko: '정상 이미지만으로 학습하는 PatchCore 파이프라인에서 사전학습 CNN 특징 추출, Memory Bank, Coreset Sampling 및 해시 추적 ONNX/TensorRT C++17·CUDA 런타임 구현',
+              en: 'Implemented pretrained CNN feature extraction, Memory Bank, Coreset Sampling, and a hash-traced ONNX/TensorRT C++17 + CUDA runtime for normal-only PatchCore anomaly detection.',
             },
             {
-              ko: 'ONNX/TensorRT 기반 추론 연동 및 벤치마크 검증 진행 중',
-              en: 'ONNX/TensorRT inference integration and benchmark verification currently in progress.',
+              ko: 'MVTec AD 15개 카테고리 macro image AUROC 0.9833(pixel 0.9798), 비동기 타일 CUDA로 bottle 기준 CPU 대비 end-to-end 28.43× 가속 및 4,000프레임 연속 운전(1.964 images/s, 최대 GPU 63.9°C) 검증',
+              en: 'Recorded 0.9833 macro image AUROC (0.9798 pixel) across 15 MVTec AD categories, a 28.43× end-to-end speedup over CPU on bottle via async tiled CUDA, and a 4,000-frame sustained run (1.964 images/s, max GPU 63.9°C).',
             },
           ],
         },

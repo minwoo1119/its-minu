@@ -20,8 +20,8 @@ const SELECTED_OUTCOME: Record<number, { ko: string; en: string }> = {
     en: 'Measured inference latency cut from 300ms to 80ms (-73.3%) via ONNX Runtime & TensorRT',
   },
   21: {
-    ko: '사전학습 CNN 특징 추출 · Memory Bank · Coreset Sampling 구현 (ONNX/TRT 진행 중)',
-    en: 'Pretrained CNN features, Memory Bank & Coreset Sampling built (ONNX/TRT in progress)',
+    ko: 'Feature Bank · Coreset Sampling 구현 완료, ONNX/TensorRT C++ 실측 벤치마크 [수치 입력 필요]',
+    en: 'Feature Bank and Coreset Sampling implemented; ONNX/TensorRT C++ benchmark [수치 입력 필요]',
   },
   18: {
     ko: '통합 .NET 10/WPF 데스크톱 앱(v0.3.3), External/Managed 서비스 오케스트레이션, Evidence·PDF 미리보기 및 Velopack 자동 업데이트 구현 (xUnit 50 + pytest 68 통과)',
@@ -76,15 +76,15 @@ export const Projects = ({
             title={
               isVisionTrack
                 ? language === 'ko'
-                  ? '개인·연구 핵심 프로젝트'
+                  ? '계측·검사 R&D 핵심 프로젝트'
                   : 'Selected Projects'
                 : getText(language, projects.titleText)
             }
             description={
               isVisionTrack
                 ? language === 'ko'
-                  ? '영상 인식·추론 최적화, 비지도 이상 탐지, 로컬 RAG 시스템 구현 역량을 보여주는 핵심 프로젝트입니다.'
-                  : 'Core projects spanning computer vision inference optimization, visual anomaly detection, and local RAG systems.'
+                  ? '광학·노이즈·연산 제약을 영상 알고리즘, 실시간 SW, 추론 최적화로 해결한 프로젝트입니다.'
+                  : 'Projects addressing optical, noise, and compute constraints through vision algorithms, real-time software, and inference optimization.'
                 : getText(language, projects.subText)
             }
           />

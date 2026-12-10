@@ -409,24 +409,24 @@ export const projectsDetailData: ProjectDetailInfo[] = [
     ],
     performanceComparisons: [
       {
-        metric: { ko: '분석 소요 시간 (Per Image)', en: 'Analysis Time Per Image' },
-        before: { ko: '수동 계측: 약 15~20분', en: 'Manual: 15-20 minutes' },
-        after: { ko: '자동 알고리즘: 0.8초 이내', en: 'Automated: <0.8 seconds' },
-        improvement: { ko: '분석 생산성 1,000배 이상 향상', en: '>1,000x Productivity Boost' },
+        metric: { ko: '계측 워크플로 (Workflow)', en: 'Measurement Workflow' },
+        before: { ko: '수작업 육안 계측 및 수기 기록', en: 'Manual visual inspection & spreadsheet entry' },
+        after: { ko: '자동 전처리·분할·형상 지표 산출', en: 'Automated preprocessing, segmentation & metric export' },
+        improvement: { ko: '결정론적 반복 계측 파이프라인 구축', en: 'Deterministic repeatable measurement pipeline' },
       },
       {
-        metric: { ko: '계측 재현성 (Repeatability)', en: 'Measurement Repeatability' },
-        before: { ko: '연구원 간 편차 ±12.4%', en: 'Subjective variance ±12.4%' },
-        after: { ko: '알고리즘 편차 0.0% (수치 완벽 일치)', en: 'Algorithmic variance 0.0% (Deterministic)' },
-        improvement: { ko: 'xUnit 34개 단위 테스트 검증 완료', en: 'Verified by 34 xUnit tests' },
+        metric: { ko: '알고리즘 검증 (Validation)', en: 'Algorithm Validation' },
+        before: { ko: '단위/합성 검증 체계 부재', en: 'No automated unit or synthetic test suite' },
+        after: { ko: 'xUnit 51개 메서드 (59개 케이스) + L1–L5 합성 스위트', en: '51 xUnit methods (59 cases) + L1–L5 synthetic suite' },
+        improvement: { ko: '합성 5영상·18개 GT 기준 Macro F1 > 0.70 통과 기준', en: 'Macro F1 > 0.70 gate across 5 synthetic images & 18 GT objects' },
       },
     ],
     startDate: new Date('2026-08-01'),
     endDate: new Date('2026-09-30'),
     teamInfo: { ko: 'Vision Software Developer', en: 'Vision Software Developer' },
     contribution: {
-      ko: 'C# WPF MVVM 아키텍처 설계, OpenCvSharp 분할 파이프라인 구현, 형상 지표 정량화 및 34개 xUnit 단위 테스트 작성을 전담했습니다.',
-      en: 'Owned C# WPF MVVM architecture, OpenCvSharp segmentation pipeline, quantitative metric calculation, and 34 xUnit tests.',
+      ko: 'C# WPF MVVM 아키텍처 설계, OpenCvSharp 분할 파이프라인 구현, 형상 지표 정량화 및 51개 xUnit 단위 테스트 메서드(59개 케이스) 작성을 전담했습니다.',
+      en: 'Owned C# WPF MVVM architecture, OpenCvSharp segmentation pipeline, quantitative metric calculation, and 51 xUnit test methods (59 cases).',
     },
     images: [
       image('/img/tech/sem_analyzer_dashboard.png', 'SEM Particle Analyzer 분석 화면', 'SEM Particle Analyzer analysis interface'),
@@ -449,8 +449,8 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       {
         name: 'xUnit 단위 테스트',
         reason: {
-          ko: '알고리즘 산출 지표와 이미지 처리 파이프라인의 수치 정확성을 보증하기 위해 34개 단위 테스트를 작성했습니다.',
-          en: 'Authored 34 unit tests to guarantee numerical precision across algorithm outputs and the image pipeline.',
+          ko: '알고리즘 산출 지표와 이미지 처리 파이프라인의 수치 정합성을 검증하기 위해 51개 테스트 메서드(59개 실행 케이스)와 L1–L5 합성 벤치마크를 작성했습니다.',
+          en: 'Authored 51 test methods (59 executable cases) and an L1–L5 synthetic benchmark to verify numerical consistency across the image pipeline.',
         },
       },
     ],
@@ -493,8 +493,8 @@ export const projectsDetailData: ProjectDetailInfo[] = [
         en: 'Developed preprocessing-segmentation pipeline with CLAHE, adaptive thresholding, morphology, and watershed.',
       },
       {
-        ko: 'Feret 직경, 둘레, 면적, Circularity 형상 지표 계산 공식 구현 및 xUnit 34개 테스트 통과',
-        en: 'Implemented Feret diameter, perimeter, area, and circularity calculations, passing 34 xUnit test suites.',
+        ko: 'Feret 직경, 둘레, 면적, Circularity 형상 지표 계산 공식 구현 및 xUnit 51개 테스트 메서드(59개 케이스) 작성',
+        en: 'Implemented Feret diameter, perimeter, area, and circularity calculations with 51 xUnit test methods (59 executable cases).',
       },
       {
         ko: 'WPF MVVM 패턴을 적용하여 UI와 비전 엔진의 완전한 책임 분리 달성',
@@ -512,26 +512,26 @@ export const projectsDetailData: ProjectDetailInfo[] = [
           en: 'Applied Gaussian smoothing to the distance-transform map and dynamically adjusted marker suppression thresholds based on h-minima.',
         },
         result: {
-          ko: '과분할 오류율을 85% 이상 감소시키고 실제 입자 수와의 오차율을 2% 이내로 안정화했습니다.',
-          en: 'Reduced over-segmentation errors by over 85% and brought count error within 2% of ground truth.',
+          ko: '과분할 완화 파이프라인을 구현하고 L1–L5 결정론적 합성 스위트(5영상·18개 GT 객체)에서 Macro F1 > 0.70 기준을 충족했습니다. 실사 SEM 데이터셋 벤치마크는 추가 확보 예정입니다.',
+          en: 'Implemented the over-segmentation mitigation pipeline and met the Macro F1 > 0.70 gate on the deterministic L1–L5 synthetic suite (5 images, 18 GT objects); real-SEM dataset benchmarking remains pending.',
         },
       },
     ],
     resultMetrics: [
       {
         label: { ko: '단위 테스트', en: 'Unit Tests' },
-        value: { ko: '34개 전원 통과', en: '34 Passed' },
+        value: { ko: '51 메서드 / 59 케이스', en: '51 Methods / 59 Cases' },
         description: {
-          ko: '수치 계산 및 경계 조건에 대한 철저한 테스트 검증',
-          en: 'Thorough verification of mathematical logic and boundary conditions',
+          ko: '수치 계산 및 경계 조건 검증 (저장소 핸드오프 기준 59/59 통과, TRX 리포트 보관 예정)',
+          en: 'Numerical and boundary verification (59/59 passing in repo handoff; persisted TRX report pending)',
         },
       },
       {
-        label: { ko: '입자 검출 정확도', en: 'Detection Precision' },
-        value: { ko: '98%+', en: '98%+' },
+        label: { ko: '합성 벤치마크 기준', en: 'Synthetic Benchmark' },
+        value: { ko: 'L1–L5 Macro F1 > 0.70', en: 'L1–L5 Macro F1 > 0.70' },
         description: {
-          ko: '표준 SEM 벤치마크 데이터셋 기준 입자 개수 및 크기 일치도',
-          en: 'Particle count and size consistency on standard SEM benchmark datasets',
+          ko: '결정론적 합성 5영상·18개 GT 객체 기준 (실사 SEM 벤치마크는 별도 확보 필요)',
+          en: 'Deterministic 5-image, 18-GT-object synthetic suite (real-SEM benchmark pending)',
         },
       },
     ],
@@ -934,49 +934,49 @@ export const projectsDetailData: ProjectDetailInfo[] = [
     ],
     roleDetails: [
       {
-        ko: '수백 MB 로그 파일의 파싱 속도를 기존 대비 4배 이상 가속화하는 스트리밍 파서 설계',
-        en: 'Designed streaming parser accelerating log parsing over 4x on multi-hundred MB files.',
+        ko: '정규표현식 컴파일과 ReadLine 기반 스트리밍 파서 설계로 대용량 검사 로그 순차 처리 구현',
+        en: 'Designed a compiled-regex, ReadLine-based streaming parser for sequential processing of large inspection logs.',
       },
       {
-        ko: '이상치(Outlier) 자동 탐지 알고리즘을 구축하여 장비 병목 구간을 신속히 특정',
-        en: 'Built outlier detection algorithms to rapidly pinpoint equipment tact-time bottlenecks.',
+        ko: '사분위수(IQR) 이상치 자동 탐지 및 LOT 검증·결함 재분류 단일 집계 경로 구축',
+        en: 'Built IQR outlier detection and a unified LOT validation/defect-reclassification aggregation path.',
       },
       {
-        ko: '통계 지표 및 비전 처리 시간 데이터를 표준 엑셀 서식으로 자동 변환/내보내는 리포트 모듈 개발',
-        en: 'Developed an automated report module converting statistical metrics and vision tact-time data into standard Excel formats.',
+        ko: '대시보드와 동일한 집계 결과를 표준 엑셀(.xlsx)/CSV 서식으로 내보내는 리포트 모듈 개발',
+        en: 'Developed a report module exporting the unified statistical and tact-time metrics into standard Excel (.xlsx)/CSV formats.',
       },
     ],
     troubleshooting: [
       {
         problem: {
-          ko: '기존 파서는 전체 로그를 한 번에 메모리에 로드하여 파일 크기가 500MB를 넘길 때 OutOfMemory 예외가 발생했습니다.',
-          en: 'Legacy parser loaded entire log files into memory at once, causing OutOfMemory crashes on files exceeding 500 MB.',
+          ko: '전체 로그 파일을 한 번에 메모리에 적재하는 구조에서는 대용량 장비 로그 처리 시 메모리 부담과 지연이 커지는 문제가 있었습니다.',
+          en: 'Loading entire log files into memory at once created high memory pressure and latency when processing large equipment logs.',
         },
         solution: {
-          ko: 'ReadLine 비동기 파이프라인과 메모리 풀링 버퍼를 도입하여 필요한 통계 메타데이터만 점진적으로 집계하도록 재설계했습니다.',
-          en: 'Introduced an async ReadLine streaming pipeline with memory pooling, accumulating only required summary metrics.',
+          ko: 'ReadLine 비동기 스트리밍 파이프라인을 도입해 전체 파일을 적재하지 않고 필요한 통계 메타데이터만 점진적으로 집계하도록 설계했습니다.',
+          en: 'Introduced an async ReadLine streaming pipeline to accumulate only required summary metrics without loading the full file.',
         },
         result: {
-          ko: '메모리 점유율을 90% 이상 절감하고 1GB 이상의 대용량 로그도 15초 이내에 파싱을 완료했습니다.',
-          en: 'Cut memory usage by over 90% and parsed 1GB+ logs in under 15 seconds.',
+          ko: '스트리밍 파싱·IQR 이상치 필터링·단일 집계 경로 기반 엑셀/CSV 내보내기를 구현했습니다(독립 재현 벤치마크 미보유로 속도·메모리 절감률은 미표기).',
+          en: 'Implemented streaming parsing, IQR outlier filtering, and unified Excel/CSV export (speedup and memory percentages omitted pending reproducible benchmarks).',
         },
       },
     ],
     resultMetrics: [
       {
-        label: { ko: '파싱 속도 향상', en: 'Parsing Speed' },
-        value: { ko: '4배+ 가속', en: '4x+ Faster' },
+        label: { ko: '파싱 아키텍처', en: 'Parsing Architecture' },
+        value: { ko: 'Streaming + IQR', en: 'Streaming + IQR' },
         description: {
-          ko: '대용량 장비 로그 파싱 소요 시간 대폭 단축',
-          en: 'Drastically reduced equipment log parsing duration',
+          ko: '컴파일 정규표현식 기반 비동기 ReadLine 스트리밍 및 사분위수 이상치 필터링',
+          en: 'Compiled-regex async ReadLine streaming with IQR outlier filtering',
         },
       },
       {
-        label: { ko: '메모리 절감', en: 'Memory Reduction' },
-        value: { ko: '-90%', en: '-90%' },
+        label: { ko: '리포트 일관성', en: 'Unified Aggregation' },
+        value: { ko: 'Dashboard ↔ Excel/CSV', en: 'Dashboard ↔ Excel/CSV' },
         description: {
-          ko: '스트리밍 파서 적용을 통한 안정적인 메모리 풋프린트',
-          en: 'Stable memory footprint achieved via streaming architecture',
+          ko: '대시보드와 내보내기 모듈이 동일한 LOT 검증·결함 재분류 집계 경로 공유',
+          en: 'Dashboard and export module share one LOT validation & reclassification pipeline',
         },
       },
     ],
@@ -1106,8 +1106,8 @@ export const projectsDetailData: ProjectDetailInfo[] = [
           en: 'Fine-tuned Beta between 0.05 and 0.1 while monitoring KL divergence against the reference model to prevent weight drift.',
         },
         result: {
-          ko: '기본 추론 능력을 98% 이상 보존하면서도 사용자 선호도 일치율을 28% 향상시켰습니다.',
-          en: 'Preserved over 98% of base reasoning while improving human preference alignment win-rate by 28%.',
+          ko: '200문항 평가(자동 매칭 Base/SFT/DPO 8/15/15, GPT-5-mini 종합 우세 128/3/10·동점 59)를 통해 이미 정렬된 Instruction-Tuned 모델에 대한 추가 DPO의 효과와 한계를 실증했습니다.',
+          en: 'Across 200 evaluated samples (automatic match 8/15/15 for Base/SFT/DPO; GPT-5-mini overall wins 128/3/10, 59 ties), empirically demonstrated the boundaries of applying DPO to an already instruction-tuned model.',
         },
       },
     ],
@@ -1121,11 +1121,11 @@ export const projectsDetailData: ProjectDetailInfo[] = [
         },
       },
       {
-        label: { ko: '선호도 승률', en: 'Alignment Win-rate' },
-        value: { ko: '+28.4%', en: '+28.4%' },
+        label: { ko: '200문항 실증 평가', en: '200-Sample Empirical Eval' },
+        value: { ko: '7,000+ SFT / ~1,200 DPO', en: '7,000+ SFT / ~1,200 DPO' },
         description: {
-          ko: 'Base 모델 대비 LLM-as-a-Judge 선호도 승률 대폭 향상',
-          en: 'Significant win-rate increase evaluated by LLM-as-a-Judge',
+          ko: 'Gemma-4-E2B-it 기반 자동 매칭(8/15/15) 및 GPT-5-mini Judge(128/3/10, 동점 59)로 정렬 한계 규명',
+          en: 'Quantified alignment limits on Gemma-4-E2B-it via exact/contains match (8/15/15) & GPT-5-mini Judge (128/3/10, 59 ties)',
         },
       },
     ],
@@ -3228,16 +3228,16 @@ export const projectsDetailData: ProjectDetailInfo[] = [
     troubleshooting: [
       {
         problem: {
-          ko: 'Ollama LLM 추론 시 thinking(사고 체인) 모드가 기본 활성화되어 응답 지연 시간이 5초 이상 길어지고, 비정형 사고 텍스트가 섞여 JSON 파싱 에러가 발생하는 문제가 있었습니다.',
-          en: 'Default thinking mode in Ollama inflated response latency over 5 seconds and mixed unstructured thought chains into JSON outputs.',
+          ko: 'Ollama LLM 추론 시 thinking(사고 체인) 모드가 기본 활성화되어 응답 지연 시간이 길어지고, 비정형 사고 텍스트가 섞여 JSON 파싱 에러가 발생할 위험이 있었습니다.',
+          en: 'Default thinking mode in Ollama increased response latency and risked mixing unstructured thought chains into JSON outputs.',
         },
         solution: {
-          ko: 'Ollama 요청 페이로드에 think: false 파라미터를 강제 전달하여 thinking을 비활성화하고, 시스템 프롬프트에 순수 JSON 객체만 반환하도록 Few-shot 출력 제약을 엄격히 설정했습니다.',
-          en: 'Forced think: false in the Ollama request payload and constrained the system prompt with few-shot examples to output pure JSON only.',
+          ko: 'Ollama 요청 페이로드에 think: false 파라미터를 강제 전달하여 thinking을 비활성화하고, Pydantic v2 스키마 검증과 보수적 후처리·사용자 확인 규칙을 적용했습니다.',
+          en: 'Forced think: false in the Ollama request payload and enforced Pydantic v2 schema validation alongside conservative post-processing and user-confirmation rules.',
         },
         result: {
-          ko: 'AI 응답 지연 시간을 60% 이상 단축하고, Pydantic 스키마 역직렬화 성공률 100%를 달성했습니다.',
-          en: 'Reduced inference latency by over 60% and achieved 100% Pydantic deserialization reliability.',
+          ko: '사고 체인 텍스트 혼입을 차단하고 19개 pytest 검증(전형 분류·칸반 추천·회고 질문·스키마 보존 폴백)을 구축했습니다(재현 가능 지연 벤치마크는 미보유).',
+          en: 'Prevented thought-chain leakage and established 19 pytest tests covering mail-stage classification, Kanban recommendations, retrospective questions, and schema-preserving fallbacks (reproducible latency benchmark omitted).',
         },
       },
       {
@@ -3250,8 +3250,8 @@ export const projectsDetailData: ProjectDetailInfo[] = [
           en: 'Injected user stage metadata dynamically into prompt contexts, prompting the LLM to return semantic mappings alongside decision reasons and textual evidence.',
         },
         result: {
-          ko: '비정형/변칙적 전형 명칭에서도 전형 분류 정확도 90% 이상을 유지하며, 추천 결과에 대한 사용자 납득도를 크게 높였습니다.',
-          en: 'Maintained over 90% classification accuracy across irregular stage names while providing transparent, trustworthy explanations.',
+          ko: '비정형 전형 명칭에 대한 문맥 기반 매핑과 근거(reason/evidence) 반환을 구현했으며, 분류 정확도는 별도 test set 벤치마크 확보 후 반영 예정입니다.',
+          en: 'Implemented semantic mapping with reason/evidence outputs for irregular stage names; classification accuracy awaits a held-out test-set benchmark.',
         },
       },
       {
@@ -3279,19 +3279,19 @@ export const projectsDetailData: ProjectDetailInfo[] = [
         },
       },
       {
-        label: { ko: '지연시간 최적화', en: 'Latency' },
-        value: { ko: '-60% Speedup', en: '-60% Speedup' },
+        label: { ko: '추론 및 스키마 검증', en: 'Inference & Schema' },
+        value: { ko: 'think: false + Pydantic v2', en: 'think: false + Pydantic v2' },
         description: {
-          ko: 'thinking 모드 비활성화 및 프롬프트 경량화로 고속 응답',
-          en: 'Disabled thinking mode and streamlined prompts for fast responses',
+          ko: 'thinking 비활성화 및 Spring Boot 연동을 위한 스키마 보존 폴백·검증 적용',
+          en: 'Disabled thinking mode with Pydantic v2 contract validation and schema-preserving fallbacks',
         },
       },
       {
-        label: { ko: '응답 안전성', en: 'Type Safety' },
-        value: { ko: '100% JSON Schema', en: '100% JSON Schema' },
+        label: { ko: '테스트 검증', en: 'Test Suite' },
+        value: { ko: '19 pytest Functions', en: '19 pytest Functions' },
         description: {
-          ko: 'Pydantic v2 스키마 검증 기반 Spring Boot 백엔드 무결성 보장',
-          en: '100% Pydantic v2 schema-validated outputs for Spring Boot backend',
+          ko: '메일 전형 분류, 칸반 추천, 회고 질문, 폴백 계약 테스트 구축',
+          en: 'Unit/contract tests covering classification, Kanban, retrospective questions, and fallbacks',
         },
       },
     ],
@@ -3332,12 +3332,12 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       en: 'PatchCore-Based Visual Anomaly Detection',
     },
     oneLiner: {
-      ko: '정상 이미지 기반 비지도 이상 탐지 프로젝트 — 사전학습 CNN 특징 추출, Memory Bank 및 Coreset Sampling 구현 (진행 중)',
-      en: 'Unsupervised visual anomaly detection trained on normal images—implementing pretrained CNN feature extraction, Memory Bank, and Coreset Sampling (In Progress).',
+      ko: '정상 이미지 기반 비지도 이상 탐지 — 해시 추적 ONNX/TensorRT C++17·CUDA 런타임 구현 및 Jetson Orin Nano 제어 벤치마크 완료 (논문 정리 중)',
+      en: 'Unsupervised visual anomaly detection—hash-traced ONNX/TensorRT C++17 + CUDA runtime and controlled Jetson Orin Nano benchmarks completed (manuscript in progress).',
     },
     overview: {
-      ko: '불량 샘플 확보가 어려운 검사 환경을 고려해 정상 이미지만으로 이상 여부를 탐지하는 PatchCore 기반 비지도 이상 탐지 프로젝트입니다. 현재 사전학습 CNN 중간 계층 특징 추출, Memory Bank 구축 및 Coreset Sampling 기반 특징 저장 최적화를 구현했으며, ONNX/TensorRT 기반 추론 파이프라인 연동과 정량 벤치마크 측정은 진행 중입니다.',
-      en: 'An unsupervised visual anomaly detection project based on PatchCore for inspection scenarios where defect samples are scarce. Currently implemented pretrained CNN mid-level feature extraction, Memory Bank construction, and Coreset Sampling memory optimization; ONNX/TensorRT inference integration and quantitative benchmarking are in progress.',
+      ko: '불량 샘플 확보가 어려운 검사 환경을 고려해 정상 이미지만으로 이상 여부를 탐지하는 PatchCore 기반 비지도 이상 탐지 프로젝트입니다. 사전학습 CNN 중간 계층 특징 추출, Memory Bank 및 Coreset Sampling과 함께 해시 추적 ONNX/TensorRT C++17·CUDA 최근접 이웃 백엔드를 구현하고, MVTec AD 15개 카테고리·FP32/FP16/INT8·연속 운전 제어 벤치마크를 완료했습니다(논문·보고서 정리 중).',
+      en: 'An unsupervised visual anomaly detection project based on PatchCore for inspection scenarios where defect samples are scarce. Implemented pretrained CNN mid-level feature extraction, Memory Bank, Coreset Sampling, and a hash-traced ONNX/TensorRT C++17 + CUDA nearest-neighbor runtime, completing controlled benchmarks across 15 MVTec AD categories, FP32/FP16/INT8, and sustained runs (manuscript in progress).',
     },
     problemStatement: {
       ko: '제조·검사 현장에서는 정상 제품 이미지는 충분히 확보할 수 있지만 다양한 유형의 불량 샘플을 사전에 수집하기 어렵습니다. 정상 데이터만으로 미세 결함을 탐지할 수 있는 비지도 이상 탐지 구조를 구현하는 동시에, 패치 특징을 모두 저장할 때 급증하는 Memory Bank 크기와 최근접 이웃 탐색 비용을 줄여야 합니다.',
@@ -3386,24 +3386,24 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       },
       {
         step: '04',
-        title: { ko: 'ONNX / TensorRT C++ Inference (진행 중)', en: 'ONNX / TensorRT C++ Inference (In Progress)' },
+        title: { ko: 'ONNX / TensorRT C++17 · CUDA Runtime', en: 'ONNX / TensorRT C++17 & CUDA Runtime' },
         description: {
-          ko: '특징 추출 모델의 ONNX 변환 및 TensorRT/C++ 추론 파이프라인 연동과 실측 벤치마크 검증 진행 중',
-          en: 'ONNX export, TensorRT/C++ inference runtime integration, and empirical latency/accuracy benchmarking in progress.',
+          ko: '해시 추적 ONNX/TensorRT C++17 추론 파이프라인과 비동기 타일 CUDA 최근접 이웃 백엔드·단계별 프로파일링 구현',
+          en: 'Hash-traced ONNX/TensorRT C++17 inference pipeline with async tiled CUDA nearest-neighbor backends and stage-level profiling.',
         },
       },
     ],
-    startDate: null,
+    startDate: new Date('2026-01-01'),
     endDate: null,
     periodText: {
-      ko: '진행 중',
-      en: 'In Progress',
+      ko: '2026 (벤치마크 완료 · 논문 정리 중)',
+      en: '2026 (Benchmarked · Manuscript in Progress)',
     },
     isInProgress: true,
-    teamInfo: { ko: '개인 연구 및 구현 프로젝트 (진행 중)', en: 'Personal R&D Project (In Progress)' },
+    teamInfo: { ko: '개인 R&D 프로젝트', en: 'Personal R&D Project' },
     contribution: {
-      ko: '사전학습 CNN 패치 특징 추출, 정상 특징 Memory Bank 구축, Coreset Sampling 특징 저장 최적화를 구현했으며, ONNX/TensorRT 기반 추론 연동 및 성능 측정 작업을 진행하고 있습니다.',
-      en: 'Implemented pretrained CNN patch feature extraction, normal Memory Bank construction, and Coreset Sampling optimization; currently working on ONNX/TensorRT inference integration and benchmarking.',
+      ko: '사전학습 CNN 패치 특징 추출, Coreset Sampling, 해시 추적 ONNX/TensorRT C++17·CUDA 런타임 및 제어 벤치마크(MVTec AD 15개 카테고리·연속 운전)를 단독 설계·수행했습니다.',
+      en: 'Solely designed and executed pretrained CNN feature extraction, Coreset Sampling, hash-traced ONNX/TensorRT C++17 + CUDA runtime, and controlled benchmarks across 15 MVTec AD categories and sustained runs.',
     },
     images: [],
     techChoices: [
@@ -3422,10 +3422,10 @@ export const projectsDetailData: ProjectDetailInfo[] = [
         },
       },
       {
-        name: 'ONNX / TensorRT / C++ (진행 중)',
+        name: 'ONNX / TensorRT / C++17 / CUDA',
         reason: {
-          ko: 'Python 프로토타입 이후 실제 검사 환경에 적용 가능한 추론 런타임 구성을 목표로 연동 및 검증을 진행하고 있습니다.',
-          en: 'Under ongoing integration and validation to move from the Python prototype toward a deployable inference runtime.',
+          ko: 'Jetson Orin Nano 엣지 환경에서 단계별 프로파일링과 비동기 타일 CUDA 최근접 이웃 탐색으로 CPU 병목을 해소하기 위해 구현했습니다.',
+          en: 'Implemented for Jetson Orin Nano edge deployment with stage-level profiling and async tiled CUDA nearest-neighbor search to eliminate CPU search bottlenecks.',
         },
       },
     ],
@@ -3454,80 +3454,80 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       },
       {
         title: {
-          ko: '진행 중: ONNX/TensorRT 기반 추론 파이프라인 및 정량 검증',
-          en: 'In Progress: ONNX/TensorRT Inference Pipeline & Benchmarking',
+          ko: '해시 추적 ONNX/TensorRT C++17 · CUDA 런타임 및 제어 벤치마크',
+          en: 'Hash-Traced ONNX/TensorRT C++17 + CUDA Runtime & Controlled Benchmarks',
         },
         description: {
-          ko: 'ONNX 변환과 TensorRT/C++ 추론 파이프라인 연동, 그리고 동일 하드웨어 조건에서의 지연시간·메모리·탐지 성능 실측 검증을 진행하고 있습니다.',
-          en: 'Working on ONNX export, TensorRT/C++ runtime integration, and reproducible latency, memory, and detection-accuracy measurements.',
+          ko: 'FP32/FP16/INT8, Coreset 비율, 백엔드, MVTec AD 15개 카테고리 및 4,000프레임 연속 운전 실험을 SHA-256 매니페스트와 함께 검증했습니다.',
+          en: 'Validated FP32/FP16/INT8, coreset-ratio, backend, 15 MVTec AD categories, and 4,000-frame sustained runs with SHA-256 evidence manifests.',
         },
         images: [],
       },
     ],
     roleDetails: [
       {
-        ko: '사전학습 CNN 중간 레이어 특징 추출 및 패치 임베딩 집계 구조 구현',
-        en: 'Implemented mid-level pretrained CNN feature extraction and patch embedding aggregation.',
+        ko: '사전학습 CNN 중간 레이어 특징 추출, Memory Bank 구축 및 Coreset Sampling 구현',
+        en: 'Implemented mid-level pretrained CNN feature extraction, Memory Bank construction, and Coreset Sampling.',
       },
       {
-        ko: '정상 이미지 기반 Memory Bank 생성 및 Coreset Sampling 특징 압축 구현',
-        en: 'Implemented normal-image Memory Bank creation and Coreset Sampling feature compression.',
+        ko: '해시 추적 ONNX/TensorRT C++17 추론 런타임과 비동기 타일 CUDA 최근접 이웃 백엔드 구현',
+        en: 'Implemented hash-traced ONNX/TensorRT C++17 inference runtime and async tiled CUDA nearest-neighbor backends.',
       },
       {
-        ko: 'ONNX/TensorRT 기반 추론 연동 및 실측 벤치마크 검증 진행 중 (미확정 성능 수치는 공개하지 않음)',
-        en: 'ONNX/TensorRT inference integration and reproducible benchmarking currently in progress (no unverified metrics claimed).',
+        ko: 'MVTec AD 15개 카테고리(macro image AUROC 0.9833 / pixel 0.9798) 및 4,000프레임 연속 운전 제어 실험 수행',
+        en: 'Executed controlled experiments across 15 MVTec AD categories (0.9833 macro image AUROC / 0.9798 pixel) and a 4,000-frame sustained run.',
       },
     ],
     troubleshooting: [
       {
         problem: {
-          ko: '전체 정상 이미지의 패치 특징을 그대로 Memory Bank에 적재하면 메모리 사용량과 k-NN 거리 계산 시간이 크게 증가합니다.',
-          en: 'Storing every patch embedding from normal images increases memory footprint and nearest-neighbor distance search cost.',
+          ko: '전체 정상 이미지의 패치 특징을 CPU에서 최근접 이웃 탐색으로 처리할 때 메모리 사용량과 거리 계산 지연이 엣지 배포의 핵심 병목이었습니다.',
+          en: 'Running exact nearest-neighbor search over normal patch features on CPU caused severe memory and latency bottlenecks on edge hardware.',
         },
         solution: {
-          ko: 'Coreset Sampling을 적용해 특징 공간의 분포를 대표하는 패치 부분집합만 선택·보관하도록 Memory Bank 구성을 최적화했습니다.',
-          en: 'Applied Coreset Sampling to select and retain a representative subset of patch embeddings in the Memory Bank.',
+          ko: 'Coreset Sampling과 함께 비동기 타일 CUDA 최근접 이웃 백엔드를 구현하고 FP32/FP16/INT8·백엔드별 단계 프로파일링을 수행했습니다.',
+          en: 'Combined Coreset Sampling with an async tiled CUDA nearest-neighbor backend and stage-level profiling across FP32/FP16/INT8.',
         },
         result: {
-          ko: '특징 저장량 축소 구조를 구현했으며, 샘플링 비율에 따른 탐지 성능과 추론 시간 트레이드오프를 검증하고 있습니다.',
-          en: 'Implemented compressed feature storage and am evaluating the accuracy-latency trade-off across sampling ratios.',
+          ko: 'bottle 기준 CPU 대비 exact-search 35.70×, end-to-end 28.43× 가속을 달성하면서 기록된 AUROC를 보존했습니다.',
+          en: 'Achieved 35.70× exact-search and 28.43× end-to-end speedup over CPU on bottle while preserving recorded AUROC.',
         },
       },
     ],
     resultMetrics: [
       {
-        label: { ko: '구현 완료 범위', en: 'Implemented Scope' },
-        value: { ko: 'Feature Bank + Coreset', en: 'Feature Bank + Coreset' },
+        label: { ko: 'MVTec AD 15개 카테고리', en: '15 MVTec AD Categories' },
+        value: { ko: 'AUROC 0.9833 / 0.9798', en: 'AUROC 0.9833 / 0.9798' },
         description: {
-          ko: '사전학습 CNN 특징 추출, 정상 Memory Bank 구축, Coreset Sampling 최적화 구현',
-          en: 'Pretrained CNN feature extraction, Memory Bank, and Coreset Sampling implemented',
+          ko: 'Macro Image AUROC 0.983314, Pixel AUROC 0.979761 (평균 574.334 ms, 1.991 images/s)',
+          en: 'Macro image AUROC 0.983314, pixel AUROC 0.979761 (mean 574.334 ms, 1.991 images/s)',
         },
       },
       {
-        label: { ko: '진행 상태', en: 'Current Status' },
-        value: { ko: 'In Progress', en: 'In Progress' },
+        label: { ko: 'CUDA 백엔드 가속 & 연속 운전', en: 'CUDA Speedup & Sustained Run' },
+        value: { ko: '28.43× / 4,000 Frames', en: '28.43× / 4,000 Frames' },
         description: {
-          ko: 'ONNX/TensorRT C++ 추론 파이프라인 연동 및 실측 벤치마크 결과 검증 진행 중',
-          en: 'ONNX/TensorRT C++ inference pipeline integration and benchmark verification ongoing',
+          ko: 'bottle 기준 CPU 대비 end-to-end 28.43× 가속 및 33.94분 연속 운전(1.964 images/s, 최대 GPU 63.9°C)',
+          en: '28.43× end-to-end speedup over CPU on bottle; 33.94-min sustained run (1.964 images/s, max GPU 63.9°C)',
         },
       },
     ],
     lessonsLearned: [
       {
-        ko: '비지도 이상 탐지에서는 백본 특징 추출뿐 아니라 Memory Bank 크기 제어(Coreset Sampling)와 배포 런타임 설계가 현장 적용성을 결정한다는 점을 확인하고 있습니다.',
-        en: 'Observing that practical unsupervised anomaly detection relies on balancing Memory Bank compression (Coreset Sampling) with deployable inference runtime design.',
+        ko: '비지도 이상 탐지에서는 백본 특징 추출뿐 아니라 Memory Bank 크기 제어(Coreset Sampling)와 CUDA 최근접 이웃 백엔드 설계가 엣지 적용성을 결정함을 확인했습니다.',
+        en: 'Confirmed that practical edge anomaly detection depends on balancing Memory Bank compression (Coreset Sampling) with CUDA nearest-neighbor backend design.',
       },
     ],
     limitations: [
       {
-        ko: 'ONNX/TensorRT 기반 C++ 추론 파이프라인과 정량 벤치마크(지연시간·AUROC·메모리)는 아직 측정 및 검증이 완료되지 않았습니다.',
-        en: 'The ONNX/TensorRT C++ inference pipeline and quantitative benchmarks (latency, AUROC, memory) are not yet finalized or verified.',
+        ko: '저장소에 동결 보고서와 SHA-256 매니페스트가 포함되어 있으나, 독립 재현을 위해 gitignore된 원본 results/ 아티팩트의 별도 아카이빙이 필요합니다.',
+        en: 'Frozen reports and SHA-256 manifests are in the repo, while the gitignored raw results/ store requires separate archiving for independent reproduction.',
       },
     ],
     nextSteps: [
       {
-        ko: 'ONNX/TensorRT 변환 및 C++ 추론 런타임 구현을 완료하고, 재현 가능한 측정 스크립트로 추론 지연시간과 탐지 성능을 검증할 예정입니다.',
-        en: 'Complete ONNX/TensorRT conversion and C++ inference runtime, then validate latency and detection performance with reproducible benchmark scripts.',
+        ko: '원본 results/ 아티팩트 아카이빙과 논문·보고서 최종 정리를 완료할 예정입니다.',
+        en: 'Complete archiving of raw results/ artifacts and finalize the accompanying manuscript/report.',
       },
     ],
     links: [

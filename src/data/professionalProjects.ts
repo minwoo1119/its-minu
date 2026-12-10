@@ -62,8 +62,8 @@ export const professionalProjects: ProfessionalProject[] = [
       en: 'C++/MFC Inspection Software Feature Development, Data Structure & Reliability',
     },
     summary: {
-      ko: 'C++/MFC 기반 산업용 머신비전 검사 소프트웨어의 기존 코드베이스를 분석해 신규 ROI 판정 기능과 Variation 결과 분리 로깅 구조를 구현했습니다. 현재는 멀티스레드 결과 저장 구간의 메모리 오류 분석과 AI 기반 이상 탐지 적용 가능성 연구를 진행하고 있습니다.',
-      en: 'Analyzed an existing C++/MFC industrial machine vision inspection codebase to implement good-condition ROI logic and separated Variation result logging. Currently investigating multi-threaded memory errors in the result-saving path and evaluating AI-based anomaly detection feasibility.',
+      ko: '산업용 검사 SW의 C++/MFC 실행 경로를 분석해 양품조건 ROI와 Variation 분리 로깅을 구현하고, HALCON 특징 백엔드의 330개 후보 처리 p50을 76.3ms에서 44.8ms로 41% 단축했습니다. 멀티스레드 메모리 오류는 원인 분석 중입니다.',
+      en: 'Traced a legacy C++/MFC inspection pipeline, implemented backward-compatible ROI decisions and separated Variation logging, and reduced HALCON feature-backend p50 for 330 candidates from 76.3ms to 44.8ms (41%). Multithreaded memory diagnostics remain in progress.',
     },
     eyebrow: {
       ko: 'C++ / MFC · Windows · Machine Vision',
@@ -328,8 +328,8 @@ export const professionalProjects: ProfessionalProject[] = [
       en: 'Full-Stack Development (Monitoring, Teaching, Engineering, Equipment Client, Server & AI Worker)',
     },
     summary: {
-      ko: '공장 내부망에서 여러 Vision 검사 설비를 중앙 관리하고, 검사 데이터 분석과 AI 모델의 티칭·학습·평가·배포를 지원하는 통합 플랫폼입니다. 플랫폼의 4개 영역(Monitoring, Teaching, Engineering, Library) 중 Monitoring·Teaching·Engineering과 설비 Client·서버·AI Worker 연동 기능 개발에 참여했습니다.',
-      en: 'An integrated factory-intranet platform for centralized management of Vision inspection machines, inspection data analytics, and AI model teaching, training, evaluation, and deployment. Among the platform’s four areas (Monitoring, Teaching, Engineering, Library), I developed features across Monitoring, Teaching, Engineering, and related equipment Client, server, and AI Worker components.',
+      ko: 'Monitoring·Teaching·Engineering과 설비 Client·서버·AI Worker를 연결하고 무결성 검증·원자적 배포, 스트리밍, 결함 분포 분석 및 DINOv2/v3 실험 워크플로를 구현했습니다. 현재 7개 호기·총 21대 PC가 연결되어 3개월째 현장 운용 중이며 DINO 정량 평가는 진행 중입니다.',
+      en: 'Connected Monitoring, Teaching, Engineering, equipment clients, servers, and AI workers with integrity-checked atomic deployment, streaming, defect analytics, and DINOv2/v3 experiment workflows. Seven inspection machines and 21 PCs have operated in the field for three months; quantitative DINO evaluation remains in progress.',
     },
     eyebrow: {
       ko: 'Monitoring · Teaching · Engineering · Systems Integration',

@@ -80,7 +80,7 @@ export const Intro = ({
       <div className={styles.container}>
         <p className={styles.positioning}>
           {isVisionTrack
-            ? 'C++ Software Engineer · Computer Vision · Systems Engineering'
+            ? 'Metrology & Inspection Algorithms · Real-Time C++ Vision · Edge AI'
             : getText(language, trackData.badge)}
         </p>
 
