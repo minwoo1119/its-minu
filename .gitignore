@@ -23,3 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Local resume and portfolio reference files
+/output/portfolio_ver.pdf
+/output/resume_ver.pdf
+/src/data.zip
