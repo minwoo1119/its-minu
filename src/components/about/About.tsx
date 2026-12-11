@@ -15,7 +15,7 @@ const FOCUS_CONTENT = {
       {
         title: 'Real-Time C++ Inspection SW',
         detail:
-          '기존 C++/MFC 검사 경로를 분석해 ROI 판정과 Variation 분리 로깅을 구현하고, 멀티스레드 결과 저장 안정성을 추적합니다. 검증 범위는 [수치 입력 필요]입니다.',
+          'C++/MFC 검사 경로에 ROI 판정·Variation 분리 로깅을 구현하고, HALCON 특징 백엔드의 330개 후보 처리 p50을 76.3ms에서 44.8ms로 41% 단축했습니다.',
       },
       {
         title: 'Metrology & Vision Algorithms',
@@ -37,7 +37,7 @@ const FOCUS_CONTENT = {
       {
         title: 'Real-Time C++ Inspection Software',
         detail:
-          'Extended a legacy C++/MFC inspection pipeline with ROI decisions and separated Variation logging while investigating multithreaded persistence; validation scope: [수치 입력 필요].',
+          'Extended a C++/MFC inspection pipeline with ROI decisions and separated Variation logging, cutting HALCON feature-backend p50 for 330 candidates from 76.3ms to 44.8ms (41%).',
       },
       {
         title: 'Metrology & Vision Algorithms',

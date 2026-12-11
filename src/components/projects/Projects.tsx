@@ -20,8 +20,8 @@ const SELECTED_OUTCOME: Record<number, { ko: string; en: string }> = {
     en: 'Measured inference latency cut from 300ms to 80ms (-73.3%) via ONNX Runtime & TensorRT',
   },
   21: {
-    ko: 'Feature Bank · Coreset Sampling 구현 완료, ONNX/TensorRT C++ 실측 벤치마크 [수치 입력 필요]',
-    en: 'Feature Bank and Coreset Sampling implemented; ONNX/TensorRT C++ benchmark [수치 입력 필요]',
+    ko: 'Jetson C++/TensorRT/CUDA 런타임 · MVTec AD 15개 범주 Macro Image AUROC 0.9833',
+    en: 'Jetson C++/TensorRT/CUDA runtime · 0.9833 macro image AUROC across 15 MVTec AD categories',
   },
   18: {
     ko: '통합 .NET 10/WPF 데스크톱 앱(v0.3.3), External/Managed 서비스 오케스트레이션, Evidence·PDF 미리보기 및 Velopack 자동 업데이트 구현 (xUnit 50 + pytest 68 통과)',

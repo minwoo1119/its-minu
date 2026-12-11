@@ -1,6 +1,6 @@
 # Career Master — 이민우 / Minwoo Lee
 
-- Last updated: 2026-12-10
+- Last updated: 2026-12-11
 - Status: Master source of truth for portfolio, Korean resume, English resume, and technical portfolio
 - Primary source: active files under `src/`
 - Metric policy: never promote an unverified number; use `[수치 입력 필요]` when evidence is missing
@@ -41,11 +41,11 @@ R&D engineer implementing image-processing and dimensional-metrology algorithms 
 
 ### Korean — Edge AI Variant
 
-산업용 Vision 문제를 데이터·모델 실험에서 끝내지 않고 ONNX/TensorRT 런타임, Windows 장비 연동, 운영 배포까지 연결합니다. YOLO·CNN·OCR 파이프라인의 실측 지연을 300ms에서 80ms로 단축했으며, PatchCore Feature Bank와 Coreset Sampling을 구현하고 C++ 추론 벤치마크를 진행하고 있습니다.
+산업용 Vision 문제를 데이터·모델 실험에서 끝내지 않고 ONNX/TensorRT 런타임, Windows 장비 연동, 운영 배포까지 연결합니다. YOLO·CNN·OCR 실시간 영상 인식 처리시간을 300ms에서 80ms로 단축했으며, PatchCore ONNX/TensorRT C++17·CUDA 런타임과 MVTec AD 15개 범주 제어 벤치마크를 완료했습니다.
 
 ### English — Edge AI Variant
 
-Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, Windows equipment integration, and operational deployment. Reduced measured YOLO/CNN/OCR pipeline latency from 300 ms to 80 ms and implemented PatchCore feature-bank and Coreset components, with C++ inference benchmarking in progress.
+Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, Windows equipment integration, and operational deployment. Reduced real-time YOLO/CNN/OCR video-recognition processing from 300ms to 80ms and completed a hash-traced PatchCore ONNX/TensorRT C++17 + CUDA runtime with controlled evaluation across all 15 MVTec AD categories.
 
 ## 4. Core Technical Skills
 
@@ -481,7 +481,6 @@ These projects are secondary evidence for system design, product delivery, mobil
 - ROS 2, MoveIt, and UR5e simulation are included in the user-provided positioning context but are not present in the active repository sources. Do not add implementation details until evidence is provided.
 - Sensor fusion is a target-domain keyword, not a verified current competency in the repository.
 - PatchCore 14.3 ms, 69.9 FPS, and 99.0% AUROC appear only in inactive legacy material and conflict with controlled repository reports. Do not use them.
-- Do not describe the planned FAI dimensional-metrology work as completed experience.
 - Do not infer patents; no patent record was found in the active portfolio sources.
 
 ## 13. Tailoring Map
@@ -511,7 +510,7 @@ These projects are secondary evidence for system design, product delivery, mobil
 4. SEM Particle Analyzer
 5. VideOCR
 6. Q-Log Analyzer
-7. PatchCore anomaly detection, explicitly marked in progress
+7. PatchCore anomaly detection, with controlled benchmark results and raw-artifact caveat
 8. dograc and ChwieolUp-AI as systems/AI-depth evidence
 
 ## 14. Update Workflow

@@ -19,13 +19,13 @@ const PRIMARY_HIGHLIGHTS = {
     '시냅스이미징(Synapse Imaging) — C++/MFC 산업용 Vision 검사 SW 개발 및 안정화',
     'Industrial Vision Intelligence Platform — Monitoring · Teaching · Engineering 및 설비 IPC 연동',
     'Micro-Pipette Detection & OCR — ONNX Runtime · TensorRT 최적화 (300ms → 80ms, -73.3%)',
-    'PatchCore Visual Anomaly Detection (진행 중) & Offline RAG Platform (dograc v0.3.3, 2026.07–2026.11)',
+    'PatchCore Visual Anomaly Detection (Jetson C++/TensorRT/CUDA · MVTec AD 15개 범주 평가) & Offline RAG Platform (dograc v0.3.3)',
   ],
   en: [
     'Synapse Imaging — C++/MFC Industrial Vision Inspection SW Development & Reliability',
     'Industrial Vision Intelligence Platform — Monitoring, Teaching, Engineering & Equipment IPC',
     'Micro-Pipette Detection & OCR — ONNX Runtime & TensorRT Optimization (300ms → 80ms, -73.3%)',
-    'PatchCore Visual Anomaly Detection (In Progress) & Offline RAG Platform (dograc v0.3.3, 2026.07–2026.11)',
+    'PatchCore Visual Anomaly Detection (Jetson C++/TensorRT/CUDA · 15-category MVTec AD evaluation) & Offline RAG Platform (dograc v0.3.3)',
   ],
 };
 

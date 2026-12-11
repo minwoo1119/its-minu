@@ -1,0 +1,390 @@
+{
+  "skills": {
+    "academic-cv-builder": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "5eb3a9adf13eb6be06455ab61c4b1226d1803bf75137ac9f68f73ac3edb691fd",
+      "skillPath": "skills/academic-cv-builder/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "ai-search-visibility": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "b4d4485a8ed3fd051f6339a9a64e0e96e26d1ad4e90beeb73c661e116c3dacaf",
+      "skillPath": "skills/ai-search-visibility/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "ai-sounding-post-checker": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "409592f0b0945d91131d768b86e8bfbb8deee8760bc75378ac15b2171a1de846",
+      "skillPath": "skills/ai-sounding-post-checker/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "application-form-filler": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "c45809b978517bed5235bf2070b4d929400f7feca0e5c36830126b7d1d64f916",
+      "skillPath": "skills/application-form-filler/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "career-changer-translator": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "67ed2d49d6e910cc8cc65903eabc8c64a968fa28207056c68ec74a4848947240",
+      "skillPath": "skills/career-changer-translator/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "cold-email-writer": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "7a77440fccc7c3846cfcef6c84e1251c09537e7ecaf3d397800060c42eadf77e",
+      "skillPath": "skills/cold-email-writer/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "cover-letter-generator": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "86d0f4ab6385cfad3b1da90b1c91613d4f7dc0738361b529732b8178c533c625",
+      "skillPath": "skills/cover-letter-generator/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "creative-portfolio-resume": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "0b43565533b31c9d4e177ec1415b94e4d7bebf77c46a09cd1abd4100759fe859",
+      "skillPath": "skills/creative-portfolio-resume/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "devlog-to-linkedin-post": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "b6f289051c6c8d8a126694824460d40decd75b002781e07e244e8617409c9087",
+      "skillPath": "skills/devlog-to-linkedin-post/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "executive-resume-writer": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "8fe39726001a0d1036066d856d78d67b55c7387f48c4553e70c5afeb49d146c8",
+      "skillPath": "skills/executive-resume-writer/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "hot-take-risk-check": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "eb6018deef197a4cdde0418d94bcec54a1df4a6a15fd44c5b68d9626466a6840",
+      "skillPath": "skills/hot-take-risk-check/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "interview-prep-generator": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "43031eb37a951172bf1ce53abbcca91ab4b04ba9c0b02a0de187cf73b8efc04a",
+      "skillPath": "skills/interview-prep-generator/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "job-description-analyzer": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "e50bb780af3e43ed5dec3e89a5850579b2944dd1a638b6d59c5b198fcae7d022",
+      "skillPath": "skills/job-description-analyzer/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "linkedin-about-generator": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "ab9fd61d749a0c8a738bf263b45e54d103a911cd1c19add5f7b05c59bd120368",
+      "skillPath": "skills/linkedin-about-generator/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-agent": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "f4f98e0ad14ec3f0ddf31ccee708260dd6007f691345bc6584b957a3b17352a8",
+      "skillPath": "skills/linkedin-agent/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-best-time-to-post": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "95b6e3f34f1c1f1137f94a7c37736879e591725b10aa42f8109f44a2fd65c539",
+      "skillPath": "skills/linkedin-best-time-to-post/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-carousel-outline": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "13b6c43e052185f39513ac3f9acda05d0ef5187935e08b4110ddf9a22f435c64",
+      "skillPath": "skills/linkedin-carousel-outline/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-character-limits": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "2c9e9ee049b22bea18c2435fc7620cc263092a5e774a5c5e6bb16e4be879677a",
+      "skillPath": "skills/linkedin-character-limits/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-comment-generator": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "25e8ed2dbaf37ef90ca57bc70b81ca1178f2481599405146f9339ac6fa2b828a",
+      "skillPath": "skills/linkedin-comment-generator/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-contrarian-takes": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "63755ca12886254ff9e2ac06f46b31f7fbc354d859b02ff504959efa6c03c622",
+      "skillPath": "skills/linkedin-contrarian-takes/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-engagement-rate": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "0225c10d42187a85ee8a83a4c799d1f3abaca73c6b9312d93b5a6ad18edef75e",
+      "skillPath": "skills/linkedin-engagement-rate/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-follower-growth": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "425470a0738480f97c519355565c2d14a3d014f18feb3e391f71f020a9ba1378",
+      "skillPath": "skills/linkedin-follower-growth/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-ghostwriter-cost": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "e5f7dfd7622be1b1c79f6aedb09899014962fd571f0fae8cf0a4c75a53ab0c71",
+      "skillPath": "skills/linkedin-ghostwriter-cost/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-headline-analyzer": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "c07095ce0a7e8b45d75a1644f2c07ba4c35ed046cee965f530194c70d58f365a",
+      "skillPath": "skills/linkedin-headline-analyzer/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-headline-generator": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "832e1972c6c381dadf2f1d0d87dde305af926ccc8bbae84065bb8968b928c122",
+      "skillPath": "skills/linkedin-headline-generator/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-hook-generator": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "4cf8c0d89299396628845d4cdc98837f81825f78eb5453cbb48554925caa6bab",
+      "skillPath": "skills/linkedin-hook-generator/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-image-sizes": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "abf29732fdbcaca812571d1df1cbd5ae7549268cd8000730a20165ef2d6252f9",
+      "skillPath": "skills/linkedin-image-sizes/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-line-break-fixer": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "2d03d2de81a309d3f151d3c2f7dd01654811aff2797bef050b74a4fc1ab83f44",
+      "skillPath": "skills/linkedin-line-break-fixer/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-poll-generator": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "8bbacf608ff7c952a7f8600b400646c270d107ce9946aae979850d819f9cada0",
+      "skillPath": "skills/linkedin-poll-generator/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-post-analyzer": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "4948852d335561d7cfd43dd5c0ecaae4c96f986b10d0424824a6d5320d96cdf6",
+      "skillPath": "skills/linkedin-post-analyzer/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-post-generator": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "600929152f8557c5e31f76c37b657aaf9d5c06e3dae72555542eb58896fa97ee",
+      "skillPath": "skills/linkedin-post-generator/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-post-ideas": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "e319ac5f9d440cc37262e0a88e4c1c3e80c3bfcf9464fd20b8987cdc6ffd5b10",
+      "skillPath": "skills/linkedin-post-ideas/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-post-preview": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "df52833a0b1ea47e676af0912b8901abe7170af67f854f91426f74c0b598a063",
+      "skillPath": "skills/linkedin-post-preview/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-post-rewriter": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "25772a0a238d01eddfe51e92212df1dd5bbf33f0f245f12b5121d5450b7e4f1a",
+      "skillPath": "skills/linkedin-post-rewriter/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-profile-checklist": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "ef6a39bff63c80c75a5db6700f96da020ff916ef6103518192bfbda013968426",
+      "skillPath": "skills/linkedin-profile-checklist/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-profile-optimizer": {
+      "commit": "5d909e74f0767668bd06abfce8ed64658aaa0f91",
+      "computedHash": "861c3d14b370f414ebc0b1255e54245ec4efd1009d4c4695a0858be8ec60aeb6",
+      "skillPath": "SKILL.md",
+      "source": "cyalcala/linkedin-profile-optimizer-skill",
+      "sourceType": "github"
+    },
+    "linkedin-publish": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "9fe06bd4cdde8ae2b20c7742b80be96a7bd2f6e5e5deaddbf0cca908d5382174",
+      "skillPath": "skills/linkedin-publish/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-text-formatter": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "f963b08cce31eab9d1360fafdab5a35bb5cc9cced5dd1df86d3d376617de5dfd",
+      "skillPath": "skills/linkedin-text-formatter/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-to-x": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "550b842312d58d90fafee17c5f4b5c1d97601ad6d014bb9977f62148dbe0a543",
+      "skillPath": "skills/linkedin-to-x/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "linkedin-voice": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "4f7d9970dbc39f741c510a1c851ecdc66824f2c38aeee56edd8fbf578fccbac6",
+      "skillPath": "skills/linkedin-voice/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "meeting-notes-to-linkedin-post": {
+      "commit": "c72b85c50c1d3c2fae8b5d0dced1d3813472ac4d",
+      "computedHash": "01ea855ba35e9f90bbdad727c6cb80896791b83a338f8f1c4092b6e1ec617b36",
+      "skillPath": "skills/meeting-notes-to-linkedin-post/SKILL.md",
+      "source": "liftli-ai/linkedin-agent-skills",
+      "sourceType": "github"
+    },
+    "offer-comparison-analyzer": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "b6b75b79ed12c213f638a7a22c6bcb80dfa0c6db01b99c80f1eb1e7bf7280a97",
+      "skillPath": "skills/offer-comparison-analyzer/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "pdf": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "c9c58ce1e1c334d4beb50dfe97aee27aee1d074aed17b3aa1df03b8982028200",
+      "skillPath": "skills/pdf/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "portfolio-case-study-writer": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "fc7185ce58d0a03cc753e341836fc3d4f7c71cff6fa316c893a42bf7448f9494",
+      "skillPath": "skills/portfolio-case-study-writer/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "reference-list-builder": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "e28f2e565962962406007321ce113facad8c1a1deba9b4ab94fb3903d2e78a7a",
+      "skillPath": "skills/reference-list-builder/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "resume-ats-optimizer": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "2f5a3267a0a7c1e63ebf22575e46556992ec821ead006f85122fa2c0960aa3e7",
+      "skillPath": "skills/resume-ats-optimizer/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "resume-bullet-writer": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "51e277dea0f69a04de6a66b89797f3c84cf62c8d62370c2d144692e3f86c7d3b",
+      "skillPath": "skills/resume-bullet-writer/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "resume-formatter": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "6aa8bf91f5e3273ab313bbc213634bf9a7b59a8b86bc2f11298836d1059a303f",
+      "skillPath": "skills/resume-formatter/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "resume-quantifier": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "8ddbbc5cb2acd0bdda68e616a8c89a00a4ad74d9e492c807844d6ea23975f9fa",
+      "skillPath": "skills/resume-quantifier/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "resume-section-builder": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "33dc62e1f6b0f966f27080a19131ffef7e39eebba621ce3256ec9939485fb907",
+      "skillPath": "skills/resume-section-builder/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "resume-tailor": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "6a492f7567cbb69e488b09dd35d34851d22f4a3a97f2f7223313c1f4aaa88b2b",
+      "skillPath": "skills/resume-tailor/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "resume-version-manager": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "7253287a9d8940b0ec4b788930f6d46a203d30239ae24a8a90346e8f30a90c5f",
+      "skillPath": "skills/resume-version-manager/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "salary-negotiation-prep": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "5934a6c563fbf404620ce28033b14a54ebba48e7d7ed01a6d5b7d1e512c2fe1d",
+      "skillPath": "skills/salary-negotiation-prep/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "tech-resume-optimizer": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "b629fc5487680f1abfeb0721d3ccc34b0784470a2fa941313795fc94a76723cd",
+      "skillPath": "skills/tech-resume-optimizer/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

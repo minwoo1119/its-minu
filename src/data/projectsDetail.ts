@@ -347,8 +347,8 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       en: 'A C# WPF desktop analysis application that automatically detects fine particles in SEM images, separates touching particles using distance transform and watershed algorithms, and computes calibrated quantitative metrics such as area, perimeter, Feret diameter, and circularity.',
     },
     problemStatement: {
-      ko: '반도체 및 나노 신소재 분야의 전자현미경(SEM) 이미지 분석에서 서로 뭉쳐 있는 응집 입자를 연구원이 수동으로 분리 계측하는 것은 시간 소모가 막대하고 연구자마다 주관적 편차가 발생했습니다. 접촉 입자를 알고리즘적으로 정확히 분리하고, 스케일바를 통한 물리적 단위(μm, nm) 캘리브레이션과 Feret Diameter 등 공학적 형상 지표를 오차 없이 자동 산출하는 고성능 비전 분석 SW가 필요했습니다.',
-      en: 'Manual measurement of touching particles in semiconductor and nanomaterial SEM images was laborious and researcher-dependent. A calibrated vision analysis software was required to algorithmically separate clumped particles and calculate quantitative physical metrics (e.g. Feret Diameter, circularity) with certified numerical repeatability.',
+      ko: '반도체 및 나노 신소재 분야의 전자현미경(SEM) 이미지 분석에서 서로 뭉쳐 있는 응집 입자를 연구원이 수동으로 분리 계측하는 것은 시간 소모가 막대하고 연구자마다 주관적 편차가 발생했습니다. 접촉 입자를 알고리즘적으로 분리하고, 스케일바를 통한 물리적 단위(μm, nm) 캘리브레이션과 Feret Diameter 등 공학적 형상 지표를 자동 산출하는 비전 분석 SW가 필요했습니다.',
+      en: 'Manual measurement of touching particles in semiconductor and nanomaterial SEM images was laborious and researcher-dependent. A calibrated vision analysis tool was required to separate clumped particles and calculate quantitative physical metrics such as Feret diameter and circularity with test-backed numerical consistency.',
     },
     constraints: [
       {
@@ -361,15 +361,15 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       {
         type: { ko: '물리 계측 무결성', en: 'Physical Metric Rigor' },
         description: {
-          ko: '픽셀 스케일바 보정 기반 실제 면적, 둘레, Feret 직경 오차 1% 미만 검증',
-          en: 'Sub-1% dimensional error via calibrated pixel-to-micrometer scale conversion.',
+          ko: '픽셀 스케일바 보정과 X/Y 축척 불일치 가드를 통한 면적·둘레·Feret 직경의 물리 단위 환산',
+          en: 'Physical-unit conversion for area, perimeter, and Feret diameter with scale-bar calibration and an X/Y scale-consistency guard.',
         },
       },
       {
         type: { ko: '산업용 장비 UI/UX', en: 'Desktop Responsiveness' },
         description: {
-          ko: '고해상도 SEM 이미지 분석 시 UI 스레드 멈춤 없는 비동기 MVVM 파이프라인 보장',
-          en: 'Asynchronous WPF MVVM pipeline ensuring zero UI freeze on high-res SEM images.',
+          ko: '고해상도 SEM 이미지 분석과 UI 책임을 분리하는 비동기 MVVM 파이프라인',
+          en: 'Asynchronous WPF MVVM pipeline separating high-resolution image analysis from UI responsibilities.',
         },
       },
     ],
@@ -888,8 +888,8 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       {
         name: 'Compiled Regex & Streaming Parser',
         reason: {
-          ko: '수백 MB에 달하는 텍스트 로그 파일을 메모리 과부하 없이 수 초 내에 파싱하기 위해 스트리밍 방식을 적용했습니다.',
-          en: 'Applied streaming parsing with compiled regular expressions to parse hundreds of MBs in seconds without memory bloat.',
+          ko: '대용량 텍스트 로그를 전체 메모리에 적재하지 않고 순차 처리하기 위해 컴파일 정규표현식과 스트리밍 방식을 적용했습니다.',
+          en: 'Applied compiled regular expressions and streaming parsing to process large text logs sequentially without loading the entire file into memory.',
         },
       },
       {
@@ -904,8 +904,8 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       {
         title: { ko: '대용량 로그 고속 파싱 및 IQR 이상치 검출', en: 'High-speed Log Parsing & IQR Outlier Detection' },
         description: {
-          ko: '정규표현식 컴파일과 비동기 스트림 리더를 통해 수백만 라인의 비전 로그를 파싱하고 사분위수(IQR)로 처리 지연 이상치를 식별합니다.',
-          en: 'Parses millions of vision log lines asynchronously with compiled regex and identifies latency outliers using interquartile range (IQR).',
+          ko: '정규표현식 컴파일과 비동기 스트림 리더로 비전 로그를 순차 파싱하고 사분위수(IQR)로 처리 지연 이상치를 식별합니다.',
+          en: 'Parses vision logs sequentially with compiled regex and an asynchronous stream reader, then identifies latency outliers using interquartile range (IQR).',
         },
         images: [
           image('/img/tech/qlog_parsing_outlier.png', '로그 파싱 및 이상치 분석', 'Log parsing and outlier analysis'),
@@ -1073,8 +1073,8 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       {
         title: { ko: 'LLM-as-a-Judge 자동화 평가 프레임워크', en: 'LLM-as-a-Judge Automated Benchmark' },
         description: {
-          ko: '평가 기준(정확성, 논리성, 안전성)을 체계화한 프롬프트로 대규모 응답 쌍을 공정하게 블라인드 채점하는 파이프라인을 구축했습니다.',
-          en: 'Built a blind scoring pipeline evaluating model response pairs systematically across accuracy, logic, and safety.',
+          ko: '200개 평가 문항에서 자동 문자열 매칭과 GPT-5-mini 기반 정확성·자연스러움·유용성·종합 평가를 병행했습니다.',
+          en: 'Combined automatic string matching with GPT-5-mini evaluation of accuracy, fluency, helpfulness, and overall quality across 200 samples.',
         },
         images: [
           image('/img/tech/llm_eval_matrix.png', '자동 평가 결과 매트릭스', 'Automated evaluation result matrix'),
@@ -1098,12 +1098,12 @@ export const projectsDetailData: ProjectDetailInfo[] = [
     troubleshooting: [
       {
         problem: {
-          ko: 'DPO 학습 과정에서 Beta 파라미터가 적절하지 않을 경우 모델이 이전 지식(Knowledge)을 잃어버리는 Catastrophic Forgetting이 발생했습니다.',
-          en: 'Improper Beta hyperparameter settings in DPO caused catastrophic forgetting of pretrained domain knowledge.',
+          ko: '이미 강하게 Instruction-Tuned된 기반 모델에 추가 SFT·DPO를 적용해도 정렬 성능이 반드시 개선되지 않는 문제가 관찰됐습니다.',
+          en: 'Additional SFT and DPO did not necessarily improve an already strongly instruction-tuned base model.',
         },
         solution: {
-          ko: 'Beta 값을 0.05~0.1 구간으로 정밀 튜닝하고, 레퍼런스 모델과의 KL 발산(KL Divergence)을 모니터링하여 가중치 이탈을 제어했습니다.',
-          en: 'Fine-tuned Beta between 0.05 and 0.1 while monitoring KL divergence against the reference model to prevent weight drift.',
+          ko: '7,000개 이상의 SFT 데이터와 약 1,200개 preference pair로 SFT→DPO를 수행하고, 200문항을 동일 기준으로 비교해 효과와 한계를 분석했습니다.',
+          en: 'Applied SFT then DPO using 7,000+ instruction examples and about 1,200 preference pairs, then compared all models on the same 200-sample evaluation.',
         },
         result: {
           ko: '200문항 평가(자동 매칭 Base/SFT/DPO 8/15/15, GPT-5-mini 종합 우세 128/3/10·동점 59)를 통해 이미 정렬된 Instruction-Tuned 모델에 대한 추가 DPO의 효과와 한계를 실증했습니다.',
@@ -2332,8 +2332,8 @@ export const projectsDetailData: ProjectDetailInfo[] = [
           en: 'Implemented a parser converting tables into structured Markdown and added a fact-checking filtering stage.',
         },
         result: {
-          ko: '도메인 질의에 대한 환각 비율을 60% 이상 감소시키고 정확한 사실 기반 응답을 생성했습니다.',
-          en: 'Reduced hallucination rate by over 60%, generating accurate fact-grounded responses.',
+          ko: '논문에 보고된 5개 문항 사용자 평가에서 파인튜닝 모델이 평균 80.8%의 선호를 얻었습니다. 참가자 수와 원시 투표 데이터는 논문에 제시되지 않아 참고 지표로만 표기합니다.',
+          en: 'The paper reports an average 80.8% preference for the fine-tuned model across five questions. Participant count and raw votes were not published, so this is presented as a reference metric only.',
         },
       },
     ],
@@ -3399,7 +3399,7 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       ko: '2026 (벤치마크 완료 · 논문 정리 중)',
       en: '2026 (Benchmarked · Manuscript in Progress)',
     },
-    isInProgress: true,
+    isInProgress: false,
     teamInfo: { ko: '개인 R&D 프로젝트', en: 'Personal R&D Project' },
     contribution: {
       ko: '사전학습 CNN 패치 특징 추출, Coreset Sampling, 해시 추적 ONNX/TensorRT C++17·CUDA 런타임 및 제어 벤치마크(MVTec AD 15개 카테고리·연속 운전)를 단독 설계·수행했습니다.',
@@ -3534,8 +3534,8 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       {
         label: { ko: 'GitHub 저장소', en: 'GitHub Repository' },
         note: {
-          ko: '구현 및 벤치마크 검증 진행 중이며 정리 후 공개 예정입니다.',
-          en: 'Implementation and benchmark verification in progress; planned for release after cleanup.',
+          ko: '코드·동결 보고서·SHA-256 매니페스트 공개; 원본 results/ 아티팩트 별도 아카이빙 예정',
+          en: 'Code, frozen reports, and SHA-256 manifests available; raw results/ artifacts to be archived separately.',
         },
       },
     ],

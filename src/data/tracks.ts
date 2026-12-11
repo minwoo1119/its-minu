@@ -592,8 +592,8 @@ export const tracksData: Record<TrackId, TrackData> = {
           en: 'Won consecutive KIIT Best Paper Awards (2026 Gold, 2025 Silver) for empirical Gemma SFT/DPO alignment and LLM-as-a-Judge evaluation.',
         },
         {
-          ko: 'YOLO, Custom CNN, PaddleOCR 파이프라인의 ONNX 및 TensorRT FP16/INT8 가속 엔진 최적화를 통한 추론 지연 시간 73% 단축 (300ms → 80ms)',
-          en: 'Accelerated YOLO/OCR pipelines by 73% (300ms -> 80ms) using ONNX Runtime and TensorRT FP16/INT8 engines on edge environments.',
+          ko: 'YOLO, Custom CNN, PaddleOCR 기반 실시간 영상 인식 파이프라인을 TensorRT로 변환·최적화해 처리 시간 73% 단축 (300ms → 80ms)',
+          en: 'Converted and optimized a real-time YOLO/CNN/OCR video-recognition pipeline with TensorRT, cutting processing time by 73% (300ms to 80ms).',
         },
         {
           ko: 'FastAPI / NestJS 백엔드 API, Docker 컨테이너 오케스트레이션, React / Flutter 크로스플랫폼을 아우르는 엔드투엔드 서비스 통합 역량 보유',
@@ -674,8 +674,8 @@ export const tracksData: Record<TrackId, TrackData> = {
               en: 'Designed hybrid vision pipeline combining YOLO object detection with custom CNN and PaddleOCR.',
             },
             {
-              ko: 'ONNX 변환 및 TensorRT FP16/INT8 최적화를 통한 추론 시간 73% 단축 (300ms → 80ms)',
-              en: 'Accelerated edge inference by 73% (300ms -> 80ms) via ONNX Runtime and TensorRT FP16/INT8 optimization.',
+              ko: 'TensorRT 변환·최적화를 통한 실시간 영상 인식 처리 시간 73% 단축 (300ms → 80ms)',
+              en: 'Reduced real-time video-recognition processing time by 73% (300ms to 80ms) through TensorRT conversion and optimization.',
             },
           ],
         },
@@ -947,8 +947,8 @@ export const tracksData: Record<TrackId, TrackData> = {
           en: 'Developing C++/MFC industrial vision inspection SW at Synapse Imaging (good-condition ROI, separated Variation logging), investigating multi-threaded memory errors (in progress), and evaluating anomaly detection models.',
         },
         {
-          ko: 'Industrial Vision Intelligence Platform(Monitoring·Teaching·Engineering 영역 및 설비 Client·서버·AI Worker 일부): Python Client TUI, WebSocket·Windows Named Pipe IPC, C# HDBSCAN·Gaussian KDE(DLL 연동), DINOv2·DINOv3 AI Experiment Lab 구현',
-          en: 'Industrial Vision Intelligence Platform (Monitoring, Teaching, Engineering, equipment Client, server & AI Worker): Python Client TUI, WebSocket/Windows Named Pipe IPC, C# HDBSCAN/KDE via DLL, and DINOv2/DINOv3 AI Experiment Lab.',
+          ko: 'Industrial Vision Intelligence Platform: Python Client TUI, WebSocket·Windows Named Pipe IPC, C# HDBSCAN·Gaussian KDE, DINOv2/v3 Experiment Lab 구현 — 7개 호기·21대 PC, 현장 3개월 운용',
+          en: 'Industrial Vision Intelligence Platform with Python client, WebSocket/Named Pipe IPC, HDBSCAN/KDE, and DINOv2/v3 Experiment Lab—7 machines, 21 PCs, and 3 months of field operation.',
         },
         {
           ko: '학부연구생 프로젝트로 YOLO + Custom CNN + PaddleOCR 파이프라인을 구축하고 ONNX Runtime·TensorRT 추론 최적화를 통해 실측 처리 시간 300ms → 80ms(약 73.3% 감소) 달성',
