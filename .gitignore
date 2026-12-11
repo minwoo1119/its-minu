@@ -27,4 +27,6 @@ dist-ssr
 # Local resume and portfolio reference files
 /output/portfolio_ver.pdf
 /output/resume_ver.pdf
+/output/portfolio_ex.pdf
+/output/resume_ex.pdf
 /src/data.zip
