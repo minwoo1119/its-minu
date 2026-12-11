@@ -19,6 +19,11 @@ export interface ProfessionalTechItem {
   usage: LocalizedText;
 }
 
+export interface ProfessionalProjectVisual {
+  imageUrl: string;
+  caption: LocalizedText;
+}
+
 export interface ProfessionalProject {
   id: number;
   index: string;
@@ -37,6 +42,7 @@ export interface ProfessionalProject {
     label: LocalizedText;
     description: LocalizedText;
   }[];
+  visuals?: ProfessionalProjectVisual[];
   contributions: ProfessionalContributionItem[];
   challenges: {
     title: LocalizedText;
@@ -51,8 +57,310 @@ export interface ProfessionalProject {
 
 export const professionalProjects: ProfessionalProject[] = [
   {
-    id: 31,
+    id: 32,
     index: '01',
+    title: {
+      ko: 'AlignmentLab — Geometric Image Registration & ROI Alignment',
+      en: 'AlignmentLab — Geometric Image Registration & ROI Alignment',
+    },
+    role: {
+      ko: 'C++ 영상 정합·기하 보정 알고리즘 연구개발',
+      en: 'C++ Image Registration & Geometric Correction R&D',
+    },
+    summary: {
+      ko: '호기 간 카메라 설치·높이·안착 편차로 발생하는 ROI 불일치를 분석하기 위해 C++20·Qt6 기반 연구 워크벤치를 설계했습니다. 7개 알고리즘 계열, 6개 변환 모델, 12개 정합 구성과 ROI 좌표·국소·전체 보정 3개 경로를 통합하고, 합성 4096×4096 float 영상의 500×400 ROI에서 Local Warp p50 5.80ms를 기록했습니다.',
+      en: 'Designed a C++20/Qt6 research workbench to study ROI misalignment caused by camera installation, height, and seating variation across inspection machines. Integrated seven algorithm families, six transformation models, 12 registration configurations, and three correction paths; recorded 5.80ms median Local Warp on a synthetic 4096×4096 float frame with a 500×400 ROI.',
+    },
+    eyebrow: {
+      ko: 'C++20 · Qt6 · OpenCV · HALCON · Image Registration',
+      en: 'C++20 · Qt6 · OpenCV · HALCON · Image Registration',
+    },
+    status: 'in-progress',
+    period: {
+      ko: '현재 진행 중',
+      en: 'In Progress',
+    },
+    technologies: [
+      'C++20',
+      'Qt6 Widgets',
+      'OpenCV',
+      'HALCON',
+      'Homography',
+      'Visual Studio',
+      'Windows x64',
+    ],
+    cardContributions: [
+      {
+        ko: '정합 알고리즘 연구 플랫폼: SIFT·Four-Corner·HALCON·Contour·Multi-Edge·Chamfer·SIFT+Edge의 7개 계열과 6개 기하 모델을 12개 실행 구성으로 통합',
+        en: 'Registration Research Platform: Integrated seven algorithm families and six geometric models into 12 executable registration configurations.',
+      },
+      {
+        ko: '보정 엔진 분리: 정합 결과 Homography를 캐시하고 ROI 좌표 변환·국소 보정·전체 영상 보정의 3개 실행 경로를 Qt 비종속 C++ 코어로 설계',
+        en: 'Decoupled Correction Engine: Cached registration homography and designed ROI-coordinate, local-warp, and full-warp paths in a Qt-independent C++ core.',
+      },
+      {
+        ko: 'Multi-Edge 정합: LSD·Sobel 방향·Euclidean Distance Transform·양방향 Chamfer·방향 페널티·8-파라미터 좌표 하강 최적화를 결합',
+        en: 'Multi-Edge Registration: Combined LSD, Sobel orientation, Euclidean distance transform, symmetric Chamfer distance, direction penalties, and eight-parameter coordinate descent.',
+      },
+      {
+        ko: '조건부 합성 벤치마크: 4096×4096 float 영상·500×400 ROI·30회 측정에서 Local Warp p50 5.80ms 기록(registration·GUI·I/O 제외)',
+        en: 'Condition-Bound Synthetic Benchmark: Recorded 5.80ms median Local Warp on a 4096×4096 float frame with a 500×400 ROI across 30 measured runs, excluding registration, GUI, and I/O.',
+      },
+    ],
+    overview: {
+      ko: '검사 호기마다 카메라 설치 위치, 높이, 제품 안착 상태가 달라지면 동일 제품도 위치·회전·스케일·원근 차이를 보이며 기존 ROI가 실제 검사 영역과 어긋날 수 있습니다. AlignmentLab은 이 기하 관계를 분석하고 ROI 좌표만 변환하는 경량 경로부터 필요한 영역만 역매핑하는 국소 보정, 전체 영상 보정까지 비교하기 위한 연구·검증 도구입니다.',
+      en: 'Camera placement, height, and product seating can introduce translation, rotation, scale, and perspective differences between inspection machines, causing an existing ROI to cover the wrong pixels. AlignmentLab is a research and validation tool for comparing lightweight ROI-coordinate transformation, bounded local rectification, and full-image rectification.',
+    },
+    scopeNote: {
+      ko: '공개 범위: 합성 도식과 보정 엔진 벤치마크만 포함합니다. 실제 제품 영상, 고객·설비 식별 정보, 원시 로그와 내부 소스는 제외했으며 생산 배포·Tact Time 개선·과검/미검 감소를 주장하지 않습니다.',
+      en: 'Public scope: Only synthetic diagrams and correction-engine benchmark records are included. Real product images, customer or equipment identifiers, raw logs, and internal source are omitted; production deployment, tact-time improvement, and false-call reduction are not claimed.',
+    },
+    problems: [
+      {
+        ko: '호기 간 위치·회전·스케일·원근 편차로 기존 ROI가 목표 구조와 어긋나 과검 또는 미검 위험을 만들 수 있습니다.',
+        en: 'Translation, rotation, scale, and perspective variation across machines can misalign existing ROIs and increase over-inspection or under-inspection risk.',
+      },
+      {
+        ko: '텍스처가 약한 금속·저대비 영상에서는 특징점 수만 늘리는 방식으로 정합 안정성을 보장하기 어렵습니다.',
+        en: 'On low-texture metal and low-contrast imagery, increasing feature count alone does not guarantee stable registration.',
+      },
+      {
+        ko: '전체 영상을 항상 보정하면 불필요한 픽셀 보간·메모리 할당·연산 비용이 발생하므로 검사 목적에 맞는 보정 범위를 선택해야 합니다.',
+        en: 'Always rectifying the full frame introduces unnecessary interpolation, allocation, and compute, requiring a correction scope matched to inspection needs.',
+      },
+    ],
+    architecture: [
+      {
+        label: { ko: '01 · 입력 및 범위 정의', en: '01 · Input & Scope Definition' },
+        description: {
+          ko: '기준/대상 영상과 ROI 역할을 정의하고 단일·복합 영상 범위, 입력 지문과 캘리브레이션 상태를 검증합니다.',
+          en: 'Defines reference/target images and ROI roles, then validates image scope, fingerprints, and calibration state.',
+        },
+      },
+      {
+        label: { ko: '02 · 다중 정합 백엔드', en: '02 · Multi-Backend Registration' },
+        description: {
+          ko: 'SIFT·형상·에지·HALCON 계열을 6개 변환 모델과 조합해 영상 특성에 맞는 Homography를 추정합니다.',
+          en: 'Combines SIFT, shape, edge, and HALCON families with six transformation models to estimate a suitable homography.',
+        },
+      },
+      {
+        label: { ko: '03 · 검증 및 결과 캐시', en: '03 · Validation & Result Cache' },
+        description: {
+          ko: 'Inlier·holdout·공간 분포와 변환 유효성을 확인하고 정합 결과를 보정 단계에서 재사용합니다.',
+          en: 'Checks inliers, holdout consistency, spatial coverage, and transform validity, then reuses the result for correction.',
+        },
+      },
+      {
+        label: { ko: '04 · 선택적 기하 보정', en: '04 · Selective Geometric Correction' },
+        description: {
+          ko: '검사 목적에 따라 ROI 좌표, ROI 국소 영상 또는 전체 영상을 보정하고 경계 상태를 명시적으로 반환합니다.',
+          en: 'Corrects ROI coordinates, a bounded ROI image, or the full frame and returns explicit boundary states.',
+        },
+      },
+    ],
+    visuals: [
+      {
+        imageUrl: '/img/tech/alignment_lab_problem.png',
+        caption: {
+          ko: '호기 간 기하 편차로 동일 ROI가 서로 다른 픽셀 영역을 가리키는 문제 정의.',
+          en: 'Problem definition: the same ROI can address different pixels under cross-machine geometric variation.',
+        },
+      },
+      {
+        imageUrl: '/img/tech/alignment_lab_models.png',
+        caption: {
+          ko: 'Translation부터 Homography까지 자유도와 적용 범위가 다른 6개 기하 변환 모델.',
+          en: 'Six geometric transformation models with different degrees of freedom, from Translation to Homography.',
+        },
+      },
+      {
+        imageUrl: '/img/tech/alignment_lab_multiedge.png',
+        caption: {
+          ko: 'LSD 선분, 방향 정보, 양방향 Chamfer 비용을 결합한 Multi-Edge Homography 흐름.',
+          en: 'Multi-Edge Homography flow combining LSD segments, orientation cues, and symmetric Chamfer cost.',
+        },
+      },
+      {
+        imageUrl: '/img/tech/alignment_lab_architecture.png',
+        caption: {
+          ko: 'UI, 정합 백엔드, Qt 비종속 보정 코어를 분리한 AlignmentLab 모듈 아키텍처.',
+          en: 'AlignmentLab module architecture separating the UI, registration backends, and Qt-independent correction core.',
+        },
+      },
+      {
+        imageUrl: '/img/tech/alignment_lab_correction_modes.png',
+        caption: {
+          ko: 'ROI 좌표 변환, 국소 보정, 전체 영상 보정의 연산 범위와 사용 목적 비교.',
+          en: 'Comparison of compute scope and intended use across ROI-coordinate, local-warp, and full-warp correction.',
+        },
+      },
+      {
+        imageUrl: '/img/tech/alignment_lab_benchmark.png',
+        caption: {
+          ko: '4096×4096 합성 float 영상·500×400 ROI에서 측정한 보정 엔진 전용 벤치마크.',
+          en: 'Correction-engine-only benchmark measured on a synthetic 4096×4096 float frame with a 500×400 ROI.',
+        },
+      },
+      {
+        imageUrl: '/img/tech/alignment_lab_opencv_baseline.png',
+        caption: {
+          ko: '별도 2048×1536 조건에서 자체 C++ 보정과 OpenCV warpPerspective 기준선을 비교한 결과.',
+          en: 'Separate 2048×1536 comparison of the custom C++ rectifier and optimized OpenCV warpPerspective baselines.',
+        },
+      },
+    ],
+    contributions: [
+      {
+        title: { ko: '12개 정합 구성의 공통 실행 모델', en: 'Common Execution Model for 12 Registration Configurations' },
+        bullets: [
+          {
+            ko: 'SIFT 특징 정합에 KNN, Lowe ratio 0.75, mutual check, 6×6 공간 그리드와 모델별 강건 추정을 적용했습니다.',
+            en: 'Applied KNN, Lowe ratio 0.75, mutual checking, a 6×6 spatial grid, and model-specific robust estimation to SIFT matching.',
+          },
+          {
+            ko: '충분한 대응점이 있을 때 약 25%를 자동 holdout으로 분리해 내부 일관성을 확인하되 독립 Ground Truth로 해석하지 않도록 구분했습니다.',
+            en: 'Reserved approximately 25% of matches for automatic holdout consistency checks when enough matches were available, explicitly separating this from independent ground truth.',
+          },
+        ],
+      },
+      {
+        title: { ko: '저텍스처 대응 Multi-Edge 정합', en: 'Multi-Edge Registration for Low-Texture Scenes' },
+        bullets: [
+          {
+            ko: 'LSD 선분과 Sobel 방향, Euclidean Distance Transform, 공간 그리드 샘플링을 결합했습니다.',
+            en: 'Combined LSD segments, Sobel orientation, Euclidean distance transform, and spatial-grid sampling.',
+          },
+          {
+            ko: 'Reference→Target과 Target→Reference 양방향 Chamfer 비용, 방향 페널티와 8개 Homography 파라미터 좌표 하강을 구성했습니다.',
+            en: 'Built a symmetric reference-to-target and target-to-reference Chamfer objective with direction penalties and coordinate descent over eight homography parameters.',
+          },
+        ],
+      },
+      {
+        title: { ko: 'Qt 비종속 ROI 보정 엔진', en: 'Qt-Independent ROI Correction Engine' },
+        bullets: [
+          {
+            ko: '등록과 보정을 분리하고 Homography를 캐시해 보정 모드 간 동일 정합 결과를 재사용했습니다.',
+            en: 'Decoupled registration from correction and cached the homography so all correction modes reused the same registration result.',
+          },
+          {
+            ko: 'ROI bbox·프레임·대상 범위의 교차 영역만 처리하고 Complete·Partial·FullyOutside·Invalid 상태를 반환했습니다.',
+            en: 'Processed only the ROI-bounding-box intersection with the frame and target scope, returning Complete, Partial, FullyOutside, or Invalid states.',
+          },
+          {
+            ko: 'Ring/hole 형상을 유지하며 원본 영상과 ROI를 덮어쓰지 않고, 국소 보정에 필요한 source window만 변환하도록 설계했습니다.',
+            en: 'Preserved ring/hole geometry without overwriting source images or ROIs and converted only the source window required for local rectification.',
+          },
+        ],
+      },
+    ],
+    challenges: [
+      {
+        title: { ko: '특징이 부족한 금속 영상의 정합', en: 'Registration on Low-Texture Metal Imagery' },
+        status: 'in-progress',
+        problem: {
+          ko: '반복 경계와 약한 텍스처에서는 SIFT 대응점의 수와 공간 분포가 불안정할 수 있습니다.',
+          en: 'Repeated edges and weak texture can make SIFT correspondence count and spatial coverage unstable.',
+        },
+        approach: {
+          ko: '특징 기반 결과와 Multi-Edge·Chamfer·Contour 계열을 같은 실행 모델에서 비교하고 분포 신뢰도와 holdout을 함께 확인합니다.',
+          en: 'Compare feature-based estimates with Multi-Edge, Chamfer, and contour families in one execution model while checking spatial confidence and holdout consistency.',
+        },
+        currentStatus: {
+          ko: '단일 금속 모듈 사례에서는 Multi-Edge가 시각적으로 가장 양호했으나 일반 우월성은 검증되지 않았습니다.',
+          en: 'Multi-Edge looked strongest on one metal-module case, but general superiority has not been established.',
+        },
+      },
+      {
+        title: { ko: '전체 보정의 불필요한 연산 비용', en: 'Avoiding Unnecessary Full-Frame Rectification' },
+        status: 'completed',
+        problem: {
+          ko: '작은 ROI 검사에도 전체 4096×4096 영상을 보정하면 대부분의 픽셀 연산과 할당이 검사 결과에 사용되지 않습니다.',
+          en: 'Rectifying an entire 4096×4096 frame for a small ROI spends most pixel work and allocation outside the inspected region.',
+        },
+        approach: {
+          ko: 'ROI 좌표 변환과 bbox 기반 국소 역매핑을 별도 경로로 구현해 목적에 따라 픽셀 보간 범위를 제한했습니다.',
+          en: 'Implemented separate ROI-coordinate and bounded local inverse-mapping paths to limit interpolation to the required scope.',
+        },
+        currentStatus: {
+          ko: '합성 보정 엔진 조건에서 Local Warp p50 5.80ms를 기록했으며 자체 scalar Full Warp p50 1,041ms와 분리해 보고합니다.',
+          en: 'Recorded 5.80ms median Local Warp in the synthetic correction-engine test and reports it separately from the 1,041ms custom scalar Full Warp median.',
+        },
+      },
+      {
+        title: { ko: '실장비 정확도와 생산 효과 검증', en: 'Real-Machine Accuracy & Production Impact' },
+        status: 'in-progress',
+        problem: {
+          ko: '합성 벤치마크만으로 실제 제품의 정합 오차, 과검·미검 변화 또는 Tact Time 영향을 설명할 수 없습니다.',
+          en: 'Synthetic benchmarks cannot establish real-product registration error, false-call changes, or tact-time impact.',
+        },
+        approach: {
+          ko: '호기·제품별 독립 Ground Truth 제어점과 오차 통계, 검사 결과 및 End-to-End 시간을 후속 검증 항목으로 분리했습니다.',
+          en: 'Separated per-machine/product ground-truth control points, error statistics, inspection outcomes, and end-to-end timing into future validation work.',
+        },
+        currentStatus: {
+          ko: '연구·검증 진행 중이며 생산 배포 완료 또는 현장 개선 수치는 주장하지 않습니다.',
+          en: 'Research and validation remain in progress; production deployment and field-impact metrics are not claimed.',
+        },
+      },
+    ],
+    outcomes: [
+      {
+        ko: '7개 알고리즘 계열·6개 변환 모델·12개 정합 구성과 3개 보정 경로를 하나의 C++20/Qt6 연구 워크벤치에 통합',
+        en: 'Integrated seven algorithm families, six transformation models, 12 registration configurations, and three correction paths in one C++20/Qt6 research workbench.',
+      },
+      {
+        ko: '합성 4096×4096 float 영상·500×400 ROI·워밍업 5회·측정 30회에서 Local Warp p50 5.80ms, p95 6.25ms 기록',
+        en: 'Recorded Local Warp p50 5.80ms and p95 6.25ms on a synthetic 4096×4096 float frame with a 500×400 ROI, five warm-ups, and 30 measured runs.',
+      },
+      {
+        ko: '동일 합성 조건에서 자체 scalar Full Warp p50 1,041ms 대비 약 179배 짧은 보정 시간과 프레임 픽셀의 1.19% 처리 확인',
+        en: 'Under the same synthetic condition, measured correction time approximately 179× shorter than the custom scalar Full Warp median of 1,041ms while processing 1.19% of frame pixels.',
+      },
+      {
+        ko: '별도 2048×1536 조건의 OpenCV warpPerspective 1-thread·16-thread 기준선을 측정해 자체 scalar 구현과 최적화 라이브러리 성능을 구분',
+        en: 'Measured separate 2048×1536 OpenCV warpPerspective one-thread and 16-thread baselines to distinguish the custom scalar implementation from an optimized library.',
+      },
+      {
+        ko: '위 수치는 registration·GUI·I/O를 제외한 합성 correction-engine 결과이며 생산 Tact Time 또는 실장비 정확도 수치가 아닙니다.',
+        en: 'These are synthetic correction-engine results excluding registration, GUI, and I/O—not production tact-time or real-machine accuracy claims.',
+      },
+    ],
+    techDetails: [
+      {
+        name: 'C++20 / Qt6 Widgets',
+        usage: {
+          ko: '연구 워크벤치 UI, 프로젝트 상태, 장시간 작업 진행 표시와 정합·보정 실행 흐름 구성',
+          en: 'Research workbench UI, project state, long-running task feedback, and registration/correction orchestration.',
+        },
+      },
+      {
+        name: 'OpenCV',
+        usage: {
+          ko: 'SIFT, KNN matching, RANSAC 계열 추정, LSD, Sobel, Distance Transform, warpPerspective 기준선',
+          en: 'SIFT, KNN matching, robust estimation, LSD, Sobel, distance transform, and warpPerspective baselines.',
+        },
+      },
+      {
+        name: 'HALCON',
+        usage: {
+          ko: '상용 SDK 기반 Planar Matching 백엔드 비교; 독자 알고리즘으로 주장하지 않음',
+          en: 'Commercial-SDK Planar Matching backend for comparison; not presented as an independently invented algorithm.',
+        },
+      },
+      {
+        name: 'Geometric Correction Core',
+        usage: {
+          ko: 'Qt 비종속 Homography 캐시, ROI 좌표/국소/전체 보정, 경계 상태와 source-window 제한',
+          en: 'Qt-independent homography cache, ROI-coordinate/local/full correction, boundary states, and bounded source windows.',
+        },
+      },
+    ],
+  },
+  {
+    id: 31,
+    index: '02',
     title: {
       ko: 'Industrial Vision Software Development & Reliability',
       en: 'Industrial Vision Software Development & Reliability',
@@ -318,7 +626,7 @@ export const professionalProjects: ProfessionalProject[] = [
   },
   {
     id: 30,
-    index: '02',
+    index: '03',
     title: {
       ko: 'Industrial Vision Intelligence Platform',
       en: 'Industrial Vision Intelligence Platform',

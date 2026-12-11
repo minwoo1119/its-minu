@@ -52,11 +52,14 @@ Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, 
 ### Metrology & Image Processing
 
 - OpenCV / OpenCvSharp
+- Geometric image registration: Translation, Rigid, Similarity, Anisotropic, Affine, Homography
+- SIFT feature matching, normalized DLT, contour alignment, Multi-Edge and Chamfer matching
+- ROI coordinate transformation, local rectification, and full-image rectification
 - CLAHE, Otsu thresholding, morphology
 - Distance Transform, Watershed segmentation
 - Feret Diameter, area, perimeter, circularity, calibrated geometric measurement
 - ROI processing, multi-ROI pipelines, low-contrast and aggregated-particle analysis
-- HALCON and sub-pixel measurement: listed in the web skill inventory; detailed evidence must be confirmed before emphasizing externally
+- HALCON planar matching and feature extraction; externally published claims must remain within the documented implementation and benchmark scope
 
 ### Real-Time C++ / Windows Inspection Software
 
@@ -91,10 +94,12 @@ Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, 
 - Period: 2026.07–Present
 - Location: South Korea
 - Domain: Industrial Machine Vision Software & Vision Intelligence Platform
-- Stack: C++, MFC, Windows, Multithreading, Debugging, Python, C#, WebSocket, Windows IPC, HDBSCAN, Gaussian KDE, DINOv2/v3
+- Stack: C++20, C++, Qt6, MFC, OpenCV, HALCON, Windows, Multithreading, Debugging, Python, C#, WebSocket, Windows IPC, HDBSCAN, Gaussian KDE, DINOv2/v3
 
 #### Korean master bullets
 
+- C++20·Qt6 기반 영상 정합 연구 워크벤치에서 7개 알고리즘 계열, 6개 기하 변환 모델, 12개 정합 구성과 ROI 좌표·국소·전체 보정 3개 경로를 통합했습니다.
+- 등록과 보정을 분리한 Qt 비종속 보정 코어를 설계하고, 합성 4096×4096 float 영상의 500×400 ROI 조건에서 Local Warp p50 5.80 ms를 기록했습니다(워밍업 5회·측정 30회, registration·GUI·I/O 제외). 동일 조건의 자체 scalar Full Warp p50 1,041 ms 대비 약 179배 짧았지만, 이는 생산 Tact Time 개선 수치가 아닙니다.
 - 기존 C++/MFC 검사 실행 경로를 추적해 양품조건 ROI를 통합하고 Variation 결과 전용 필드를 추가함으로써 기존 호환성을 유지한 분리 로깅을 구현했습니다.
 - HALCON 특징 추출 백엔드에서 330개 결함 후보 처리 p50을 76.3 ms에서 44.8 ms로 41% 단축하고, 288개 합성 변형 케이스에서 기존 백엔드·독립 Oracle 대비 bit-identical 출력을 확인했습니다. 이 수치는 Universal AVI 감사 문서의 `bf87e22` 기준입니다.
 - 결과 저장 스레드에서 관찰된 Heap Corruption과 비정상 종료를 대상으로 객체 수명주기, 메모리 할당·해제 경계, 스레드 간 데이터 전달 흐름을 분석하고 있습니다. 해결 상태를 과장하지 않고 “원인 분석 진행 중”으로 표기합니다.
@@ -104,6 +109,8 @@ Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, 
 
 #### English master bullets
 
+- Architected a C++20/Qt6 image-registration research workbench integrating seven algorithm families, six geometric transformation models, 12 registration configurations, and three correction paths: ROI-coordinate, local-warp, and full-warp correction.
+- Decoupled registration from a Qt-independent correction core and recorded 5.80 ms median Local Warp on a synthetic 4096×4096 float frame with a 500×400 ROI (5 warm-ups, 30 measured runs; registration, GUI, and I/O excluded). This was approximately 179× shorter than the custom scalar Full Warp median of 1,041 ms under the same condition, not a production tact-time claim.
 - Traced a legacy C++/MFC inspection pipeline, integrated good-condition ROI rules, and added dedicated Variation fields for backward-compatible result logging.
 - Optimized a HALCON feature-extraction backend for 330 defect candidates, reducing p50 processing time from 76.3 ms to 44.8 ms (41%) while preserving bit-identical output across 288 synthetic variants, as recorded in the Universal AVI audit at `bf87e22`.
 - Investigating heap corruption and abnormal termination in a result-persistence thread by tracing object lifetimes, allocation boundaries, and inter-thread data handoffs; this work remains in progress.
@@ -113,11 +120,54 @@ Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, 
 
 #### Keywords covered
 
-`C++`, `MFC`, `industrial inspection`, `machine vision`, `ROI`, `multithreading`, `debugging`, `Windows IPC`, `equipment integration`, `defect analytics`, `DINOv2`, `DINOv3`, `model deployment`
+`C++20`, `Qt6`, `OpenCV`, `HALCON`, `image registration`, `homography`, `geometric correction`, `ROI rectification`, `C++`, `MFC`, `industrial inspection`, `machine vision`, `multithreading`, `debugging`, `Windows IPC`, `equipment integration`, `defect analytics`, `DINOv2`, `DINOv3`, `model deployment`
 
 ## 6. Professional Projects
 
-### 6.1 Industrial Vision Software Development & Reliability
+### 6.1 Synapse AlignmentLab — Geometric Image Registration & ROI Alignment
+
+- Period: `[기간 확인 필요]`–Present
+- Status: Research and validation in progress; production deployment is not claimed
+- Role: Current-company Vision R&D; exact team composition and individual ownership boundaries require confirmation before external publication
+- Stack: C++20, Qt6 Widgets, OpenCV, HALCON, Visual Studio/MSBuild, Windows x64
+
+#### Background / Problem
+
+- Camera installation, height, seating, and machine-to-machine variation can introduce translation, rotation, scale, affine, and perspective differences between inspection images.
+- Misaligned ROI geometry can cause an inspection region to cover the wrong pixels, increasing over-inspection and under-inspection risk.
+- The research objective is to compare image-registration and correction strategies; it is not documented as completed defect-judgment production software.
+
+#### Architecture / Implementation
+
+- Integrated seven algorithm families across 12 selectable registration configurations: SIFT feature matching, Four-Corner Homography, HALCON Planar Matching, Contour Homography, Multi-Edge Homography, Edge Chamfer Homography, and SIFT with edge refinement.
+- Supported six transformation models: Translation (2 DOF), Rigid (3), Similarity (4), Anisotropic (4), Affine (6), and Homography (8, normalized DLT).
+- Implemented SIFT matching with KNN, Lowe ratio 0.75, mutual checking, spatially distributed feature selection, model-specific robust consensus, and an approximately 25% automatic holdout when enough matches are available. The holdout is an internal consistency check, not independent ground truth.
+- Designed Multi-Edge registration around LSD segments, Sobel orientation, Euclidean distance transform, spatial-grid sampling, symmetric Chamfer distance, direction penalty, and coordinate descent over eight homography parameters.
+- Decoupled registration from correction and cached the estimated homography for three correction modes: ROI coordinate transformation, ROI local rectification, and full-image rectification.
+- Designed the correction engine without a Qt dependency for future integration with native C++/MFC inspection software; preserved ring/hole ROI geometry and avoided overwriting source images or ROI definitions.
+- Restricted local correction to the required ROI bounding box and source window, with explicit Complete, Partial, FullyOutside, and Invalid boundary states.
+
+#### Document-Reported Validation
+
+- Benchmark record: Windows Release x64, synthetic 4096×4096 float single-channel image, 500×400 ROI, approximately 3° rotation plus translation and weak perspective, 5 warm-up runs and 30 measured runs.
+- ROI Geometry: p50 0.0004 ms, p95 0.0005 ms, zero processed pixels, estimated major allocation 64 B.
+- ROI + Local Mask: p50 0.060 ms, p95 0.113 ms, 219,632 processed pixels, estimated major allocation 219,696 B.
+- Local Warp: p50 5.80 ms, p95 6.25 ms, 200,000 processed pixels, estimated major allocation 1,200,064 B.
+- Custom scalar C++ Full Warp: p50 1,041 ms, p95 1,128 ms, 16,777,216 processed pixels, estimated major allocation 83,886,080 B.
+- Under this synthetic correction-only condition, Local Warp took approximately 1/179 of the custom Full Warp time, processed 1.19% of the frame pixels, and reduced estimated major allocation from about 80 MiB to 1.14 MiB.
+- A separate 2048×1536 float baseline recorded approximately 107–111 ms for the custom C++ rectifier, 17–21 ms for OpenCV `warpPerspective` with one thread, and approximately 4 ms with 16 threads. This separate condition demonstrates the importance of optimized baselines and must not be merged into the 4096×4096 comparison.
+- The development record also reports 96.6 ms registration on a 640×480 synthetic GUI test, but this is not a production throughput or end-to-end inspection result.
+
+#### Evidence Status / Limitations
+
+- Evidence source: `Synapse_AlignmentLab_Portfolio.md`, dated 2026-12-11, which reports a static source audit and existing development records associated with commit `6be02326b1d4cc281561bbb8c26cb58ff16099f2` and PR #30.
+- The audit bundle currently available for this career master does not contain the referenced ZIP/repository, raw benchmark logs, `docs/IMPLEMENTATION_STATUS.md`, or reproducible benchmark command. Results are therefore Tier B document-reported evidence, not independently rerun Tier A evidence.
+- Multi-Edge appeared visually strongest on one metal-module case; this is a single observation and must not be presented as a general algorithm ranking.
+- Current holdout validation is not an independent ground-truth accuracy test.
+- Actual multi-machine/product accuracy, over-/under-inspection impact, production tact time, full Windows GUI revalidation, and Universal Vision integration remain unverified or future work.
+- Company/project name, UI screenshots, internal timing comparisons, and implementation details require public-disclosure approval before publication. Use `Industrial Vision Alignment R&D` and omit UI captures when approval is unavailable.
+
+### 6.2 Industrial Vision Software Development & Reliability
 
 - Period: 2026.07–Present
 - Status: Mixed — ROI and logging implemented; heap diagnostics and anomaly-detection evaluation in progress
@@ -144,7 +194,7 @@ Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, 
 - Reduced HALCON feature-backend p50 from 76.3 ms to 44.8 ms for 330 candidates (41%) and confirmed bit-identical results across 288 synthetic variants in the audited `bf87e22` implementation.
 - Heap-corruption root cause and anomaly-detection deployment decision: in progress.
 
-### 6.2 Industrial Vision Intelligence Platform
+### 6.3 Industrial Vision Intelligence Platform
 
 - Period: 2026.08–Present
 - Status: Implemented scope described below; platform operation continues
@@ -456,6 +506,7 @@ These projects are secondary evidence for system design, product delivery, mobil
 
 ### Tier B — Present in active sources; retain evidence before external use
 
+- AlignmentLab: the 2026-12-11 portfolio document reports the C++20/Qt6/OpenCV/HALCON architecture and synthetic correction-only benchmark. Local Warp p50 5.80 ms and custom scalar Full Warp p50 1,041 ms were measured on a synthetic 4096×4096 float frame with a 500×400 ROI, 5 warm-ups, and 30 measured runs. The referenced source ZIP/repository, raw logs, and reproduction command are absent from the audited bundle, so these results must remain condition-bound Tier B evidence.
 - SEM: 51 xUnit methods / 59 executable cases; handoff reports 59/59 passing, but persisted TRX and real-SEM benchmark are absent.
 - PatchCore: controlled repository reports and SHA-256 manifests support the stated 15-category, CUDA-backend, and sustained-run metrics; raw `results/` artifacts are gitignored and must be archived separately.
 - Slow-Aging LLM: the paper reports 80.8% average fine-tuned-model preference across five questions, but participant count and raw votes are not reported.
@@ -466,6 +517,10 @@ These projects are secondary evidence for system design, product delivery, mobil
 
 ### Tier C — Missing
 
+- AlignmentLab project start date, team size, and exact individual ownership boundaries: `[확인 필요]`.
+- AlignmentLab independent ground-truth registration accuracy across real machines and products: `[수치 입력 필요]`.
+- AlignmentLab over-inspection/under-inspection change and production tact-time impact: `[수치 입력 필요]`.
+- AlignmentLab production integration, deployment scope, and sustained field-operation result: `[확인 필요]`.
 - ROI validation samples, accuracy, throughput, and regression coverage: `[수치 입력 필요]`.
 - Variation logging adoption scope and analysis-time improvement: `[수치 입력 필요]`.
 - UI-freeze rate and latency before/after thread isolation: `[수치 입력 필요]`.
@@ -478,6 +533,13 @@ These projects are secondary evidence for system design, product delivery, mobil
 
 ## 12. Evidence Gaps and Guardrails
 
+- Treat AlignmentLab timings as document-reported synthetic, correction-engine-only measurements until the referenced repository and raw benchmark artifacts are independently audited and rerun.
+- Never rewrite the AlignmentLab Local Warp comparison as “179× production speedup.” The comparison is against the custom scalar Full Warp under one synthetic 4096×4096 condition and excludes registration, GUI, I/O, and the rest of the inspection pipeline.
+- Keep the separate 2048×1536 OpenCV `warpPerspective` baseline separate from the 4096×4096 custom Full Warp benchmark; the input size, threading, and comparison purpose differ.
+- Do not claim that Multi-Edge is generally the best registration algorithm; only one documented metal-module case favored it visually.
+- Do not describe the internal holdout as independent ground truth or claim verified real-machine alignment accuracy without labeled control points and error statistics.
+- Do not claim production deployment, tact-time reduction, or over-/under-inspection improvement for AlignmentLab until integration and field-validation evidence is available.
+- Obtain company approval before exposing `Synapse AlignmentLab`, company-identifying UI, UI screenshots, internal performance logs, repository identifiers, or detailed HALCON comparisons. Without approval, use `Industrial Vision Alignment R&D`, conceptual diagrams, and condition-bound public-safe metrics only.
 - ROS 2, MoveIt, and UR5e simulation are included in the user-provided positioning context but are not present in the active repository sources. Do not add implementation details until evidence is provided.
 - Sensor fusion is a target-domain keyword, not a verified current competency in the repository.
 - PatchCore 14.3 ms, 69.9 FPS, and 99.0% AUROC appear only in inactive legacy material and conflict with controlled repository reports. Do not use them.
@@ -488,10 +550,10 @@ These projects are secondary evidence for system design, product delivery, mobil
 ### Korean one-page resume
 
 1. Primary positioning statement
-2. Core stack: C++/MFC, OpenCV, dimensional measurement, multithreading, ONNX Runtime/TensorRT
+2. Core stack: C++20/Qt6/MFC, OpenCV/HALCON, image registration, geometric correction, multithreading, ONNX Runtime/TensorRT
 3. Synapse Imaging experience
-4. Industrial Vision SW and Vision Intelligence Platform
-5. Micro-Pipette, SEM Analyzer, PatchCore
+4. AlignmentLab, Industrial Vision SW, and Vision Intelligence Platform
+5. Micro-Pipette and PatchCore; retain SEM only if one-page space permits
 6. Education and KIIT/KCI honors
 
 ### English one-page resume
@@ -500,18 +562,20 @@ These projects are secondary evidence for system design, product delivery, mobil
 2. Single-column ATS structure
 3. Action verbs: Engineered, Implemented, Optimized, Integrated, Diagnosed, Validated
 4. Preserve only Tier A metrics by default
-5. Use Tier B metrics only when supporting evidence is available
+5. Use AlignmentLab Tier B metrics only with the synthetic correction-only condition in the same bullet; prefer the architecture bullet when space is limited
+6. Remove or compress less relevant systems projects before reducing AlignmentLab, Micro-Pipette, or PatchCore evidence
 
 ### Detailed technical portfolio
 
-1. Industrial Vision Software Development & Reliability
-2. Industrial Vision Intelligence Platform
-3. Micro-Pipette Detection & OCR
-4. SEM Particle Analyzer
-5. VideOCR
-6. Q-Log Analyzer
-7. PatchCore anomaly detection, with controlled benchmark results and raw-artifact caveat
-8. dograc and ChwieolUp-AI as systems/AI-depth evidence
+1. AlignmentLab image registration and ROI correction, with synthetic benchmark conditions and disclosure guardrails
+2. Industrial Vision Software Development & Reliability
+3. Industrial Vision Intelligence Platform
+4. Micro-Pipette Detection & OCR
+5. SEM Particle Analyzer
+6. VideOCR
+7. Q-Log Analyzer
+8. PatchCore anomaly detection, with controlled benchmark results and raw-artifact caveat
+9. dograc and ChwieolUp-AI as systems/AI-depth evidence
 
 ## 14. Update Workflow
 

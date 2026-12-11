@@ -32,6 +32,7 @@ export const ProfessionalProjectDetail = ({
   onProjectClick,
 }: ProfessionalProjectDetailProps) => {
   const showPlatformSchematic = project.id === 30;
+  const hasVisuals = Boolean(project.visuals?.length);
   const primaryOutcome = project.outcomes[0]
     ? getText(language, project.outcomes[0])
     : '';
@@ -44,11 +45,19 @@ export const ProfessionalProjectDetail = ({
         id: 'implementation',
         label: language === 'ko' ? '아키텍처 및 구현' : 'Architecture & Implementation',
       },
+      ...(hasVisuals
+        ? [
+            {
+              id: 'visual-evidence',
+              label: language === 'ko' ? '설계 및 검증 도식' : 'Design & Validation',
+            },
+          ]
+        : []),
       { id: 'challenges', label: language === 'ko' ? '트러블슈팅' : 'Challenges' },
       { id: 'results', label: language === 'ko' ? '검증 결과' : 'Results' },
       { id: 'tech-stack', label: language === 'ko' ? '기술 스택' : 'Tech Stack' },
     ],
-    [language]
+    [hasVisuals, language]
   );
 
   return (
@@ -186,6 +195,33 @@ export const ProfessionalProjectDetail = ({
               ))}
             </div>
           </section>
+
+          {hasVisuals && (
+            <section id='visual-evidence' className={styles.section}>
+              <h2>
+                {language === 'ko'
+                  ? '설계 및 검증 도식'
+                  : 'Design & Validation Visuals'}
+              </h2>
+              <p className={styles.visualIntro}>
+                {language === 'ko'
+                  ? '실제 제품·설비 식별 정보 없이 문제 정의, 알고리즘 구조와 합성 벤치마크 조건만 정리한 공개용 자료입니다.'
+                  : 'Public-safe diagrams covering the problem, algorithm structure, and synthetic benchmark conditions without real product or equipment identifiers.'}
+              </p>
+              <div className={styles.visualGrid}>
+                {project.visuals?.map((visual) => (
+                  <figure className={styles.visualCard} key={visual.imageUrl}>
+                    <img
+                      src={visual.imageUrl}
+                      alt={getText(language, visual.caption)}
+                      loading='lazy'
+                    />
+                    <figcaption>{getText(language, visual.caption)}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section id='challenges' className={styles.section}>
             <h2>{language === 'ko' ? '어려웠던 점과 접근 방법' : 'Challenges & Approach'}</h2>

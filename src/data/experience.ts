@@ -46,37 +46,34 @@ export const experienceData: ExperienceItem[] = [
       en: 'South Korea',
     },
     techStack: [
-      'C++',
+      'C++20',
+      'Qt6',
       'MFC',
+      'OpenCV',
+      'HALCON',
       'Windows',
       'Multithreading',
-      'Debugging',
       'Python',
       'C#',
       'WebSocket',
       'Windows IPC',
-      'HDBSCAN / KDE',
     ],
     summary: {
-      ko: '산업용 계측·검사 환경의 C++/MFC Vision SW에서 ROI 판정·결과 구조·멀티스레드 안정성을 개선하고, 통합 비전 플랫폼의 결함 분석과 AI 모델 실험·배포 흐름을 장비 Client·서버·AI Worker까지 연결하고 있습니다.',
-      en: 'Improving ROI decisions, result structures, and multithreaded reliability in C++/MFC vision software for industrial metrology and inspection, while connecting defect analytics and AI experimentation/deployment across equipment clients, servers, and AI workers.',
+      ko: 'C++20 영상 정합·ROI 보정 연구, C++/MFC 검사 SW 최적화와 장비 연동 비전 플랫폼을 개발하고 있습니다.',
+      en: 'Developing C++20 image registration and ROI correction, optimizing C++/MFC inspection software, and integrating an equipment-connected vision platform.',
     },
     responsibilities: [
+      {
+        ko: 'AlignmentLab: 7개 알고리즘 계열·6개 변환 모델·12개 정합 구성과 3개 보정 경로를 통합하고, 합성 4096² 영상·500×400 ROI에서 Local Warp p50 5.80ms 기록(보정 엔진 전용)',
+        en: 'Architected AlignmentLab with seven algorithm families, six models, 12 configurations, and three correction paths; measured 5.80ms median Local Warp on a synthetic 4096² frame with a 500×400 ROI.',
+      },
       {
         ko: 'C++/MFC 검사 SW: 기존 ROI 판정·실행 경로를 추적해 양품조건 ROI와 Variation 분리 로깅을 구현하고, HALCON 특징 백엔드의 330개 후보 처리 p50을 76.3ms에서 44.8ms로 41% 단축',
         en: 'C++/MFC Inspection SW: Added backward-compatible good-condition ROI decisions and separated Variation logging, then cut HALCON feature-backend p50 for 330 candidates from 76.3ms to 44.8ms (41%).',
       },
       {
-        ko: '검사 SW 안정화 및 이상 탐지 검토(진행 중): 결과 저장 스레드의 Heap Corruption·비정상 종료 원인 분석 진행 중, EfficientAD·PatchCore 기반 이상 탐지 적용 가능성 연구',
-        en: 'SW Reliability & Anomaly Detection (In Progress): Investigating heap corruption and abnormal termination in the result-saving thread, and evaluating EfficientAD/PatchCore feasibility.',
-      },
-      {
-        ko: 'Monitoring & 설비 Client: WebSocket·Windows Named Pipe IPC, 원자적 모델 교체·스트리밍과 로그 I/O 격리를 구현해 UI 프리징을 해결하고 7개 호기·총 21대 PC를 연결해 3개월간 현장 운용',
-        en: 'Monitoring & Equipment Client: Implemented WebSocket/Named Pipe IPC, atomic model replacement, streaming, and isolated log I/O; connected seven inspection machines and 21 PCs for three months of field operation.',
-      },
-      {
-        ko: 'Teaching & Engineering: HDBSCAN·Gaussian KDE 결함 분포와 핫스팟을 시각화하고 검사 SW DLL과 연동했으며, DINOv2·DINOv3 Encoder·GOOD/NG Head·Experiment Lab을 운영 레시피까지 연결 — 현장 데이터 정량 평가는 진행 중',
-        en: 'Teaching & Engineering: Integrated HDBSCAN/Gaussian KDE analytics with inspection software and connected DINOv2/DINOv3 encoders, GOOD/NG heads, and Experiment Lab workflows to operational recipes; field-data evaluation is in progress.',
+        ko: 'Vision Platform: WebSocket·Named Pipe IPC, 원자적 모델 배포와 로그 I/O 격리를 구현해 7개 호기·21대 PC에서 3개월간 현장 운용',
+        en: 'Engineered WebSocket/Named Pipe IPC, atomic model deployment, and isolated log I/O for a vision platform operating across seven machines and 21 PCs for three months.',
       },
     ],
     note: {

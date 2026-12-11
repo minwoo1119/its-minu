@@ -36,6 +36,7 @@
     width: 100%;
     color: #0f172a;
     font-family:
+      'Noto Sans KR',
       'Pretendard',
       -apple-system,
       BlinkMacSystemFont,
@@ -242,7 +243,7 @@
   }
 
   .metaRow {
-    display: flex;
+    display: none;
     flex-wrap: wrap;
     gap: 0.8rem;
     margin: 0.25rem 0 0.3rem;

@@ -282,6 +282,45 @@
   }
 }
 
+.visualIntro {
+  margin: 0;
+  max-width: 50rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.68;
+  word-break: keep-all;
+}
+
+.visualGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4rem;
+}
+
+.visualCard {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background: var(--surface-elevated, var(--bg-primary));
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #ffffff;
+  }
+
+  figcaption {
+    padding: 0.85rem 1rem;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    line-height: 1.58;
+    word-break: keep-all;
+  }
+}
+
 .challengeList {
   display: flex;
   flex-direction: column;

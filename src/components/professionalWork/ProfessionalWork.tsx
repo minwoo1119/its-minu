@@ -10,6 +10,10 @@ interface ProfessionalWorkProps {
 }
 
 const OUTCOME_BY_ID: Record<number, { ko: string; en: string }> = {
+  32: {
+    ko: '7개 알고리즘 계열·6개 변환 모델·12개 정합 구성 · 합성 4096²/500×400 ROI Local Warp p50 5.80ms',
+    en: '7 algorithm families · 6 transformation models · 12 registration configurations · synthetic 4096²/500×400 ROI Local Warp p50 5.80ms',
+  },
   31: {
     ko: 'ROI 판정·Variation 분리 로깅 구현 · 330개 후보 p50 76.3→44.8ms(-41%) · Heap Corruption 분석 진행 중',
     en: 'ROI decisions and separated Variation logging · 330-candidate p50 76.3→44.8ms (-41%) · heap-corruption analysis in progress',

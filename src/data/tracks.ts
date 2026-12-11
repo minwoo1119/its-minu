@@ -938,62 +938,65 @@ export const tracksData: Record<TrackId, TrackData> = {
         en: 'Metrology & Inspection Algorithm Engineer | Real-Time C++ Vision | Edge AI',
       },
       bio: {
-        ko: '산업용 계측·검사 시스템에서 영상처리와 치수 계측 알고리즘을 C++/Windows 실시간 SW로 구현하고, 장비 연동과 AI 추론 최적화까지 연결하는 R&D 엔지니어 이민우입니다.',
-        en: 'R&D engineer implementing image-processing and dimensional-metrology algorithms in real-time C++/Windows inspection software, with experience spanning equipment integration and optimized AI inference.',
+        ko: '산업용 계측·검사 영상 정합·ROI 보정 알고리즘을 C++ 실시간 SW로 구현하고 장비 연동·AI 추론 최적화까지 연결합니다.',
+        en: 'R&D engineer building image registration and ROI correction in real-time C++ inspection software, equipment integration, and optimized AI inference.',
       },
       summary: [
         {
-          ko: '시냅스이미징(Synapse Imaging)에서 C++/MFC 기반 산업용 비전 검사 SW 개발(양품조건 ROI 판정 통합, Variation 결과 분리 로깅) 및 멀티스레드 메모리 오류 분석(진행 중)·이상 탐지 검토 수행',
-          en: 'Developing C++/MFC industrial vision inspection SW at Synapse Imaging (good-condition ROI, separated Variation logging), investigating multi-threaded memory errors (in progress), and evaluating anomaly detection models.',
-        },
-        {
-          ko: 'Industrial Vision Intelligence Platform: Python Client TUI, WebSocket·Windows Named Pipe IPC, C# HDBSCAN·Gaussian KDE, DINOv2/v3 Experiment Lab 구현 — 7개 호기·21대 PC, 현장 3개월 운용',
-          en: 'Industrial Vision Intelligence Platform with Python client, WebSocket/Named Pipe IPC, HDBSCAN/KDE, and DINOv2/v3 Experiment Lab—7 machines, 21 PCs, and 3 months of field operation.',
+          ko: 'C++20·Qt6 기반 AlignmentLab에 7개 알고리즘 계열·6개 변환 모델·12개 정합 구성과 ROI 좌표·국소·전체 보정 3경로를 통합',
+          en: 'Architected a C++20/Qt6 image-registration workbench integrating seven algorithm families, six transformation models, 12 configurations, and three ROI correction paths.',
         },
         {
           ko: '학부연구생 프로젝트로 YOLO + Custom CNN + PaddleOCR 파이프라인을 구축하고 ONNX Runtime·TensorRT 추론 최적화를 통해 실측 처리 시간 300ms → 80ms(약 73.3% 감소) 달성',
           en: 'Built a YOLO + Custom CNN + PaddleOCR vision pipeline during undergraduate research, reducing measured latency from 300ms to 80ms (~73.3% reduction) via ONNX Runtime and TensorRT.',
         },
         {
-          ko: 'PatchCore 기반 비지도 이상 탐지(ONNX/TensorRT C++17·CUDA 런타임, MVTec AD 15개 카테고리 macro image AUROC 0.9833·bottle 28.43× 가속) 및 로컬 RAG 통합 WPF 데스크톱 플랫폼(dograc v0.3.3, .NET 10/WPF·FastAPI·스토리지 폴백·Velopack, 2026.07~2026.11) 개발',
-          en: 'Built PatchCore visual anomaly detection (ONNX/TensorRT C++17 + CUDA runtime, 0.9833 macro image AUROC across 15 MVTec AD categories, 28.43× bottle speedup) and an Offline RAG Platform (dograc v0.3.3, .NET 10/WPF, FastAPI, storage fallback & Velopack, 2026.07–2026.11).',
-        },
-        {
-          ko: '한국정보기술학회(KIIT) 2년 연속 우수논문상(2026 금상, 2025 은상) 수상 및 KCI 등재 학술지 논문 게재',
-          en: 'Won consecutive KIIT Best Paper Awards (2026 Gold, 2025 Silver) and published in a KCI-indexed journal.',
+          ko: 'PatchCore ONNX/TensorRT C++17·CUDA 런타임을 구현하고 MVTec AD 15개 카테고리 macro image AUROC 0.9833, bottle 기준 CPU 대비 28.43× 가속을 검증',
+          en: 'Implemented a PatchCore ONNX/TensorRT C++17 + CUDA runtime, recording 0.9833 macro image AUROC across 15 MVTec AD categories and 28.43× speedup over CPU on bottle.',
         },
       ],
       skills: [
         {
           title: { ko: 'C++ & Windows Systems', en: 'C++ & Windows Systems' },
-          items: 'C++, MFC, Windows, Multithreading, Debugging, Windows Named Pipe IPC, DLL Interface',
+          items: 'C++20, Qt6, MFC, Windows, Multithreading, Debugging, Visual Studio',
         },
         {
-          title: { ko: 'Computer Vision & AI Inference', en: 'Computer Vision & AI Inference' },
-          items: 'OpenCV, YOLO, PaddleOCR, ONNX Runtime, TensorRT, PatchCore, EfficientAD, HDBSCAN, Gaussian KDE',
+          title: { ko: '영상 정합 & 기하 보정', en: 'Image Registration & Geometry' },
+          items: 'OpenCV, HALCON, SIFT, Homography, Chamfer, ROI Rectification, Image Registration',
         },
         {
-          title: { ko: 'Platform & Backend Integration', en: 'Platform & Backend Integration' },
-          items: 'Python, C#, WebSocket, REST API, FastAPI, Velopack, DINOv2 / DINOv3',
+          title: { ko: 'AI 추론 최적화', en: 'AI Inference Optimization' },
+          items: 'ONNX Runtime, TensorRT, CUDA, PatchCore, YOLO, PaddleOCR, PyTorch',
         },
         {
-          title: { ko: 'Development Environment', en: 'Development Environment' },
-          items: 'Visual Studio, Git, Linux / Ubuntu, Docker, SQLite, Qdrant',
+          title: { ko: '장비 & 플랫폼 연동', en: 'Equipment & Platform Integration' },
+          items: 'Python, C#, WebSocket, Named Pipe IPC, DLL, HDBSCAN / KDE, DINOv2 / DINOv3',
         },
       ],
       projects: [
+        {
+          title: 'AlignmentLab — Geometric Image Registration (In Progress)',
+          role: 'Current Company Vision R&D',
+          tech: 'C++20, Qt6, OpenCV, HALCON, SIFT, Homography, Chamfer',
+          bullets: [
+            {
+              ko: '7개 알고리즘 계열·6개 변환 모델·12개 정합 구성과 Qt 비종속 ROI 좌표/국소/전체 보정 코어 설계',
+              en: 'Engineered 12 registration configurations across seven algorithm families and six models with a Qt-independent ROI correction core.',
+            },
+            {
+              ko: '합성 4096×4096 float 영상·500×400 ROI·30회 측정에서 Local Warp p50 5.80ms 기록(registration·GUI·I/O 제외)',
+              en: 'Measured 5.80ms median Local Warp on a synthetic 4096×4096 float frame with a 500×400 ROI across 30 runs, excluding registration, GUI, and I/O.',
+            },
+          ],
+        },
         {
           title: 'Micro-Pipette Detection & OCR System (2025.05 ~ 2026.02)',
           role: 'Undergraduate Research Project',
           tech: 'Python, YOLO, Custom CNN, PaddleOCR, ONNX Runtime, TensorRT, OpenCV',
           bullets: [
             {
-              ko: 'YOLO 객체 탐지, Custom CNN, PaddleOCR를 결합한 마이크로피펫 분주량 인식 파이프라인 구축',
-              en: 'Built a micro-pipette volume recognition pipeline combining YOLO detection, Custom CNN, and PaddleOCR.',
-            },
-            {
-              ko: 'ONNX Runtime 및 TensorRT 추론 최적화를 통해 실측 처리 시간 300ms → 80ms(약 73.3% 감소) 달성',
-              en: 'Reduced measured inference latency from 300ms to 80ms (~73.3% reduction) using ONNX Runtime and TensorRT.',
+              ko: 'YOLO·Custom CNN·PaddleOCR 파이프라인을 구축하고 ONNX Runtime·TensorRT로 실측 처리 시간 300ms→80ms(73.3%) 단축',
+              en: 'Built a YOLO/CNN/PaddleOCR pipeline and reduced measured latency from 300ms to 80ms (73.3%) using ONNX Runtime and TensorRT.',
             },
           ],
         },
@@ -1003,27 +1006,8 @@ export const tracksData: Record<TrackId, TrackData> = {
           tech: 'Python, PyTorch, PatchCore, ONNX, TensorRT, C++17, CUDA, Jetson Orin Nano',
           bullets: [
             {
-              ko: '정상 이미지만으로 학습하는 PatchCore 파이프라인에서 사전학습 CNN 특징 추출, Memory Bank, Coreset Sampling 및 해시 추적 ONNX/TensorRT C++17·CUDA 런타임 구현',
-              en: 'Implemented pretrained CNN feature extraction, Memory Bank, Coreset Sampling, and a hash-traced ONNX/TensorRT C++17 + CUDA runtime for normal-only PatchCore anomaly detection.',
-            },
-            {
-              ko: 'MVTec AD 15개 카테고리 macro image AUROC 0.9833(pixel 0.9798), 비동기 타일 CUDA로 bottle 기준 CPU 대비 end-to-end 28.43× 가속 및 4,000프레임 연속 운전(1.964 images/s, 최대 GPU 63.9°C) 검증',
-              en: 'Recorded 0.9833 macro image AUROC (0.9798 pixel) across 15 MVTec AD categories, a 28.43× end-to-end speedup over CPU on bottle via async tiled CUDA, and a 4,000-frame sustained run (1.964 images/s, max GPU 63.9°C).',
-            },
-          ],
-        },
-        {
-          title: 'Offline RAG Platform for Document Question Answering (2026.07 – 2026.11)',
-          role: 'Solo Systems & AI Project (dograc v0.3.3)',
-          tech: 'C# .NET 10, WPF, FastAPI, PostgreSQL, Qdrant, Ollama, SQLite, Velopack',
-          bullets: [
-            {
-              ko: '외부 데이터 유출 제로(Zero Data Egress) 통합 .NET 10/WPF 데스크톱 앱과 FastAPI 로컬 RAG 파이프라인(인라인 인용·Evidence 감사·WebView2 PDF 미리보기) 단독 구현',
-              en: 'Built a Zero Data Egress unified .NET 10/WPF desktop app and async FastAPI local RAG pipeline with inline citations, Evidence audit, and WebView2 PDF preview.',
-            },
-            {
-              ko: 'External/Managed 로컬 서비스 오케스트레이션, Docker/SQLite 자동 폴백, xUnit 50·pytest 68 테스트 및 Velopack v0.3.3 자동 업데이트 배포 구축',
-              en: 'Implemented External/Managed service orchestration, adaptive Docker/SQLite fallback, 50 xUnit + 68 pytest suites, and Velopack v0.3.3 auto-update releases.',
+              ko: 'PatchCore ONNX/TensorRT C++17·CUDA 런타임으로 MVTec AD 15개 카테고리 AUROC 0.9833, bottle 기준 CPU 대비 28.43× 가속 검증',
+              en: 'Implemented a PatchCore ONNX/TensorRT C++17 + CUDA runtime, recording 0.9833 AUROC across 15 MVTec AD categories and 28.43× speedup over CPU on bottle.',
             },
           ],
         },
@@ -1040,10 +1024,6 @@ export const tracksData: Record<TrackId, TrackData> = {
         {
           ko: 'KCI 등재 학술지 논문 게재 (한국정보기술학회논문지)',
           en: 'KCI-Indexed Journal Publication (KIIT Journal)',
-        },
-        {
-          ko: 'LG Aimers 6기 과정 수료 (LG AI Research)',
-          en: 'LG Aimers 6th Generation AI Professional Certificate (LG AI Research)',
         },
       ],
     },
