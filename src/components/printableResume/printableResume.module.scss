@@ -53,6 +53,22 @@
     break-inside: avoid;
   }
 
+  .headerKo {
+    grid-template-columns: 24mm minmax(0, 1fr) 58mm;
+    gap: 5mm;
+    align-items: center;
+  }
+
+  .resumePhoto {
+    display: block;
+    width: 24mm;
+    height: 32mm;
+    border: 0.18mm solid #aaaaaa;
+    background: #ffffff;
+    object-fit: cover;
+    object-position: center;
+  }
+
   .identityArea {
     min-width: 0;
   }

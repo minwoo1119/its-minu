@@ -88,7 +88,16 @@ export const PrintableResume = ({
   return (
     <div className={styles.printRoot}>
       {/* 1. Header (Identity & Contact) */}
-      <header className={styles.header}>
+      <header
+        className={`${styles.header} ${language === 'ko' ? styles.headerKo : ''}`}
+      >
+        {language === 'ko' && (
+          <img
+            className={styles.resumePhoto}
+            src={`${import.meta.env.BASE_URL}img/profile_resume.png`}
+            alt='이민우 증명사진'
+          />
+        )}
         <div className={styles.identityArea}>
           <div className={styles.nameRow}>
             <h1 className={styles.name}>{content.name}</h1>
