@@ -280,16 +280,16 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       },
       {
         problem: {
-          ko: '초기 파이프라인은 추론 처리 시간이 300ms 수준에 달해 실시간 카메라 스트림에 그대로 적용하기 어려웠습니다.',
-          en: 'The initial pipeline took ~300ms per frame, making live camera feedback sluggish.',
+          ko: '초기 파이프라인은 프레임에서 숫자를 읽어내는 지연 시간이 300ms에 달해, 인식 결과를 바탕으로 목표값-현재값 오차를 줄이는 모터 제어 루프의 응답 속도가 떨어졌습니다.',
+          en: 'Initial per-frame digit readout took ~300ms, limiting how fast the closed-loop motor controller could reduce target-minus-current error.',
         },
         solution: {
-          ko: 'ONNX 변환 후 TensorRT 엔진을 빌드하고 입력 스레드·프레임 드롭 구조를 적용해 추론 병목을 제거했습니다.',
-          en: 'Exported models to ONNX, compiled TensorRT engines, and added multi-threaded frame handling to remove inference bottlenecks.',
+          ko: 'PyTorch → ONNX → TensorRT 변환과 입력 스레드·프레임 드롭 구조를 적용해 실시간 OCR 추론 병목을 제거하고 폐루프 모터 제어와 연동했습니다.',
+          en: 'Converted PyTorch → ONNX → TensorRT and added multi-threaded frame handling to remove OCR inference bottlenecks for responsive closed-loop motor control.',
         },
         result: {
-          ko: '실측 처리 시간을 300ms에서 80ms로 약 73.3% 단축해 실시간 운용 기반을 확보했습니다.',
-          en: 'Cut measured latency from 300ms to 80ms (~73.3% reduction), enabling real-time operation.',
+          ko: '프레임당 OCR 지연 시간을 300ms에서 80ms로 약 73.3%(3.75×) 단축해 모터 제어 로직이 목표 분주량에 빠르게 수렴할 수 있는 실시간 운용 기반을 확보했습니다.',
+          en: 'Cut per-frame OCR latency from 300ms to 80ms (~73.3%, 3.75×), enabling responsive closed-loop motor convergence to the target volume.',
         },
       },
     ],

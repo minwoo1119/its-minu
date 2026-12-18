@@ -136,11 +136,11 @@ const projects = [
     sections: [
       { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [
         t('로봇 팔 회전축에 의해 다른 마이크로피펫이 선택·회전하며 카메라 앞에 위치하는 동적 환경에서, 곡면 유리창 반사광과 조명 편차 속 분주량 숫자를 정확히 인식해야 했습니다.', 'A robotic arm axis rotates to swap micro-pipettes in front of the camera, requiring robust volume readout despite curved-window glare and illumination shifts.'),
-        t('실시간 영상 스트림에서 300 ms 지연이 발생했으며, 인식 결과를 바탕으로 분주량 다이얼을 목표치로 맞추는 모터 제어 로직이 필요했습니다.', 'Live video inference incurred 300 ms latency, and volume adjustment required closed-loop motor control based on recognized values.'),
+        t('실시간 영상 프레임 숫자 인식에 300 ms 지연이 발생해 분주량 다이얼을 목표치로 맞추는 폐루프 모터 제어의 수렴 응답성을 확보하기 위한 지연 단축이 필요했습니다.', 'Live-frame digit readout incurred 300 ms latency, requiring faster per-frame inference so the closed-loop volume motor controller could converge responsively.'),
       ]},
       { title: t('2. 파이프라인 설계 · 추론 최적화 · 모터 제어', '2. Pipeline Design, TensorRT & Motor Control'), bullets: [
         t('실험실 실데이터를 직접 수집·라벨링해 YOLO로 움직이는 피펫 ROI를 검출·크롭하고, 실데이터로 학습한 EfficientNet-B0 OCR에 조명 편차 보완용 PaddleOCR을 하이브리드로 결합해 98.7% 정확도를 달성했습니다.', 'Collected and labeled lab data for YOLO ROI detection/cropping, trained an EfficientNet-B0 OCR model, and combined it with PaddleOCR in a hybrid pipeline (98.7% accuracy).'),
-        t('ONNX Runtime·TensorRT 변환으로 추론 지연을 300 ms→80 ms(73.3%↓, 3.75×)로 단축하고, 목표값-현재값 차이(error)를 순차적으로 줄여 수렴시키는 폐루프 모터 제어 로직을 구현했습니다.', 'Optimized inference via ONNX Runtime/TensorRT (300→80 ms, 3.75×) and implemented closed-loop iterative motor control minimizing target-minus-current error.'),
+        t('PyTorch → ONNX → TensorRT 변환으로 프레임당 숫자 인식 지연을 300 ms→80 ms(73.3%↓, 3.75×)로 단축해, 목표값-현재값 차이(error)를 순차적으로 줄이는 폐루프 모터 제어 로직이 빠르게 목표 분주량에 수렴하도록 구현했습니다.', 'Converted PyTorch → ONNX → TensorRT to cut per-frame digit readout latency from 300 ms to 80 ms (73.3%↓, 3.75×), enabling responsive closed-loop motor convergence on target-minus-current error.'),
       ]},
     ],
     table: { title: t('3. 검증 결과', '3. Validation Result'), headers: [t('지표', 'Metric'), t('최적화 전 / 단일', 'Baseline'), t('최적화 후 / 하이브리드', 'Optimized / Hybrid')], rows: [

@@ -239,8 +239,7 @@ Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, 
 
 - Collected and manually labeled real laboratory image data to train a YOLO detector that locates and crops the moving pipette ROI.
 - Trained an EfficientNet-B0-based OCR model on collected lab data, and combined it in a hybrid pipeline with PaddleOCR to overcome illumination variations.
-- Exported models to ONNX and optimized execution with ONNX Runtime and TensorRT.
-- Implemented closed-loop iterative motor control that sequentially minimizes the error (`target - current` volume) until convergence.
+- Exported models from PyTorch to ONNX and compiled TensorRT engines to cut per-frame digit-readout latency (300 ms → 80 ms), ensuring responsive closed-loop motor control convergence (`target - current` error).
 
 #### Verified Result
 
