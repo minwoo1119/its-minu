@@ -218,14 +218,14 @@ const projects = [
   },
   {
     title: t('LLM Alignment & Domain Fine-Tuning Research (KIIT 금상 · 은상 · KCI 2편)', 'LLM Alignment & Domain Fine-Tuning Research (KIIT Gold · Silver · 2 KCI Papers)'),
-    meta: t('역할 제1저자·주도 연구 (2024–2026) | 핵심 기술 Python · PyTorch · Gemma · Unsloth · SFT/DPO · QLoRA · Jetson Orin Nano', 'Role First Author / Lead Researcher (2024–2026) | Core Python · PyTorch · Gemma · Unsloth · SFT/DPO · QLoRA · Jetson Orin Nano'),
+    meta: t('역할 제1저자·주도 연구 (2024–2026) | 핵심 기술 Python · PyTorch · Gemma · Llama-3 · Unsloth · SFT/DPO · QLoRA', 'Role First Author / Lead Researcher (2024–2026) | Core Python · PyTorch · Gemma · Llama-3 · Unsloth · SFT/DPO · QLoRA'),
     sections: [
       { title: t('1. Instruction-Tuned LLM DPO Alignment (2026 KIIT 하계 금상 · 제1저자)', '1. Instruction-Tuned LLM DPO Alignment (2026 KIIT Summer Gold · 1st Author)'), bullets: [
         t('Gemma-4-E2B-it에 7,000+ SFT 데이터와 ~1,200개 선호도 쌍(Chosen/Rejected)을 순차 적용하고, 200개 평가 문항에 대해 자동 매칭 및 GPT-5-mini LLM-as-a-Judge 평가를 수행했습니다.', 'Sequentially applied 7,000+ SFT examples and ~1,200 preference pairs to Gemma-4-E2B-it, then evaluated 200 prompts via automatic matching and GPT-5-mini LLM-as-a-Judge.'),
         t('자동 매칭(Base/SFT/DPO 8/15/15) 및 GPT-5-mini 종합 우세(128/3/10, 동점 59) 결과를 통해 이미 정렬된 Instruction-Tuned 모델에 대한 추가 DPO의 한계를 실증했습니다.', 'Demonstrated the limits of extra DPO on already instruction-tuned models via automatic match (8/15/15) and GPT-5-mini overall win counts (128/3/10, 59 ties).'),
       ]},
-      { title: t('2. Slow-Aging Domain Fine-Tuning (2025 하계 은상) & 연구실 환경 지원', '2. Slow-Aging Fine-Tuning (2025 Summer Silver) & Lab Testbed Setup'), bullets: [
-        t('비정형 건강·식단 문헌을 정제해 도메인 특화 JSONL Q&A 데이터셋을 구축하고 Unsloth LoRA 경량 파인튜닝을 수행했습니다(KCI 등재 논문 2편 별도 완주: 2026.10 제1저자 · 2025.04 제2저자).', 'Curated health-literature JSONL Q&A datasets and fine-tuned Gemma with Unsloth LoRA (plus 2 KCI journal publications: Oct 2026 1st author, Apr 2025 2nd author).'),
+      { title: t('2. Slow-Aging LLM (2025 하계 은상) · 빅데이터 회귀(2024 추계 동상) · 환경 지원', '2. Slow-Aging LLM (2025 Summer Silver) · Regression (2024 Fall Bronze) & Lab Setup'), bullets: [
+        t('저속노화 문헌 기반 JSONL Q&A 데이터셋을 구축하고 beomi/Llama-3-Open-Ko-8B를 Unsloth 4-bit(NF4) LoRA로 파인튜닝해 5문항 사용자 평가 평균 80.8% 선호를 기록했습니다(2024 추계 제1저자 빅데이터 다중 선형 회귀 MSE 0.087 동상 · KCI 2편 완주).', 'Curated slow-aging JSONL Q&A data and fine-tuned beomi/Llama-3-Open-Ko-8B via Unsloth 4-bit NF4 LoRA (80.8% 5-prompt preference; plus 2024 Fall Bronze 1st-author Multiple Linear Regression MSE 0.087 & 2 KCI papers).'),
         t('ETRI 산학(25ZD1170) 연구에서는 연구실 온디바이스 AI 실험을 위한 Jetson Orin Nano 하드웨어·AI 모델·실행 환경 세팅을 지원했습니다.', 'In ETRI project 25ZD1170, configured Jetson Orin Nano hardware, experimental AI models, and runtime environments for lab research.'),
       ]},
     ],
@@ -269,13 +269,13 @@ const projects = [
       ['PatchCore Edge AI', t('ONNX/TensorRT C++17 · Coreset · 비동기 타일 CUDA', 'ONNX/TensorRT C++17, Coreset, async tiled CUDA'), t('MVTec 15종 0.9833 AUROC · bottle 28.43× · 4,000프레임', '15-cat 0.9833 AUROC · bottle 28.43× · 4,000 frames')],
       ['Micro-Pipette OCR', t('YOLO 크롭 + EfficientNet-B0·PaddleOCR + TensorRT + 폐루프 모터 제어', 'YOLO Crop + EfficientNet-B0/PaddleOCR + TensorRT + Motor Control'), t('정확도 98.7% · 300→80 ms (73.3%↓, 3.75×)', '98.7% accuracy · 300→80 ms (73.3%↓, 3.75×)')],
       ['SEM & VideoOCR', t('CLAHE·Watershed·Feret 계측 / 4-Layer 로컬 ONNX OCR', 'CLAHE/Watershed/Feret / 4-Layer local ONNX OCR'), t('51 xUnit (L1–L5 F1>0.70) / 18 xUnit · Velopack v1.0.0', '51 xUnit (L1–L5 F1>0.70) / 18 xUnit · Velopack v1.0.0')],
-      ['LLM & Offline RAG', t('Gemma SFT·DPO / dograc Zero-Data-Egress 로컬 RAG', 'Gemma SFT·DPO / dograc Zero-Data-Egress Offline RAG'), t('2026 금상 (200문항) / 트랩 거절 5/5 (환각 0.0%)', '2026 Gold (200-sample) / 5/5 trap refusal (0.0% halluc.)')],
+      ['LLM & Offline RAG', t('Gemma SFT·DPO / Llama-3 LoRA / dograc 로컬 RAG', 'Gemma SFT/DPO, Llama-3 LoRA, dograc Offline RAG'), t('2026 금상 (200문항) / 트랩 거절 5/5 (환각 0.0%)', '2026 Gold (200-sample) / 5/5 trap refusal (0.0% halluc.)')],
     ]},
     extraSection: {
       title: t('3. 학술 성과 · 학력 및 자격 (Publications, Awards & Credentials)', '3. Publications, Awards & Credentials'),
       bullets: [
         t('KCI 등재 논문 2편: 2026.10 한국정보기술학회논문지 Vol.24 No.10 (제1저자) · 2025.04 Vol.23 No.4 (제2저자).', '2 KCI Journal Publications: Oct 2026 Journal of KIIT Vol. 24 No. 10 (1st Author) & Apr 2025 Vol. 23 No. 4 (2nd Author).'),
-        t('학술대회 수상: 2026 KIIT 하계 금상(제1저자 · DPO 한계 분석) · 2025 KIIT 하계 은상(도메인 LLM) · 2026/2024 KIIT 추계 동상.', 'KIIT Conference Awards: 2026 Summer Gold (1st Author), 2025 Summer Silver, 2026 & 2024 Fall Bronze.'),
+        t('학술대회 수상: 2026 KIIT 하계 금상(제1저자 · DPO) · 2025 KIIT 하계 은상(제1저자 · Llama-3 LoRA) · 2026/2025/2024 KIIT 추계 동상(로컬 RAG · 학습플랫폼 · 회귀분석 MSE 0.087).', 'KIIT Conference Awards: 2026 Summer Gold (1st Author, DPO), 2025 Summer Silver (1st Author, Llama-3 LoRA), 2026/2025/2024 Fall Bronze (Offline RAG / Campus Timer / Regression MSE 0.087).'),
         t('학력·자격·어학: 국립금오공과대학교 컴퓨터공학과 학사(3.86/4.5, 2027.02 예정) · 정보처리기사 · 빅데이터분석기사 · ADsP · TOEIC Speaking IH(140) · 육군 병장 만기전역.', 'Education & Certs: B.S. Computer Engineering, Kumoh National Institute of Technology (3.86/4.5, Exp. Feb 2027) · Engineer Info Processing · Big Data Analysis · ADsP · TOEIC Speaking IH (140).'),
       ],
     },

@@ -400,11 +400,11 @@ Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, 
 ### 7.9 Slow-Aging Domain LLM Fine-Tuning
 
 - Period: 2025.03–2025.05
-- Stack: Python, Gemma, Unsloth, LoRA, JSONL, PyTorch
+- Stack: Python, `beomi/Llama-3-Open-Ko-8B`, Unsloth, 4-bit NF4 LoRA (`q_proj`, `k_proj`, `v_proj`), JSONL, PyTorch, Hugging Face
 
-- Crawled and cleaned health literature into a domain-specific JSONL question-answer dataset.
-- Fine-tuned Gemma with parameter-efficient Unsloth LoRA.
-- Won the 2025 KIIT Fall Conference Silver Award.
+- Extracted slow-aging magazine PDF knowledge and augmented Instruction/Input/Output JSONL pairs stored on Hugging Face Datasets.
+- Fine-tuned `beomi/Llama-3-Open-Ko-8B` with Unsloth 4-bit NF4 LoRA (`max_seq_len=2048`) and deployed to Hugging Face Hub/Spaces.
+- Won the 2025 KIIT Summer Conference Silver Award (1st Author, pp. 744–747); reported 80.8% average user preference across 5 evaluation questions (90.9%, 81.8%, 63.6%, 79.6%, 88.2%).
 
 ## 8. Supporting Software Projects
 
@@ -501,9 +501,14 @@ These projects are secondary evidence for system design, product delivery, mobil
 - ETRI-Supported Project (`25ZD1170`): Owned YOLO/CNN/PaddleOCR micro-pipette recognition (`300 ms → 80 ms` via TensorRT) and motor control logic. (Note: AprilTag/FastSAM/KCF tracking in the companion paper was implemented by a teammate and is excluded from personal claims.)
 - On-Device AI Testbed Setup (3rd Author): Configured Jetson Orin Nano hardware, experimental AI models, and runtime environments to enable lab members' HTTPS/TLS inference benchmarks; the TLS benchmark analysis itself was conducted by lab teammates.
 
-### 2025 KIIT Summer Conference Silver Award
+### 2025 KIIT Summer Conference Silver Award (1st Author)
 
-- Paper: Domain-Specific Dataset Engineering and Lightweight LLM Fine-Tuning for Slow-Aging Knowledge (LLM 파인튜닝을 통한 저속노화 식단 정보 통합 질의응답 시스템 개발)
+- Paper: Domain-Specific Dataset Engineering and Lightweight LLM Fine-Tuning for Slow-Aging Knowledge (LLM 파인튜닝을 통한 저속노화 식단 정보 통합 질의응답 시스템 개발, pp. 744–747)
+- Organization: Korean Institute of Information Technology (`beomi/Llama-3-Open-Ko-8B` + Unsloth 4-bit NF4 LoRA)
+
+### 2025 KIIT Fall Conference Bronze Award (Campus Network Study Platform)
+
+- Paper: A Fair Study-Time Management and Department-Level Competition Platform Based on Campus Network Verification (캠퍼스 네트워크 검증 기반 학습 시간 관리 및 랭킹 플랫폼, pp. 643–646)
 - Organization: Korean Institute of Information Technology
 
 ### KCI-Indexed Journal Publication (2nd Author) — 2025.04
@@ -513,7 +518,7 @@ These projects are secondary evidence for system design, product delivery, mobil
 
 ### 2024 KIIT Fall Conference Bronze Award (1st Author)
 
-- Paper: Analysis of Youth Regional Cultural and Leisure Preferences Using a Big Data-Based Multiple Linear Regression Model
+- Paper: Analysis of Youth Regional Cultural and Leisure Preferences Using a Big Data-Based Multiple Linear Regression Model (pp. 770–773; 8:2 split Test MSE 0.087 across 17 regions)
 - Organization: Korean Institute of Information Technology
 
 ### LG Aimers 6th Intensive Certificate — 2025

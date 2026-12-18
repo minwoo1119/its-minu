@@ -32,8 +32,8 @@ export const awardsData: AwardItem[] = [
     },
     date: '2026.10',
     description: {
-      ko: '제1저자로 참여해 다국어 통합 플랫폼 아키텍처 설계, 구현 및 정량 검증을 수행하여 KCI 등재 학술지에 게재했습니다.',
-      en: 'First-authored and published in a KCI-indexed journal, covering multilingual platform architecture, implementation, and quantitative validation.',
+      ko: '2025 KIIT 추계 학술대회 발표(제1저자, pp. 879–882)로 시작한 다국어 구인구직 플랫폼을 커뮤니티·정주 지원 구조로 확장·정량 검증하여 KCI 등재 학술지 제1저자로 게재했습니다.',
+      en: 'Extended the 2025 KIIT Fall multilingual job-platform paper (1st author, pp. 879–882) into a full community & settlement support architecture, published as 1st author in a KCI-indexed journal.',
     },
     tags: ['KCI Indexed', '1st Author', 'Multilingual Platform', 'System Architecture'],
   },
@@ -119,23 +119,23 @@ export const awardsData: AwardItem[] = [
       en: 'Silver Award',
     },
     title: {
-      ko: '2025 한국정보기술학회(KIIT) 하계 학술대회 은상',
-      en: '2025 KIIT Summer Conference Silver Award',
+      ko: '2025 한국정보기술학회(KIIT) 하계 학술대회 은상 (제1저자)',
+      en: '2025 KIIT Summer Conference Silver Award (1st Author)',
     },
     subtitle: {
       ko: 'LLM 파인튜닝을 통한 저속노화 식단 정보 통합 질의응답 시스템 개발',
       en: 'Domain-Specific Dataset Engineering and Lightweight LLM Fine-Tuning for Slow-Aging Knowledge',
     },
     organization: {
-      ko: '한국정보기술학회 (KIIT)',
-      en: 'Korean Institute of Information Technology',
+      ko: '한국정보기술학회 (KIIT, pp. 744–747)',
+      en: 'Korean Institute of Information Technology (pp. 744–747)',
     },
     date: '2025',
     description: {
-      ko: '비정형 건강·식단 문헌을 정제해 도메인 특화 JSONL Q&A 데이터셋을 구축하고 Unsloth LoRA로 경량 파인튜닝한 연구로 은상을 수상했습니다.',
-      en: 'Awarded the Silver Prize for domain dataset curation and parameter-efficient Gemma fine-tuning with Unsloth LoRA.',
+      ko: '저속노화 문헌 기반 JSONL Q&A 데이터셋을 구축하고 beomi/Llama-3-Open-Ko-8B를 Unsloth 4-bit(NF4) LoRA(max_seq_len 2048)로 파인튜닝해 5문항 사용자 비교 평가에서 평균 80.8% 선호도를 기록하며 은상을 수상했습니다.',
+      en: 'First-authored and won Silver Prize by curating a slow-aging JSONL Q&A dataset and fine-tuning beomi/Llama-3-Open-Ko-8B via Unsloth 4-bit NF4 LoRA (max_seq_len 2048), achieving 80.8% average user preference across 5 evaluation prompts.',
     },
-    tags: ['KIIT Silver', 'Gemma', 'Unsloth', 'LoRA', 'Dataset Pipeline'],
+    tags: ['KIIT Silver', '1st Author', 'Llama-3-Open-Ko-8B', 'Unsloth', 'LoRA'],
   },
   {
     id: 'kci-journal-paper',
@@ -163,6 +163,31 @@ export const awardsData: AwardItem[] = [
     tags: ['KCI Indexed', '2nd Author', 'Platform Architecture'],
   },
   {
+    id: 'kiit-bronze-2025',
+    badge: {
+      ko: '학술대회 동상',
+      en: 'Bronze Award',
+    },
+    title: {
+      ko: '2025 한국정보기술학회(KIIT) 추계 학술대회 동상',
+      en: '2025 KIIT Fall Conference Bronze Award',
+    },
+    subtitle: {
+      ko: '캠퍼스 네트워크 검증 기반 학습 시간 관리 및 랭킹 플랫폼 (금품타)',
+      en: 'A Fair Study-Time Management and Department-Level Competition Platform Based on Campus Network Verification',
+    },
+    organization: {
+      ko: '한국정보기술학회 (KIIT, pp. 643–646)',
+      en: 'Korean Institute of Information Technology (pp. 643–646)',
+    },
+    date: '2025.11',
+    description: {
+      ko: '캠퍼스 무선 네트워크 게이트웨이·클라이언트 IP 검증과 서버 기준 타임스탬프·3시간 자동 종료·학과별 시즌 스냅샷 랭킹 구조를 구현해 동상을 수상했습니다.',
+      en: 'Awarded Bronze Prize for campus Wi-Fi gateway/IP verification, server-authoritative session timestamps, 3-hour auto-termination, and department-level seasonal rankings.',
+    },
+    tags: ['KIIT Bronze', 'Network Verification', 'Server Timestamp', 'Geumpumta'],
+  },
+  {
     id: 'kiit-bronze-2024',
     badge: {
       ko: '학술대회 동상',
@@ -177,15 +202,15 @@ export const awardsData: AwardItem[] = [
       en: 'Analysis of Youth Regional Cultural and Leisure Preferences Using a Big Data-Based Multiple Linear Regression Model',
     },
     organization: {
-      ko: '한국정보기술학회 (KIIT)',
-      en: 'Korean Institute of Information Technology',
+      ko: '한국정보기술학회 (KIIT, pp. 770–773)',
+      en: 'Korean Institute of Information Technology (pp. 770–773)',
     },
     date: '2024.11',
     description: {
-      ko: '제1저자로 지역별 인구·문화향수 실태조사 데이터를 결합해 다중 선형 회귀 모델을 구축·분석한 연구로 동상을 수상했습니다.',
-      en: 'First-authored and awarded Bronze Prize for a big-data multiple linear regression analysis of regional youth cultural preferences.',
+      ko: '제1저자로 통계청 20·30대 인구, 문화향수 실태조사, 문화시설 검색 데이터를 결합하고 8:2 분할 다중 선형 회귀 모델(Test MSE 0.087)로 17개 시·도 선호도와 핵심 영향 변수(문화정보지수·전시시설·음악공연 만족도)를 규명해 동상을 수상했습니다.',
+      en: 'First-authored and awarded Bronze Prize for combining national youth population, cultural survey, and facility search trend data into an 8:2-split Multiple Linear Regression model (Test MSE 0.087) across 17 regions.',
     },
-    tags: ['KIIT Bronze', '1st Author', 'Multiple Linear Regression', 'Big Data'],
+    tags: ['KIIT Bronze', '1st Author', 'Multiple Linear Regression', 'MSE 0.087'],
   },
   {
     id: 'lg-aimers',

@@ -2258,8 +2258,8 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       en: 'A domain-specialized Q&A AI trained on slow-aging literature data.',
     },
     overview: {
-      ko: '웹 의학 기사와 PDF 전문 매거진을 크롤링 및 정제하여 JSONL 포맷의 도메인 특화 질의응답 데이터셋을 구축하고, Unsloth와 LoRA 기법을 통해 적은 자원으로 Gemma 모델을 효율적으로 파인튜닝한 프로젝트입니다. 2025 한국정보기술학회(KIIT) 추계 학술대회에서 은상을 수상했습니다.',
-      en: 'A domain-focused LLM fine-tuning project that structured raw medical/health articles and PDF publications into a JSONL Q&A dataset. Efficiently adapted Gemma with Unsloth and LoRA under constrained compute, winning the 2025 KIIT Silver Prize.',
+      ko: '저속노화 관련 매거진 PDF 자료에서 지식을 추출하고 생성형 AI로 질문-응답 데이터를 증강해 Instruction/Input/Output JSONL 데이터셋을 구축한 뒤, Unsloth 4-bit(NF4) LoRA(max_seq_len 2048)로 한국어 Llama-3 모델(beomi/Llama-3-Open-Ko-8B)을 파인튜닝한 프로젝트입니다. 2025 한국정보기술학회(KIIT) 하계 학술대회에서 제1저자로 은상을 수상했습니다.',
+      en: 'A domain-focused LLM fine-tuning project that extracted slow-aging magazine PDFs into an Instruction/Input/Output JSONL dataset and fine-tuned beomi/Llama-3-Open-Ko-8B using Unsloth 4-bit NF4 LoRA (max_seq_len 2048), winning the 2025 KIIT Summer Silver Prize (1st author).',
     },
     startDate: new Date('2025-03-01'),
     endDate: new Date('2025-05-15'),
@@ -2275,10 +2275,10 @@ export const projectsDetailData: ProjectDetailInfo[] = [
     ],
     techChoices: [
       {
-        name: 'Gemma & Unsloth',
+        name: 'Llama-3-Open-Ko-8B & Unsloth',
         reason: {
-          ko: '적은 GPU 메모리 환경에서도 빠른 학습 반복 속도와 우수한 성능을 확보하기 위해 선택했습니다.',
-          en: 'Chosen for fast training iteration and strong performance under limited GPU memory constraints.',
+          ko: '한국어 대화체·비정형 질의 이해와 4-bit(NF4) 양자화 기반 제한된 GPU 메모리 환경에서의 빠른 학습 반복을 위해 선택했습니다.',
+          en: 'Chosen for Korean colloquial understanding and fast 4-bit NF4 training iteration under limited GPU memory constraints.',
         },
       },
       {
