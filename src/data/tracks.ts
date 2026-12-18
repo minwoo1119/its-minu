@@ -1014,16 +1014,16 @@ export const tracksData: Record<TrackId, TrackData> = {
       ],
       research: [
         {
-          ko: '2026 한국정보기술학회(KIIT) 하계 학술대회 금상 (DPO 정렬 연구)',
-          en: '2026 KIIT Summer Conference Best Paper Gold Award (DPO Alignment)',
+          ko: '2026 한국정보기술학회(KIIT) 하계 학술대회 금상 (제1저자 · DPO 정렬 연구) / 2026 추계 동상 (오프라인 로컬 RAG)',
+          en: '2026 KIIT Summer Gold Award (1st Author, DPO Alignment) & 2026 KIIT Fall Bronze Award (Offline Local RAG)',
         },
         {
-          ko: '2025 한국정보기술학회(KIIT) 추계 학술대회 은상 (도메인 특화 LLM 파인튜닝)',
-          en: '2025 KIIT Fall Conference Best Paper Silver Award (Domain LLM Fine-Tuning)',
+          ko: '2025 KIIT 하계 은상 (저속노화 도메인 LLM) / 2025 ETRI 산학(마이크로피펫 OCR·모터 제어) & 추계 공저(On-Device TLS 추론) / 2024 추계 동상 (제1저자)',
+          en: '2025 KIIT Summer Silver (Domain LLM), 2025 ETRI Micro-Pipette OCR & Motor Control / Fall Co-Author (On-Device TLS), & 2024 Fall Bronze (1st Author)',
         },
         {
-          ko: 'KCI 등재 학술지 논문 게재 (한국정보기술학회논문지)',
-          en: 'KCI-Indexed Journal Publication (KIIT Journal)',
+          ko: 'KCI 등재 학술지 논문 2편 게재 (2026.10 제1저자 Vol. 24 No. 10 / 2025.04 제2저자 Vol. 23 No. 4)',
+          en: '2 KCI-Indexed Journal Publications (Oct 2026 1st Author Vol. 24 No. 10; Apr 2025 2nd Author Vol. 23 No. 4)',
         },
       ],
     },

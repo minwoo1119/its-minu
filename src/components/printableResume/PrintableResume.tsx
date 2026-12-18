@@ -40,13 +40,13 @@ export const PrintableResume = ({
     education: {
       school:
         language === 'ko'
-          ? '금오공과대학교 (Kumoh National Institute of Technology)'
+          ? '국립금오공과대학교 (Kumoh National Institute of Technology)'
           : 'Kumoh National Institute of Technology (KIT)',
       major:
         language === 'ko'
-          ? '컴퓨터공학과 학사 (GPA: 3.9 / 4.5)'
-          : 'B.S. in Computer Engineering (GPA: 3.9 / 4.5)',
-      period: '2021.03 - 2026.02',
+          ? '컴퓨터공학과 학사 (학점: 3.86 / 4.5) · 정보처리기사 · 빅데이터분석기사 · ADsP · 토익스피킹 IH(140) · 육군 병장 만기전역 (2022.02–2023.08)'
+          : 'B.S. in Computer Engineering (GPA: 3.86 / 4.5) · Engineer Info Processing · Big Data Analysis · ADsP · TOEIC Speaking IH (140) · ROKA Sgt. (2022.02–2023.08)',
+      period: '2021.03 - 2027.02 (예정 / Expected)',
     },
   };
 

@@ -460,33 +460,62 @@ These projects are secondary evidence for system design, product delivery, mobil
 - Preprocessed GIS boundaries and rendered travel photos inside SVG ClipPaths.
 - Repository metrics: 161 Korean regions + 175 countries, 60 FPS interaction, and 90% data-size reduction; retain benchmark and dataset evidence before external use.
 
-## 9. Education
+## 9. Education, Military Service & Credentials
 
 ### Kumoh National Institute of Technology
 
 - Degree: B.S. in Computer Engineering
-- Korean: 금오공과대학교 컴퓨터공학과 학사
-- Period: 2021.03–2026.02
-- GPA: 3.9 / 4.5
+- Korean: 국립금오공과대학교 컴퓨터공학과 학사 (2027.02 졸업 예정)
+- Period: 2021.03–2027.02 (Expected)
+- GPA: 3.86 / 4.5
+
+### Military Service
+
+- Republic of Korea Army (ROKA), Active Duty — Sergeant, Honorable Discharge (육군 현역복무 병장 만기전역, 2022.02.08–2023.08.07)
+
+### Certifications & Language
+
+- Certifications: 정보처리기사 (Engineer Information Processing) · 빅데이터분석기사 (Engineer Big Data Analysis) · ADsP
+- Language: TOEIC Speaking IH (140) · TOEIC 775 · Campus International Exchange Buddy (2025 Fall – 2026 Spring)
 
 ## 10. Honors, Publications, and Training
 
-### 2026 KIIT Summer Conference Gold Award / Best Paper
+### KCI-Indexed Journal Publication (1st Author) — 2026.10
+
+- Paper: A Community-based Multilingual Platform for Foreign Workers' Information Access and Settlement Support (외국인 근로자의 정보 격차 해소 및 정주 지원을 위한 커뮤니티 기반 다국어 통합 플랫폼 개발)
+- Journal: Journal of KIIT, Vol. 24, No. 10, pp. 265–276 (Oct. 2026)
+
+### 2026 KIIT Summer Conference Gold Award (1st Author)
 
 - Paper: An Empirical Study on the Effectiveness and Limitations of DPO in Instruction-Tuned Language Models
 - Organization: Korean Institute of Information Technology
 
-### 2025 KIIT Fall Conference Silver Award
+### 2026 KIIT Fall Conference Bronze Award
 
-- Paper: Domain-specific Dataset Engineering and Lightweight LLM Fine-Tuning for Slow-Aging Knowledge
+- Topic: Zero-Data-Egress Offline Local-Model RAG System (`dograc`)
 - Organization: Korean Institute of Information Technology
 
-### KCI-Indexed Journal Publication — 2025
+### 2025 ETRI Industry-Academic Project & KIIT Fall Conference (Co-Author)
 
-- Topic: Architecture and communication systems for transparency in mobile donation platforms
-- Journal: Journal of Korean Institute of Information Technology
+- ETRI-Supported Project (`25ZD1170`): Owned YOLO/CNN/PaddleOCR micro-pipette recognition (`300 ms → 80 ms` via TensorRT) and motor control logic. (Note: AprilTag/FastSAM/KCF tracking in the companion paper was implemented by a teammate and is excluded from personal claims.)
+- On-Device AI Security-Inference Study (3rd Author): Quantitative analysis of 5 HTTPS/TLS cipher suites on Jetson Orin Nano (`YOLOv11n`), measuring up to 17.9% FPS and 12% RTT variance.
 
-### LG Aimers 6th Intensive Certificate — 2024–2025
+### 2025 KIIT Summer Conference Silver Award
+
+- Paper: Domain-Specific Dataset Engineering and Lightweight LLM Fine-Tuning for Slow-Aging Knowledge (LLM 파인튜닝을 통한 저속노화 식단 정보 통합 질의응답 시스템 개발)
+- Organization: Korean Institute of Information Technology
+
+### KCI-Indexed Journal Publication (2nd Author) — 2025.04
+
+- Paper: Chirp Aid: Direct Donation Platform for Orphanages using Item Crawling and Local Customized Service
+- Journal: Journal of KIIT, Vol. 23, No. 4, pp. 213–221 (Apr. 2025)
+
+### 2024 KIIT Fall Conference Bronze Award (1st Author)
+
+- Paper: Analysis of Youth Regional Cultural and Leisure Preferences Using a Big Data-Based Multiple Linear Regression Model
+- Organization: Korean Institute of Information Technology
+
+### LG Aimers 6th Intensive Certificate — 2025
 
 - Organization: LG AI Research
 - Focus: industrial AI/ML problem solving, modeling, and applied data analysis
@@ -500,8 +529,8 @@ These projects are secondary evidence for system design, product delivery, mobil
 - Universal AVI audit: 330-candidate HALCON feature-backend p50 76.3 ms → 44.8 ms (41%) with bit-identical output across 288 synthetic variants at `bf87e22`.
 - dograc tests: 50 xUnit + 68 pytest.
 - dograc local evaluation: 20 queries, including 5/5 trap refusal; dataset and model configuration documented in active source.
-- Education GPA: 3.9 / 4.5.
-- KIIT Gold 2026, KIIT Silver 2025, KCI publication, LG Aimers completion.
+- Education GPA: 3.86 / 4.5 (Expected graduation Feb 2027); ROKA Sergeant (2022.02.08–2023.08.07).
+- KIIT Gold 2026 (Summer, 1st author), KIIT Silver 2025 (Summer), KIIT Bronze 2024 & 2026 (Fall), 2 KCI publications (Oct 2026 1st author, Apr 2025 2nd author), LG Aimers 6th, ETRI micro-pipette OCR (`300→80 ms`) & motor control.
 - App Store and Google Play release experience for Geumpumta.
 
 ### Tier B — Present in active sources; retain evidence before external use

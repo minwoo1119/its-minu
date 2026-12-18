@@ -20,13 +20,14 @@ const projects = [
     meta: t('역할 C++ 영상 정합·기하 보정 R&D | 핵심 기술 C++20 · Qt6 · OpenCV · HALCON · Homography · Chamfer', 'Role C++ Image Registration & Geometric Correction R&D | Core C++20 · Qt6 · OpenCV · HALCON · Homography · Chamfer'),
     sections: [
       { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [
-        t('카메라 설치·높이·제품 안착 편차로 Translation부터 Perspective까지 호기 간 기하 차이가 발생하며 기존 ROI가 다른 픽셀을 가리킬 수 있습니다.', 'Camera placement, height, and product seating introduce translation through perspective differences, causing the same ROI to address different pixels.'),
-        t('영상 특성에 맞는 변환 모델과 정합 계열을 선택하고, 전체 영상보다 필요한 ROI만 보정하는 경로를 비교했습니다.', 'The work compares transformation models and registration families while correcting only the required ROI when full-frame rectification is unnecessary.'),
+        t('카메라 설치·높이·제품 안착 편차로 Translation부터 Perspective까지 호기 간 기하 차이가 발생하며, 정적 ROI가 다른 픽셀을 가리켜 오검·미검이 유발될 수 있습니다.', 'Camera placement, height, and product seating introduce translation through perspective differences, causing static ROIs to address shifted pixels.'),
+        t('영상 특성에 맞는 변환 모델과 정합 계열을 선택하고, 전체 영상 워핑 대신 필요한 ROI만 보정하는 경로를 비교해 연산량과 메모리 할당을 최소화했습니다.', 'Compared transformation models and registration families while rectifying only the target ROI when full-frame warping is unnecessary.'),
+        t('기존 검사 SW와의 통합을 염두에 두고 UI·백엔드에 종속되지 않는 독립 보정 코어와 명시적 실패 상태 계약을 설계했습니다.', 'Designed a backend-independent correction core with explicit failure-state contracts for future native C++/MFC integration.'),
       ]},
       { title: t('2. 시스템 및 알고리즘 아키텍처', '2. System & Algorithm Architecture'), bullets: [
-        t('SIFT, Four-Corner, HALCON Planar, Contour, Multi-Edge, Edge Chamfer, SIFT+Edge의 7개 계열과 12개 구성을 통합했습니다.', 'Integrated seven families and 12 configurations: SIFT, Four-Corner, HALCON Planar, Contour, Multi-Edge, Edge Chamfer, and SIFT+Edge.'),
-        t('Translation·Rigid·Similarity·Anisotropic·Affine·Homography 6개 모델과 ROI 좌표·국소·전체 보정 3개 경로를 공통 실행 모델로 구성했습니다.', 'Unified six geometric models and three correction paths: ROI-coordinate, local-warp, and full-warp correction.'),
-        t('UI와 OpenCV/HALCON 백엔드에서 보정 코어를 분리해 향후 C++/MFC 검사 SW 통합 경계를 명확히 했습니다.', 'Separated the correction core from the UI and registration backends for future native C++/MFC integration.'),
+        t('SIFT, Four-Corner, HALCON Planar, Contour, Multi-Edge, Edge Chamfer, SIFT+Edge의 7개 계열과 12개 구성을 공통 실험 인터페이스에 통합했습니다.', 'Integrated seven families and 12 configurations—SIFT, Four-Corner, HALCON Planar, Contour, Multi-Edge, Edge Chamfer, and SIFT+Edge—under one interface.'),
+        t('Translation·Rigid·Similarity·Anisotropic·Affine·Homography 6개 모델과 ROI 좌표·국소(Local Warp)·전체(Full Warp) 3개 보정 경로를 일관된 실행 모델로 구성했습니다.', 'Unified six geometric models and three correction paths (ROI-coordinate, local-warp, and full-warp) sharing one registration matrix.'),
+        t('UI와 OpenCV/HALCON 백엔드에서 보정 코어를 분리해 향후 C++/MFC 검사 SW 통합 시 재컴파일·의존성 경계를 명확히 했습니다.', 'Decoupled the correction core from the UI and OpenCV/HALCON backends to establish clean C++/MFC integration boundaries.'),
       ]},
     ],
     figures: [
@@ -67,11 +68,14 @@ const projects = [
     title: t('Industrial Vision Software Development & Reliability (시냅스이미징)', 'Industrial Vision Software Development & Reliability (Synapse Imaging)'),
     meta: t('역할 C++/MFC 검사 SW 기능 개발·데이터 구조 개선·안정화 | 핵심 기술 C++ · MFC · Windows · HALCON · Multithreading', 'Role C++/MFC inspection software, data structures, and reliability | Core C++ · MFC · Windows · HALCON · Multithreading'),
     sections: [
-      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [t('레거시 검사 실행 경로에 신규 ROI 판정과 Variation 결과 구조를 추가하면서 기존 소비자와 판정 일관성을 유지해야 했습니다.', 'New ROI decisions and Variation results had to be added to a legacy inspection path without breaking existing consumers or decision consistency.')]},
+      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [
+        t('레거시 C++/MFC 검사 실행 경로에 양품조건 ROI 판정과 Variation 분리 로깅을 추가하면서 기존 로그 소비자와의 하위 호환성을 유지해야 했습니다.', 'New ROI decisions and Variation logging had to be added to a legacy C++/MFC inspection path without breaking existing consumers or decision consistency.'),
+        t('고해상도(5120×5120) 환경에서 결함 후보가 급증할 때 HALCON 특징 추출 지연과 멀티스레드 결과 저장 스레드의 메모리 안정성 이슈를 해결해야 했습니다.', 'High-resolution (5120×5120) candidate bursts required cutting HALCON feature-extraction latency while diagnosing multithreaded persistence memory faults.'),
+      ]},
       { title: t('2. 주요 수행 내용 및 아키텍처', '2. Implementation & Architecture'), bullets: [
-        t('검사 순서·집계·저장 경계를 추적해 양품조건 ROI 판정과 전용 Variation 필드를 통합했습니다.', 'Traced inspection, aggregation, and persistence boundaries to integrate good-condition ROI decisions and dedicated Variation fields.'),
-        t('330개 결함 후보를 처리하는 HALCON 특징 백엔드를 최적화하고 288개 합성 변형에서 bit-identical 출력을 확인했습니다.', 'Optimized a HALCON feature backend for 330 candidates and confirmed bit-identical output across 288 synthetic variants.'),
-        t('결과 저장 스레드의 Heap Corruption을 객체 수명·할당 경계·스레드 간 전달 관점에서 추적 중입니다.', 'Heap corruption in result persistence remains under investigation through object lifetime, allocation-boundary, and thread-handoff analysis.'),
+        t('검사 실행·집계·저장 경계를 추적해 양품조건 ROI 판정과 전용 Variation 필드를 기존 결과 구조와 충돌 없이 통합했습니다.', 'Traced inspection, aggregation, and persistence boundaries to integrate good-condition ROI decisions and dedicated Variation fields.'),
+        t('HALCON 특징 백엔드(FeatureBackendV2, bf87e22)에서 채널 공통 Ring/Boundary Region 공유(share)와 Compose3 기반 sobel_amp 일괄 처리(batch)를 적용해 330개 후보 p50을 41% 단축하고 288개 합성 변형에서 bit-identical 출력을 확인했습니다.', 'Applied channel-common Ring/Boundary region sharing (share) and Compose3 sobel_amp batching (batch) in FeatureBackendV2 (bf87e22), cutting 330-candidate p50 by 41% with bit-identical output across 288 synthetic variants.'),
+        t('ResultLog 저장 워커의 객체 수명주기·할당 경계·스레드 간 데이터 전달 흐름을 추적해 Heap Corruption 원인 분석을 진행 중이며, EfficientAD·PatchCore 적용성도 병행 평가하고 있습니다.', 'Investigating result-persistence heap corruption via object lifetime, allocation-boundary, and thread-handoff tracing while evaluating EfficientAD/PatchCore feasibility.'),
       ]},
     ],
     table: { title: t('3. 현황 요약 및 보안 고지', '3. Status & Disclosure'), headers: [t('구분', 'Area'), t('내용', 'Status')], rows: [
@@ -85,11 +89,14 @@ const projects = [
     title: t('Industrial Vision Intelligence Platform (시냅스이미징)', 'Industrial Vision Intelligence Platform (Synapse Imaging)'),
     meta: t('역할 Full-Stack 개발 및 설비 Client·서버·AI Worker 연동 | 핵심 기술 Python · C# · C++ · WebSocket · Named Pipe IPC · DINOv2/v3', 'Role Full-stack platform and equipment integration | Core Python · C# · C++ · WebSocket · Named Pipe IPC · DINOv2/v3'),
     sections: [
-      { title: t('1. 개요 및 담당 범위', '1. Overview & Scope'), bullets: [t('공장 내부 Vision 검사 설비의 상태·데이터·모델 배포·AI 실험을 Monitoring, Teaching, Engineering과 설비 Client·Server·AI Worker로 통합했습니다.', 'Unified equipment health, inspection data, model deployment, and AI experiments across Monitoring, Teaching, Engineering, equipment clients, the server, and AI workers.')]},
+      { title: t('1. 개요 및 담당 범위', '1. Overview & Scope'), bullets: [
+        t('분산된 Vision 검사 설비의 상태 점검, 모델 배포, 이미지·로그 수집 및 AI 모델 실험을 Monitoring·Teaching·Engineering과 설비 Client·Server·AI Worker로 통합했습니다.', 'Unified equipment monitoring, model deployment, data collection, and AI experimentation across Monitoring, Teaching, Engineering, equipment clients, the server, and AI workers.'),
+        t('공장 내부망 환경에서 네트워크 단절, 비정상 종료, 대용량 파일 전송 및 로그 폭주 시 UI 블로킹을 견딜 수 있는 운영 안정성을 확보했습니다.', 'Engineered operational resilience against factory network drops, unexpected shutdowns, large-file transfers, and log-burst UI blocking.'),
+      ]},
       { title: t('2. 영역별 핵심 구현', '2. Core Implementation'), bullets: [
-        t('WebSocket·REST·Windows Named Pipe IPC, 무결성 검증 원자적 모델 교체, 장애 복구와 디스크 기반 대용량 스트리밍을 구현했습니다.', 'Implemented WebSocket, REST, Windows Named Pipe IPC, integrity-checked atomic model replacement, crash recovery, and disk-based streaming.'),
-        t('C# HDBSCAN·Gaussian KDE 분포 분석, hotspot 시각화, ROI Workbench와 검사 SW DLL 연동을 구축했습니다.', 'Built C# HDBSCAN/Gaussian KDE analytics, hotspot visualization, an ROI Workbench, and inspection-software DLL integration.'),
-        t('DINOv2/v3/CNN encoder, embedding, GOOD/NG head, PCA·유사 이미지 검색과 Experiment Lab 실행을 운영 배포 recipe까지 연결했습니다.', 'Connected DINOv2/v3/CNN encoders, embeddings, GOOD/NG heads, PCA/similarity search, and Experiment Lab runs to deployment recipes.'),
+        t('Monitoring & 설비 Client: WebSocket·Heartbeat, REST API, Windows Named Pipe IPC(자동 재시도·세션 복구), 무결성(체크섬) 검증 원자적 모델 교체, 장애 복구 및 디스크 기반 스트리밍을 구현했습니다.', 'Monitoring & Client: Implemented WebSocket/Heartbeat, REST, Windows Named Pipe IPC (auto-retry/recovery), checksum-verified atomic model replacement, and disk streaming.'),
+        t('Teaching & 결함 분석: C# 기반 HDBSCAN 군집화, 2D Gaussian KDE 핫스팟 시각화, 미니맵·ROI Workbench, 군집 라벨링·시그니처 검증 및 기존 검사 SW DLL 연동을 구축했습니다.', 'Teaching & Analytics: Built C# HDBSCAN clustering, 2D Gaussian KDE hotspot visualization, ROI Workbench, signature verification, and inspection-SW DLL integration.'),
+        t('Engineering & AI Lab: DINOv2·DINOv3·CNN 인코더 등록, 자동 임베딩, GOOD/NG Head 학습·평가, PCA·유사 검색, 설정 복제 및 Experiment Lab을 운영 임베딩 레시피까지 연결했습니다.', 'Engineering & AI Lab: Connected DINOv2/v3/CNN encoders, automated embeddings, GOOD/NG heads, PCA/similarity search, config cloning, and Experiment Lab to deployment recipes.'),
       ]},
     ],
     table: { title: t('3. 트러블슈팅 및 현장 운용', '3. Troubleshooting & Field Operation'), headers: [t('과제', 'Problem'), t('해결 및 결과', 'Resolution / Result')], rows: [
@@ -104,28 +111,36 @@ const projects = [
     title: t('PatchCore-Based Visual Anomaly Detection (Edge AI / Jetson Orin Nano)', 'PatchCore-Based Visual Anomaly Detection (Edge AI / Jetson Orin Nano)'),
     meta: t('역할 단독 R&D | 핵심 기술 Python · PyTorch · PatchCore · ONNX · TensorRT · C++17 · CUDA · Jetson Orin Nano', 'Role Independent R&D | Core Python · PyTorch · PatchCore · ONNX · TensorRT · C++17 · CUDA · Jetson Orin Nano'),
     sections: [
-      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [t('정상 데이터만으로 미지 불량을 탐지하는 PatchCore를 엣지 GPU에 배포하기 위해 Memory Bank와 최근접 이웃 탐색의 지연·메모리 제약을 해결해야 했습니다.', 'Deploying PatchCore with normal-only training on an edge GPU required controlling Memory Bank size and nearest-neighbor latency.')]},
+      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [
+        t('제조 현장에서는 정상 이미지는 풍부하지만 불량 샘플 확보가 어려워 정상 데이터만으로 학습하는 비지도 이상 탐지(PatchCore)가 유리합니다.', 'In manufacturing inspection, normal samples are abundant while defect types are scarce, making normal-only PatchCore anomaly detection practical.'),
+        t('그러나 전체 정상 패치 임베딩을 Memory Bank에 적재하고 CPU k-NN으로 탐색할 경우 메모리 점유와 추론 지연이 Jetson Orin Nano 엣지 배포의 핵심 병목이 됩니다.', 'However, storing all patch embeddings and running CPU nearest-neighbor search creates severe memory and latency bottlenecks on Jetson Orin Nano.'),
+      ]},
       { title: t('2. 시스템 아키텍처 및 구현', '2. Architecture & Implementation'), bullets: [
-        t('CNN 중간 특징, 정상 Memory Bank와 Coreset Sampling을 구현하고 ONNX/TensorRT C++17·CUDA 런타임으로 연결했습니다.', 'Implemented intermediate CNN features, a normal Memory Bank, Coreset Sampling, and an ONNX/TensorRT C++17 + CUDA runtime.'),
-        t('FP32·FP16·INT8 경로와 비동기 tiled CUDA 최근접 이웃 탐색을 동일한 평가 규칙으로 비교했습니다.', 'Compared FP32, FP16, INT8, and asynchronous tiled-CUDA nearest-neighbor paths under one evaluation protocol.'),
+        t('사전학습 CNN 중간 계층 특징 추출과 정상 Memory Bank 구축 후, Coreset Sampling으로 특징 분포를 대표하는 패치 부분집합만 선택해 메모리와 탐색 대상을 압축했습니다.', 'Extracted mid-level CNN features into a normal Memory Bank, then applied Coreset Sampling to retain representative patches and compress search cost.'),
+        t('해시 추적 ONNX/TensorRT C++17 추론 런타임과 비동기 타일 CUDA 최근접 이웃 백엔드, 단계별 프로파일링을 구현해 CPU k-NN 병목을 해소했습니다.', 'Built a hash-traced ONNX/TensorRT C++17 runtime with asynchronous tiled-CUDA nearest-neighbor backends and stage-level profiling.'),
+        t('FP32·FP16·INT8 정밀도, Coreset 비율, 백엔드, MVTec AD 15개 카테고리 및 4,000프레임(33.94분) 연속 운전 제어 실험을 수행했습니다.', 'Executed controlled FP32/FP16/INT8, coreset-ratio, backend, 15-category MVTec AD, and 4,000-frame (33.94-min) sustained-run experiments.'),
       ]},
     ],
+    flow: ['Input & Preprocess\nNormal / Test Frame', 'TensorRT Backbone\nFP32 / FP16 / INT8', 'Coreset Memory Bank\nRepresentative Patches', 'Async Tiled CUDA\nk-NN Anomaly Map'],
     table: { title: t('3. 제어 벤치마크 및 아카이브 상태', '3. Controlled Benchmark & Archive Status'), headers: [t('범위', 'Scope'), t('저장소 보고 결과', 'Repository-reported result')], rows: [
-      ['MVTec AD 15', 'Macro Image AUROC 0.983314 · Macro Pixel AUROC 0.979761'],
-      [t('bottle 백엔드', 'bottle backend'), t('비동기 tiled CUDA가 CPU exact 대비 35.70×, end-to-end 28.43×', 'Async tiled CUDA: 35.70× over CPU exact, 28.43× end-to-end')],
-      [t('4,000 프레임', '4,000-frame run'), '1.964 images/s · p95 517.845 ms'],
-      [t('아카이브', 'Archive'), t('SHA-256 manifest는 존재, raw results는 별도 보관 필요', 'SHA-256 manifests exist; raw results require separate archiving')],
+      ['MVTec AD 15', 'Macro Image AUROC 0.983314 · Macro Pixel AUROC 0.979761 (mean 574.334 ms, 1.991 img/s)'],
+      [t('bottle 백엔드', 'bottle backend'), t('비동기 tiled CUDA가 CPU exact 대비 35.70×, end-to-end 28.43× 가속(AUROC 보존)', 'Async tiled CUDA: 35.70× over CPU exact, 28.43× end-to-end (AUROC preserved)')],
+      [t('4,000 프레임', '4,000-frame run'), '33.94 min · 1.964 images/s · p95 517.845 ms · max GPU 63.906°C (열화 없음)'],
+      [t('아카이브', 'Archive'), t('동결 보고서·SHA-256 manifest 보유, gitignore된 raw results 별도 보관 진행 중', 'Frozen reports & SHA-256 manifests exist; raw results require separate archiving')],
     ]},
-    figures: [['edge_anomaly_patchcore.png', t('PatchCore 추론 및 이상 맵 파이프라인', 'PatchCore inference and anomaly-map pipeline'), true]],
+    note: t('주의: 비공식 레거시 자료의 14.3 ms · 69.9 FPS · 99.0% 수치는 저장소 제어 실험 결과와 충돌하므로 사용하지 않습니다.', 'Note: Legacy unverified values (14.3 ms, 69.9 FPS, 99.0%) conflict with controlled repository reports and are excluded.'),
   },
   {
     title: t('Micro-Pipette Detection & OCR System (학부연구생 프로젝트)', 'Micro-Pipette Detection & OCR System (Undergraduate Research)'),
     meta: t('역할 단독 개발 | 핵심 기술 Python · YOLO · Custom CNN · PaddleOCR · OpenCV · ONNX Runtime · TensorRT', 'Role Independent development | Core Python · YOLO · Custom CNN · PaddleOCR · OpenCV · ONNX Runtime · TensorRT'),
     sections: [
-      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [t('실시간 영상에서 피펫 위치, 눈금·숫자 ROI, 서로 다른 문자 형태와 간섭을 하나의 pipeline으로 처리해야 했습니다.', 'The real-time video pipeline had to jointly handle pipette location, scale/digit ROIs, heterogeneous character shapes, and interference latency.')]},
+      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [
+        t('마이크로피펫의 곡면 유리창 왜곡, 조명 반사광, 미세 눈금·숫자 ROI가 혼재해 일반 OCR 단독 적용 시 오인식이 빈번했습니다.', 'Curved-window distortion, specular glare, and tiny scale/digit ROIs made standalone OCR unreliable.'),
+        t('실시간 영상 스트림에서 탐지·분류·OCR 다단계 모델을 순차 실행할 때 300 ms 지연이 발생해 대화형 응답 기준을 초과했습니다.', 'Sequential multi-stage execution (detection + CNN + OCR) on live video incurred 300 ms latency, exceeding real-time targets.'),
+      ]},
       { title: t('2. 파이프라인 설계 및 추론 최적화', '2. Pipeline Design & Inference Optimization'), bullets: [
-        t('직접 수집·라벨링한 데이터로 YOLO 피펫·ROI 검출과 Custom CNN·PaddleOCR 문자 인식을 구성했습니다.', 'Built YOLO pipette/ROI detection and Custom CNN/PaddleOCR recognition from a directly collected and labeled dataset.'),
-        t('ROI 유형별 전처리 후 PyTorch 모델을 ONNX Runtime과 TensorRT로 변환해 실시간 영상 추론 경로를 최적화했습니다.', 'Applied ROI-specific preprocessing and converted PyTorch models through ONNX Runtime and TensorRT for real-time video inference.'),
+        t('직접 수집·라벨링한 데이터로 YOLO 피펫·ROI 검출기를 학습해 배경 간섭을 제거하고, ROI 유형별 전처리 후 Custom CNN·PaddleOCR로 분주량을 판독했습니다.', 'Trained a YOLO pipette/ROI detector on directly labeled data to isolate ROIs, then applied ROI preprocessing with Custom CNN and PaddleOCR.'),
+        t('PyTorch 모델을 ONNX로 변환한 뒤 ONNX Runtime과 TensorRT 엔진으로 최적화해 실측 처리 지연을 300 ms에서 80 ms로 73.3%(3.75×) 단축했습니다.', 'Exported PyTorch models to ONNX and compiled TensorRT engines, cutting measured video recognition latency from 300 ms to 80 ms (73.3%, 3.75×).'),
       ]},
     ],
     table: { title: t('3. 검증 결과', '3. Validation Result'), headers: [t('지표', 'Metric'), t('최적화 전', 'Before'), t('최적화 후', 'After')], rows: [[t('실시간 영상 인식 지연', 'Video recognition latency'), '300 ms', '80 ms (−73.3%, 3.75×)']]},
@@ -140,10 +155,13 @@ const projects = [
     title: t('SEM Particle Analyzer — 전자현미경 입자 정량 분석 소프트웨어', 'SEM Particle Analyzer — Quantitative Electron-Microscopy Analysis'),
     meta: t('역할 Vision Software Developer | 핵심 기술 C# · .NET 8 · WPF · OpenCvSharp · CLAHE · Distance Transform · Watershed · xUnit', 'Role Vision Software Developer | Core C# · .NET 8 · WPF · OpenCvSharp · CLAHE · Distance Transform · Watershed · xUnit'),
     sections: [
-      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [t('저대비 SEM 영상의 불명확한 경계와 응집 입자를 분리해 입자 수와 치수를 정량화해야 했습니다.', 'Low-contrast SEM images required robust boundaries and separation of touching particles for quantitative measurements.')]},
-      { title: t('2. 알고리즘 아키텍처 및 구현', '2. Algorithm Architecture & Implementation'), bullets: [
-        t('CLAHE 명암 대비 보정, 적응형 이진화·morphology, Euclidean Distance Transform, 국소 최대점과 Marker-Controlled Watershed를 구성했습니다.', 'Combined CLAHE, adaptive thresholding, morphology, Euclidean distance transform, local maxima, and marker-controlled watershed.'),
-        t('pixel-to-µm calibration으로 Feret Diameter, 면적, 둘레, Circularity를 계산하고 ScottPlot으로 분포를 시각화했습니다.', 'Applied pixel-to-micrometer calibration for Feret diameter, area, perimeter, circularity, and ScottPlot distributions.'),
+      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [
+        t('저대비 SEM 영상의 불명확한 경계와 밀집·응집된 미세 입자로 인해 단순 이진화만으로는 개별 입자 수와 치수를 정량화할 수 없었습니다.', 'Low-contrast SEM imagery and densely touching particles caused global thresholding to merge adjacent structures, distorting counts and sizes.'),
+        t('밀집 영역에서 발생하는 과분할(Over-segmentation)을 억제하면서 재현 가능한 결정론적 계측 파이프라인이 필요했습니다.', 'Required a deterministic measurement pipeline capable of suppressing dense-cluster over-segmentation.'),
+      ]},
+      { title: t('2. 알고리즘 아키텍처 및 트러블슈팅', '2. Algorithm Architecture & Troubleshooting'), bullets: [
+        t('CLAHE 명암 대비 보정, 적응형 이진화·morphology 후 Euclidean Distance Transform 맵에 Gaussian Smoothing과 h-minima 기반 마커 억제를 적용해 과분할을 완화하고 Marker-Controlled Watershed로 접촉 입자를 분리했습니다.', 'Applied CLAHE, adaptive thresholding, morphology, and Gaussian-smoothed Distance Transform with h-minima marker suppression to mitigate over-segmentation before Watershed separation.'),
+        t('스케일바 기반 pixel-to-µm calibration으로 Feret Diameter·면적·둘레·Circularity를 산출하고, C# .NET 8 WPF MVVM으로 UI와 OpenCvSharp 엔진을 분리했습니다.', 'Implemented scale-bar pixel-to-µm calibration for Feret diameter, area, perimeter, and circularity, decoupled via C# .NET 8 WPF MVVM.'),
       ]},
     ],
     table: { title: t('3. 검증 결과', '3. Validation'), headers: [t('검증 항목', 'Check'), t('내용', 'Result')], rows: [
@@ -159,10 +177,12 @@ const projects = [
     title: t('VideoOCR — 동영상 기반 다중 ROI 7-Segment OCR 데스크톱 도구', 'VideoOCR — Multi-ROI 7-Segment OCR Desktop Tool'),
     meta: t('역할 단독 개발 | 핵심 기술 .NET 10 · WPF · OpenCvSharp · Tinnci LightSVTR · ONNX Runtime · ScottPlot 5 · Velopack', 'Role Independent development | Core .NET 10 · WPF · OpenCvSharp · Tinnci LightSVTR · ONNX Runtime · ScottPlot 5 · Velopack'),
     sections: [
-      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [t('계측 장비 화면 녹화 영상에서 다중 ROI의 7-Segment 값을 추출하고 시간축 보정·검토·내보내기를 로컬에서 수행해야 했습니다.', 'The tool extracts multiple 7-segment ROIs from recorded instrument video and supports local time-series correction, review, and export.')]},
+      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [
+        t('클라우드 API 사용이 제한된 보안 환경에서 계측 장비 녹화 영상의 다중 ROI 7-Segment 수치를 추출하고, 시간축 보정·검토·내보내기를 로컬에서 완결해야 했습니다.', 'Security constraints prohibited cloud APIs while requiring multi-ROI 7-segment extraction, time-axis alignment, manual review, and export from instrument videos.'),
+      ]},
       { title: t('2. 4-Layer Clean Architecture 및 구현', '2. Four-Layer Clean Architecture'), bullets: [
-        t('Domain·Application·Infrastructure·Presentation을 분리하고 OpenCvSharp ROI decoding과 Tinnci LightSVTR 로컬 ONNX 추론을 구성했습니다.', 'Separated Domain, Application, Infrastructure, and Presentation while integrating OpenCvSharp ROI decoding and local ONNX inference.'),
-        t('시간 보정·redo, ScottPlot 5 그래프, CSV/JSON 내보내기와 Velopack 자동 업데이트를 구현했습니다.', 'Implemented time correction/redo, ScottPlot 5 charts, CSV/JSON export, and Velopack auto-update.'),
+        t('Domain·Application·Infrastructure·Presentation 4계층으로 비전/OCR 로직과 UI를 분리하고, OpenCvSharp 다중 ROI 디코딩과 Tinnci LightSVTR 로컬 ONNX Runtime 추론을 구성했습니다.', 'Separated Domain, Application, Infrastructure, and Presentation layers while integrating OpenCvSharp multi-ROI decoding and local Tinnci LightSVTR ONNX inference.'),
+        t('프레임 타임스탬프 보정·redo/undo 검토 워크플로, ScottPlot 5 시계열 시각화, CSV/JSON 내보내기, .vocr 프로젝트 영속화 및 Velopack v1.0.0 자동 업데이트를 구현했습니다.', 'Implemented timestamp calibration, review/redo workflows, ScottPlot 5 time-series charts, CSV/JSON export, .vocr persistence, and Velopack v1.0.0 auto-updates.'),
       ]},
     ],
     table: { title: t('3. 검증 및 한계', '3. Validation & Limits'), headers: [t('항목', 'Item'), t('확인 결과', 'Result')], rows: [
@@ -178,11 +198,14 @@ const projects = [
     title: t('Q-Log Analyzer & Vision System Utilities', 'Q-Log Analyzer & Vision System Utilities'),
     meta: t('역할 Vision Software R&D Engineer | 핵심 기술 C# · WPF · Compiled Regex · Streaming ReadLine · IQR Outlier · Excel/CSV', 'Role Vision Software R&D Engineer | Core C# · WPF · Compiled Regex · Streaming ReadLine · IQR Outlier · Excel/CSV'),
     sections: [
-      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [t('장비 가동 로그에서 알고리즘 처리 시간, 수율, 결함 패턴과 이상치를 빠르게 분석하면서 대용량 파일로 인한 UI 정지를 피해야 했습니다.', 'Equipment logs had to yield algorithm time, yield, defect patterns, and outliers without freezing the UI on large files.')]},
+      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [
+        t('장비 가동 중 누적되는 대용량 검사 로그에서 스테이지별 처리 시간(Tact Time)·수율·결함 패턴을 분석해야 했으며, 전체 파일 적재로 인한 메모리 급증과 UI 프리징을 방지해야 했습니다.', 'Large equipment logs had to yield stage tact times, yield, and defect patterns while avoiding full-file memory spikes and UI freezes.'),
+        t('대시보드 통계와 내보낸 리포트 수치가 어긋나지 않도록 단일 집계 파이프라인이 필요했습니다.', 'Required a single aggregation path so dashboard metrics and exported reports remain identical.'),
+      ]},
       { title: t('2. 핵심 구현 및 설계', '2. Core Implementation'), bullets: [
-        t('파일 전체 적재 대신 정규표현식·비동기 ReadLine 스트리밍으로 통계 메타데이터를 점진 집계했습니다.', 'Replaced full-file loading with regex-driven asynchronous ReadLine streaming and incremental aggregation.'),
-        t('사분위수(IQR) 기반 처리 지연 이상치, LOT 유효성 검증·결함 재분류와 Excel/CSV 내보내기를 구현했습니다.', 'Implemented IQR latency outliers, LOT validation, defect reclassification, and Excel/CSV export.'),
-        t('파일·처리시간·메모리 로그가 없어 성능 수치는 현재 주장하지 않습니다.', 'No file-size, timing, or memory benchmark is retained, so no performance number is claimed.'),
+        t('컴파일 정규표현식과 비동기 ReadLine 스트리밍으로 전체 파일을 메모리에 적재하지 않고 통계 메타데이터만 점진 집계했습니다.', 'Replaced full-file loading with compiled-regex asynchronous ReadLine streaming and incremental summary aggregation.'),
+        t('사분위수(IQR) 기반 처리 지연 이상치 검출로 병목 구간을 식별하고, LOT 유효성 검증·결함 재분류를 단일 집계 경로로 통합해 Excel(.xlsx)/CSV 내보내기를 구현했습니다.', 'Implemented IQR latency outlier detection for bottleneck isolation and unified LOT validation/defect reclassification for Excel (.xlsx)/CSV export.'),
+        t('독립 저장소 및 재현 가능한 타이밍/메모리 로그가 없어 속도·메모리 절감률은 주장하지 않습니다.', 'No standalone repository or timing/memory benchmark log is retained, so speedup and memory percentages are omitted.'),
       ]},
     ],
     figures: [
@@ -191,16 +214,15 @@ const projects = [
     ],
   },
   {
-    title: t('LLM Alignment & Domain Fine-Tuning Research', 'LLM Alignment & Domain Fine-Tuning Research'),
-    meta: t('역할 제1저자·주도 연구 | 핵심 기술 Python · PyTorch · Gemma · Unsloth · SFT · DPO · QLoRA · LLM-as-a-Judge', 'Role First author / lead researcher | Core Python · PyTorch · Gemma · Unsloth · SFT · DPO · QLoRA · LLM-as-a-Judge'),
+    title: t('LLM Alignment, On-Device TLS & Domain Fine-Tuning Research', 'LLM Alignment, On-Device TLS & Domain Fine-Tuning Research'),
+    meta: t('역할 제1저자·공동연구 (2024–2026) | 핵심 기술 Python · PyTorch · Jetson Orin Nano · YOLOv11n · Gemma · SFT/DPO · LoRA', 'Role First Author / Co-Researcher (2024–2026) | Core Python · PyTorch · Jetson Orin Nano · YOLOv11n · Gemma · SFT/DPO · LoRA'),
     sections: [
-      { title: t('1. Instruction-Tuned LLM DPO Alignment', '1. Instruction-Tuned LLM DPO Alignment'), bullets: [
-        t('Gemma-4-2B-it 모델에 7,000+ SFT 데이터와 약 1,200개 선호도 쌍을 순차 적용하고 200개 평가 문항을 구성했습니다.', 'Applied 7,000+ SFT examples and about 1,200 preference pairs to Gemma-4-2B-it, then evaluated on 200 prompts.'),
-        t('Base·SFT·DPO를 동일 prompt/seed의 LLM-as-a-Judge 매트릭스로 비교해 모델 간 trade-off를 기록했습니다.', 'Compared Base, SFT, and DPO models with an LLM-as-a-Judge matrix under shared prompts and seeds.'),
+      { title: t('1. LLM Alignment & Domain Fine-Tuning (2026 금상 · 2025 은상)', '1. LLM Alignment & Domain Fine-Tuning (2026 Gold · 2025 Silver)'), bullets: [
+        t('2026 KIIT 하계 금상(제1저자): Gemma-4-E2B-it에 7,000+ SFT와 ~1,200 DPO 쌍을 순차 적용해 200문항(자동 8/15/15, GPT-5-mini 종합 128/3/10·동점 59)으로 이미 정렬된 모델에 대한 추가 DPO의 한계를 실증했습니다.', '2026 KIIT Summer Gold (1st Author): Evaluated sequential SFT (7,000+) & DPO (~1,200 pairs) on Gemma-4-E2B-it across 200 samples (8/15/15 auto; 128/3/10 GPT-5-mini).'),
+        t('2025 KIIT 하계 은상: 건강·식단 문헌 JSONL Q&A 구축 및 Unsloth LoRA 경량 파인튜닝 수행 (KCI 등재 논문 2편 별도 완주: 2026.10 제1저자 · 2025.04 제2저자).', '2025 KIIT Summer Silver: Curated health-literature JSONL Q&A and fine-tuned Gemma with Unsloth LoRA (plus 2 KCI journal publications: Oct 2026 1st author, Apr 2025 2nd author).'),
       ]},
-      { title: t('2. Slow-Aging Domain Fine-Tuning', '2. Slow-Aging Domain Fine-Tuning'), bullets: [
-        t('의학·건강 훈련 데이터와 QLoRA 미세조정을 구성하고 논문에서 5개 문항 평균 80.8% fine-tuned 선호를 보고했습니다.', 'Built a medical/health dataset and QLoRA fine-tuning flow; the paper reports 80.8% average preference for the fine-tuned model across five questions.'),
-        t('참여자 수와 raw vote가 보고되지 않아 해당 수치를 사용자 평가 일반화로 확대하지 않습니다.', 'Participant count and raw votes were not reported, so the preference result is not generalized beyond the paper.'),
+      { title: t('2. 온디바이스 AI TLS 추론 성능 분석 (2025 KIIT 추계 공저)', '2. On-Device AI HTTPS/TLS Inference Analysis (2025 KIIT Fall Co-Author)'), bullets: [
+        t('Jetson Orin Nano(YOLOv11n) 환경에서 5종 HTTPS/TLS 암호화 알고리즘을 통제 비교해 CHACHA20-POLY1305(3.69 FPS) vs AES-128-GCM(3.13 FPS, 15.6 ms RTT) 간 FPS 최대 17.9%·RTT 12% 차이를 규명했습니다.', 'Benchmarked 5 HTTPS/TLS cipher suites on Jetson Orin Nano (YOLOv11n), measuring up to 17.9% FPS and 12% RTT variance.'),
       ]},
     ],
     figures: [
@@ -209,38 +231,50 @@ const projects = [
     ],
   },
   {
-    title: t('ChwieolUp-AI — 채용 메일 분석 및 면접 회고 질문 생성 AI 서버', 'ChwieolUp-AI — Recruiting Email Analysis & Interview Reflection Server'),
-    meta: t('역할 AI Engineer / AI 서버 담당 | 핵심 기술 Python · FastAPI · Ollama · Gemma · Pydantic v2 · Docker · Ubuntu', 'Role AI Engineer / AI server owner | Core Python · FastAPI · Ollama · Gemma · Pydantic v2 · Docker · Ubuntu'),
+    title: t('Offline RAG (dograc v0.3.3, 2026 동상) & ChwieolUp-AI', 'Offline RAG (dograc v0.3.3, 2026 Bronze) & ChwieolUp-AI'),
+    meta: t('역할 단독/AI 서버 담당 | 핵심 기술 .NET 10 · WPF · FastAPI · Qdrant · Ollama · Pydantic v2 · Docker', 'Role Solo / AI Server Owner | Core .NET 10 · WPF · FastAPI · Qdrant · Ollama · Pydantic v2 · Docker'),
     sections: [
-      { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [t('비정형 채용 메일을 구조화하고 Spring Boot 백엔드가 안정적으로 소비할 수 있는 엄격한 JSON 스키마 출력이 필요했습니다.', 'Unstructured recruiting email had to be classified into strict JSON that a Spring Boot backend could consume reliably.')]},
-      { title: t('2. 시스템 구현 및 검증', '2. Implementation & Validation'), bullets: [
-        t('Ollama 요청에 think: false를 강제해 사고 체인 노출을 차단하고 Pydantic v2로 입력·출력 스키마를 검증했습니다.', 'Forced think: false on Ollama requests to suppress chain-of-thought exposure and validated input/output with Pydantic v2.'),
-        t('Ubuntu Server에서 Docker/Docker Compose로 배포하고 저장된 19개 pytest 함수로 분류·요약·회고 질문·스키마 경로를 검증했습니다.', 'Deployed with Docker Compose on Ubuntu Server and retained 19 pytest functions covering classification, summary, reflection questions, and schemas.'),
-        t('재현 가능한 지연·정확도 benchmark는 미보유 상태입니다.', 'Reproducible latency and accuracy benchmarks are not yet retained.'),
+      { title: t('1. dograc v0.3.3 — Zero-Data-Egress 로컬 RAG (2026 KIIT 추계 동상)', '1. dograc v0.3.3 — Zero-Data-Egress Offline RAG (2026 KIIT Fall Bronze)'), bullets: [
+        t('사내 규정·계약·특허 문서를 외부 전송 없이 질의응답·인라인 인용 감사하도록 초기 Python/Next.js 프로토타입을 네이티브 .NET 10 WPF + 비동기 FastAPI + Qdrant/PostgreSQL/SQLite 폴백으로 통합했습니다.', 'Consolidated an early Python/Next.js UI into a native .NET 10 WPF app with async FastAPI and Qdrant/PostgreSQL/SQLite fallback for zero-egress citation auditing.'),
+        t('WebView2 PDF 근거 미리보기·External/Managed 서비스 오케스트레이션·Velopack 자동 업데이트를 구현하고, 50 xUnit + 68 pytest 검증 및 20문항 벤치마크(qwen2.5:7b + bge-m3)에서 트랩 거절 5/5(100%), 근거 미지원 주장 0.0%, 충실도 73.3%를 기록했습니다.', 'Implemented WebView2 PDF evidence preview, service orchestration, and Velopack auto-updates; verified with 50 xUnit + 68 pytest and 5/5 trap refusal / 0.0% unsupported claims / 73.3% faithfulness.'),
+      ]},
+      { title: t('2. ChwieolUp-AI — FastAPI · Ollama · Docker 서빙', '2. ChwieolUp-AI — FastAPI · Ollama · Docker Serving'), bullets: [
+        t('비정형 채용 메일의 전형 명칭 변칙을 처리하기 위해 사용자 정의 전형 메타데이터 동적 주입과 근거(reason/evidence) 반환을 설계하고, Ollama think: false 강제 및 Pydantic v2 계약 검증·보수적 후처리로 Spring Boot 백엔드 연동을 구현했습니다.', 'Designed dynamic user-stage metadata injection with reason/evidence output, forced think: false, and Pydantic v2 validation for Spring Boot integration.'),
+        t('Ubuntu Server 24.04 LTS에서 Docker/Docker Compose로 배포하고 19개 pytest 함수(메일 분류·칸반 추천·회고 질문·폴백)로 계약을 검증했습니다(재현 지연/정확도 벤치마크 미보유).', 'Deployed on Ubuntu Server 24.04 via Docker Compose and verified with 19 pytest functions covering classification, Kanban, reflection questions, and fallbacks.'),
       ]},
     ],
     figures: [
-      ['chwieolup_ai_main.png', t('FastAPI·Docker AI 서버 구조', 'FastAPI and Docker AI-server architecture')],
-      ['chwieolup_ai_mail_classify.png', t('비정형 채용 메일 분류 및 근거 반환', 'Recruiting-email classification and evidence output')],
+      ['dograc_chat_evidence.png', t('dograc 인라인 인용 및 PDF 근거 감사 UI', 'dograc inline citation & PDF audit UI')],
+      ['chwieolup_ai_main.png', t('ChwieolUp-AI FastAPI·Docker 서빙 구조', 'ChwieolUp-AI FastAPI & Docker serving architecture')],
     ],
   },
   {
-    title: t('Validation Registry — 정량 성과, 증빙 등급 및 검증 현황', 'Validation Registry — Metrics, Evidence Tiers & Open Gaps'),
-    meta: t('기준 확인 가능한 수치와 추가 검증이 필요한 항목을 분리하여 허위·과장 없이 기록', 'Policy Separate verified implementation, reported results, and open validation gaps'),
-    registry: [
-      ['AlignmentLab', t('7계열·6모델·12구성·3경로; synthetic Local Warp p50 5.80 ms', '7 families · 6 models · 12 configs · 3 paths; synthetic Local Warp p50 5.80 ms'), 'Document-Reported', t('raw log/repo 재감사·real GT', 'Re-audit raw logs/repo; real GT')],
-      ['Micro-Pipette OCR', 'TensorRT 300 ms → 80 ms (−73.3%, 3.75×)', 'User-Confirmed', t('사용자 실측 원본', 'Retain measurement record')],
-      ['Vision Platform', t('7개 호기·21대 PC·3개월 현장 운용', '7 machines · 21 PCs · 3 months'), 'User-Confirmed', 'p50/p95'],
-      ['Universal AVI / HALCON', '330 candidates 76.3→44.8 ms (−41%); 288 bit-identical', 'Audit-Confirmed', 'bf87e22'],
-      ['PatchCore Edge AI', '15-cat 0.9833/0.9798 AUROC; bottle 28.43×; 4,000 frames', 'Repo-Reported', t('raw results 보관', 'Archive raw results')],
-      ['SEM Analyzer', '51 methods / 59 cases; handoff 59/59', 'Repo-Reported', t('TRX·real SEM 필요', 'TRX / real SEM needed')],
-      ['VideoOCR', '18 xUnit groups; local ONNX; Velopack v1.0.0', 'Repo-Confirmed', t('실영상 metric 필요', 'Real-video metrics')],
-      ['Q-Log Analyzer', t('streaming·IQR·집계·Excel/CSV 구현', 'Streaming, IQR, aggregation, Excel/CSV'), 'Impl-Only', t('시간·메모리 benchmark', 'Timing/memory benchmark')],
-      ['DPO Alignment', '7,000+ SFT / ~1,200 DPO; judge matrix', 'Paper-Reported', t('prompt/seed 보관', 'Retain prompts/seeds')],
-      ['ChwieolUp-AI', 'think:false; Pydantic v2; 19 pytest', 'Impl-Only', t('지연·정확도 미보유', 'Latency/accuracy missing')],
-      ['DINO Experiment Lab', t('encoder·head·PCA·recipe pipeline 구현', 'Encoder, head, PCA, recipe pipeline'), 'In Progress', t('현장 데이터 정량 비교 중', 'Field-data evaluation')],
+    title: t('Technical Summary, Publications & Credentials', 'Technical Summary, Publications & Credentials'),
+    meta: t('이민우 (Minwoo Lee) · 계측·검사 비전 알고리즘 / 실시간 C++ / Edge AI R&D', 'Minwoo Lee · Metrology & Inspection Algorithms / Real-Time C++ / Edge AI R&D'),
+    sections: [
+      { title: t('1. 핵심 R&D 역량 요약 (Core Engineering Capabilities)', '1. Core Engineering Capabilities'), bullets: [
+        t('계측 · 기하 정합: C++20/Qt6 영상 정합(7계열·6모델·12구성), HALCON 특징 백엔드 최적화, 저대비 SEM Watershed·Feret 캘리브레이션 계측.', 'Metrology & Registration: C++20/Qt6 image registration (7 families, 6 models, 12 configs), HALCON feature-backend optimization, and SEM Watershed/Feret metrology.'),
+        t('실시간 C++ · 분산 설비 플랫폼: C++/MFC 검사 파이프라인 확장, Windows Named Pipe IPC·WebSocket·DLL 연동, 원자적 모델 교체 및 로그 I/O 격리(7개 호기·21대 PC 3개월 현장 운용).', 'Real-Time C++ & Systems: C++/MFC pipeline extensions, Windows Named Pipe IPC/WebSocket/DLL integration, atomic model replacement, and log I/O isolation across 7 machines (21 PCs) for 3 months.'),
+        t('Edge AI · 추론 최적화: TensorRT 변환(300→80 ms, 3.75×), PatchCore C++17·비동기 타일 CUDA k-NN(28.43× 가속, 0.9833 AUROC), 로컬 ONNX Runtime 및 Zero-Data-Egress RAG.', 'Edge AI & Optimization: TensorRT deployment (300→80 ms, 3.75×), PatchCore C++17 + async tiled CUDA k-NN (28.43× speedup, 0.9833 AUROC), local ONNX Runtime, and offline RAG.'),
+      ]},
     ],
-    note: t('공개 가드레일: AlignmentLab의 약 179×는 합성 correction-only 비교이며 생산 speedup이 아닙니다. FAI 정밀 계측은 아직 수행하지 않아 제외했습니다. DINO Experiment Lab은 진행 중이며 성능 수치를 공개하지 않습니다. 내부 소스·고객/설비 식별자·raw 생산 데이터는 포함하지 않습니다.', 'Disclosure guardrails: AlignmentLab ~179× is a synthetic correction-only comparison, not production speedup. FAI precision metrology has not been performed and is excluded. DINO Experiment Lab remains in progress with no performance claim. Internal source, customer/equipment identifiers, and raw production data are omitted.'),
+    table: { title: t('2. 주요 프로젝트 및 정량 성과 요약 (Project & Benchmark Summary)', '2. Project & Benchmark Summary'), headers: [t('프로젝트', 'Project'), t('핵심 아키텍처 및 구현', 'Architecture & Implementation'), t('주요 성과', 'Measured Result')], rows: [
+      ['AlignmentLab', t('C++20/Qt6 7계열·6모델·12구성·3보정 경로', 'C++20/Qt6 7 families, 6 models, 12 configs'), t('합성 4096² Local Warp p50 5.80 ms', 'Synthetic 4096² Local Warp p50 5.80 ms')],
+      ['Industrial Vision SW', t('C++/MFC ROI·Variation 통합, HALCON share+batch', 'C++/MFC ROI/Variation, HALCON share+batch'), t('330후보 p50 76.3→44.8 ms (41%↓, 288 bit-identical)', '330-cand p50 76.3→44.8 ms (41%↓, 288 bit-identical)')],
+      ['Vision Platform', t('Named Pipe IPC · WebSocket · HDBSCAN/KDE · DINOv2/v3', 'Named Pipe IPC, WebSocket, HDBSCAN/KDE, DINOv2/v3'), t('7개 호기(21대 PC) 3개월 현장 운용 · UI 프리징 해소', '7 machines (21 PCs) 3-mo live · UI-freeze zero')],
+      ['PatchCore Edge AI', t('ONNX/TensorRT C++17 · Coreset · 비동기 타일 CUDA', 'ONNX/TensorRT C++17, Coreset, async tiled CUDA'), t('MVTec 15종 0.9833 AUROC · bottle 28.43× · 4,000프레임', '15-cat 0.9833 AUROC · bottle 28.43× · 4,000 frames')],
+      ['Micro-Pipette OCR', t('YOLO ROI + Custom CNN + PaddleOCR + TensorRT + 모터 제어', 'YOLO ROI + Custom CNN + PaddleOCR + TensorRT + Motor Control'), t('실시간 영상 인식 300→80 ms (73.3%↓, 3.75×)', 'Video recognition 300→80 ms (73.3%↓, 3.75×)')],
+      ['SEM & VideoOCR', t('CLAHE·Watershed·Feret 계측 / 4-Layer 로컬 ONNX OCR', 'CLAHE/Watershed/Feret / 4-Layer local ONNX OCR'), t('51 xUnit (L1–L5 F1>0.70) / 18 xUnit · Velopack v1.0.0', '51 xUnit (L1–L5 F1>0.70) / 18 xUnit · Velopack v1.0.0')],
+      ['LLM & Offline RAG', t('Gemma SFT·DPO / dograc 로컬 RAG / On-Device TLS 분석', 'Gemma SFT·DPO / dograc Offline RAG / On-Device TLS'), t('2026 금상 / 트랩 거절 5/5 (환각 0.0%) / TLS 17.9% FPS 차이', '2026 Gold / 5/5 trap refusal (0.0% halluc.) / 17.9% TLS var')],
+    ]},
+    extraSection: {
+      title: t('3. 학술 성과 · 학력 및 자격 (Publications, Awards & Credentials)', '3. Publications, Awards & Credentials'),
+      bullets: [
+        t('KCI 등재 논문 2편: 2026.10 한국정보기술학회논문지 Vol.24 No.10 (제1저자) · 2025.04 Vol.23 No.4 (제2저자).', '2 KCI Journal Publications: Oct 2026 Journal of KIIT Vol. 24 No. 10 (1st Author) & Apr 2025 Vol. 23 No. 4 (2nd Author).'),
+        t('학술대회 수상: 2026 KIIT 하계 금상(제1저자 · DPO 한계 분석) · 2025 KIIT 하계 은상(도메인 LLM) · 2026/2024 KIIT 추계 동상.', 'KIIT Conference Awards: 2026 Summer Gold (1st Author), 2025 Summer Silver, 2026 & 2024 Fall Bronze.'),
+        t('학력·자격·어학: 국립금오공과대학교 컴퓨터공학과 학사(3.86/4.5, 2027.02 예정) · 정보처리기사 · 빅데이터분석기사 · ADsP · TOEIC Speaking IH(140) · 육군 병장 만기전역.', 'Education & Certs: B.S. Computer Engineering, Kumoh National Institute of Technology (3.86/4.5, Exp. Feb 2027) · Engineer Info Processing · Big Data Analysis · ADsP · TOEIC Speaking IH (140).'),
+      ],
+    },
   },
 ];
 
@@ -251,27 +285,35 @@ const renderTable = (table, lang) => table ? `<section class="result"><h2>${esc(
 const renderFigures = (figures, lang) => figures ? `<div class="figures count-${figures.length}">${figures.map(([name, caption, wide]) => `<figure class="${wide ? 'wide' : ''}"><img src="${asset(name)}"><figcaption>${esc(localize(caption, lang))}</figcaption></figure>`).join('')}</div>` : '';
 
 const renderPage = (project, lang, index) => {
+  const extra = project.extraSection ? `<section style="margin-top:3.5mm"><h2>${esc(localize(project.extraSection.title, lang))}</h2><ul>${project.extraSection.bullets.map((x) => `<li>${esc(localize(x, lang))}</li>`).join('')}</ul></section>` : '';
   const body = project.registry
     ? `<table class="registry"><thead><tr><th>${lang === 'ko' ? '프로젝트 / 영역' : 'Project / Area'}</th><th>${lang === 'ko' ? '확인된 수치 및 구현 사실' : 'Verified result or implementation'}</th><th>${lang === 'ko' ? '증빙 등급' : 'Evidence tier'}</th><th>${lang === 'ko' ? '비고 / 다음 액션' : 'Next action'}</th></tr></thead><tbody>${project.registry.map((row) => `<tr>${row.map((x) => `<td>${esc(localize(x, lang))}</td>`).join('')}</tr>`).join('')}</tbody></table>`
-    : `${project.sections.map((section) => `<section><h2>${esc(localize(section.title, lang))}</h2><ul>${section.bullets.map((x) => `<li>${esc(localize(x, lang))}</li>`).join('')}</ul></section>`).join('')}${project.flow ? `<div class="flow">${project.flow.map((x, i) => `<div>${esc(x).replace('\n', '<small>')}</small></div>${i < project.flow.length - 1 ? '<span>→</span>' : ''}`).join('')}</div>` : ''}${renderTable(project.table, lang)}${renderFigures(project.figures, lang)}`;
-  return `<article class="page"><div class="content"><header><h1>${esc(localize(project.title, lang))}</h1><p>${esc(localize(project.meta, lang))}</p></header>${body}${project.note ? `<aside>${esc(localize(project.note, lang))}</aside>` : ''}</div><footer><span>${lang === 'ko' ? '이민우 (Minwoo Lee)' : 'Minwoo Lee'} · Evidence-Verified Technical Portfolio</span><span>Page ${index + 1} / ${projects.length}</span></footer></article>`;
+    : `${project.sections.map((section) => `<section><h2>${esc(localize(section.title, lang))}</h2><ul>${section.bullets.map((x) => `<li>${esc(localize(x, lang))}</li>`).join('')}</ul></section>`).join('')}${project.flow ? `<div class="flow">${project.flow.map((x, i) => `<div>${esc(x).replace('\n', '<small>')}</small></div>${i < project.flow.length - 1 ? '<span>→</span>' : ''}`).join('')}</div>` : ''}${renderTable(project.table, lang)}${extra}${renderFigures(project.figures, lang)}`;
+  return `<article class="page"><div class="content"><header><h1>${esc(localize(project.title, lang))}</h1><p>${esc(localize(project.meta, lang))}</p></header>${body}${project.note ? `<aside>${esc(localize(project.note, lang))}</aside>` : ''}</div><footer><span>${lang === 'ko' ? '이민우 (Minwoo Lee)' : 'Minwoo Lee'} · Technical R&amp;D Portfolio</span><span>Page ${index + 1} / ${projects.length}</span></footer></article>`;
 };
 
 const css = `
-*{box-sizing:border-box} @page{size:A4;margin:0} html,body{margin:0;padding:0;background:#ddd;font-family:'Noto Sans KR','Malgun Gothic',Arial,sans-serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page{position:relative;width:210mm;height:297mm;padding:15mm 18mm 17mm;background:#fff;page-break-after:always;overflow:hidden}.page:last-child{page-break-after:auto}.content{height:258mm;overflow:hidden}
-header{border-bottom:.45mm solid #111;padding-bottom:2mm;margin-bottom:4mm}h1{margin:0;font-size:14.5pt;line-height:1.18;letter-spacing:-.03em}header p{margin:1.2mm 0 0;font-size:7.2pt;line-height:1.45;color:#444}
-section{margin:0 0 3.2mm}h2{margin:0 0 1.6mm;padding-bottom:.8mm;border-bottom:.2mm solid #aaa;font-size:9.3pt;line-height:1.25}ul{margin:0;padding-left:4.2mm}li{margin:0 0 .8mm;font-size:7.65pt;line-height:1.45;color:#222}
-table{width:100%;border-collapse:collapse;font-size:7pt;line-height:1.35}th{padding:1.5mm 1.4mm;text-align:left;border-top:.4mm solid #111;border-bottom:.35mm solid #111;background:#f5f5f5;font-weight:800}td{padding:1.35mm 1.4mm;border-bottom:.18mm solid #bbb;vertical-align:top}.registry{font-size:6.7pt}.registry th,.registry td{padding:1.3mm 1.2mm}
-.figures{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:3mm}.figures .wide{grid-column:1/-1}.figures.count-3 figure:not(.wide){height:38mm}.figures.count-3 .wide{height:47mm}.figures.count-4 figure{height:37mm}figure{display:flex;flex-direction:column;margin:0;height:48mm;border:.18mm solid #bbb;background:#fff;overflow:hidden}figure img{width:100%;min-height:0;flex:1;object-fit:contain}figcaption{padding:1.1mm;border-top:.18mm solid #ccc;text-align:center;font-size:6.5pt;color:#666}
-aside{margin-top:3mm;padding:2.2mm 2.7mm;border-left:.7mm solid #333;background:#f4f4f4;font-size:6.8pt;line-height:1.45;color:#333}.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:2mm;align-items:center;margin:4mm 0}.flow div{padding:3mm 2mm;border:.25mm solid #777;text-align:center;font-size:7.2pt;font-weight:750}.flow small{display:block;margin-top:1mm;font-size:6.4pt;font-weight:450;color:#555}.flow span{text-align:center;color:#555}
-footer{position:absolute;left:18mm;right:18mm;bottom:8mm;display:flex;justify-content:space-between;padding-top:2mm;border-top:.18mm solid #aaa;font-size:6.4pt;color:#666}
+*{box-sizing:border-box} @page{size:A4;margin:0} html,body{margin:0;padding:0;background:#ddd;font-family:'Gothic A1','Noto Sans KR','Malgun Gothic',Arial,sans-serif;color:#111;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:210mm;height:297mm;padding:14mm 17mm 16mm;background:#fff;page-break-after:always;overflow:hidden}.page:last-child{page-break-after:auto}.content{height:260mm;overflow:hidden}
+header{border-bottom:.45mm solid #111;padding-bottom:2mm;margin-bottom:3.8mm}h1{margin:0;font-size:14.5pt;line-height:1.2;letter-spacing:-.03em}header p{margin:1.2mm 0 0;font-size:7.6pt;line-height:1.45;color:#444}
+section{margin:0 0 3.5mm}h2{margin:0 0 1.8mm;padding-bottom:.8mm;border-bottom:.2mm solid #aaa;font-size:9.8pt;line-height:1.25}ul{margin:0;padding-left:4.4mm}li{margin:0 0 1.15mm;font-size:8.35pt;line-height:1.48;color:#222}
+table{width:100%;border-collapse:collapse;font-size:7.6pt;line-height:1.38}th{padding:1.6mm 1.5mm;text-align:left;border-top:.4mm solid #111;border-bottom:.35mm solid #111;background:#f5f5f5;font-weight:800}td{padding:1.45mm 1.5mm;border-bottom:.18mm solid #bbb;vertical-align:top}.registry{font-size:7.1pt}.registry th,.registry td{padding:1.35mm 1.25mm}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:3mm;align-items:start}.figures .wide{grid-column:1/-1}
+figure{margin:0;padding:1.5mm;border:.18mm solid #bbb;background:#fff;break-inside:avoid}
+figure img{width:100%;height:auto;max-height:46mm;object-fit:contain;display:block}
+.figures.count-1 figure img,.figures .wide img{max-height:54mm}
+.figures.count-3 figure:not(.wide) img{max-height:36mm}
+.figures.count-4 figure img{max-height:35mm}
+figcaption{padding-top:1.1mm;margin-top:1.1mm;border-top:.18mm solid #ddd;text-align:center;font-size:6.9pt;color:#555}
+aside{margin-top:3mm;padding:1.8mm 0;border-top:.18mm solid #ccc;border-bottom:.18mm solid #ccc;background:transparent;font-size:7.2pt;line-height:1.45;color:#555}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:2mm;align-items:center;margin:4mm 0}.flow div{padding:3.2mm 2mm;border:.25mm solid #777;text-align:center;font-size:7.6pt;font-weight:750}.flow small{display:block;margin-top:1mm;font-size:6.7pt;font-weight:450;color:#555}.flow span{text-align:center;color:#555}
+footer{position:absolute;left:17mm;right:17mm;bottom:8mm;display:flex;justify-content:space-between;padding-top:2mm;border-top:.18mm solid #aaa;font-size:6.8pt;color:#666}
 `;
 
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--allow-file-access-from-files', '--disable-gpu'] });
 try {
   for (const lang of ['ko', 'en']) {
-    const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>${css}</style></head><body>${projects.map((project, index) => renderPage(project, lang, index)).join('')}</body></html>`;
+    const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>${css}</style></head><body>${projects.map((project, index) => renderPage(project, lang, index)).join('')}</body></html>`;
     const page = await browser.newPage();
     const errors = [];
     page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
