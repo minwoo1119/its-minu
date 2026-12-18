@@ -90,16 +90,16 @@ export const awardsData: AwardItem[] = [
   {
     id: 'kiit-edge-ocr-2025',
     badge: {
-      ko: '산학연계 · 공저',
-      en: 'Industry-Acad · Co-Author',
+      ko: '산학연계 · 환경구축',
+      en: 'Industry-Acad · Testbed',
     },
     title: {
-      ko: '2025 ETRI 산학연계 과제(25ZD1170) · KIIT 추계 온디바이스 AI 논문 공저',
-      en: '2025 ETRI Industry-Academic Project & KIIT Fall On-Device AI Paper',
+      ko: '2025 ETRI 산학연계 과제(25ZD1170) · Jetson Orin Nano 실험 환경 구축',
+      en: '2025 ETRI Industry-Academic Project & Jetson Orin Nano Testbed Setup',
     },
     subtitle: {
-      ko: '마이크로피펫 실시간 OCR·모터 제어 파이프라인 개발 및 온디바이스 HTTPS/TLS 추론 성능 분석 공저',
-      en: 'Micro-Pipette Real-Time OCR & Motor Control Pipeline + On-Device HTTPS/TLS Inference Analysis (Co-Author)',
+      ko: '마이크로피펫 실시간 OCR·모터 제어 파이프라인 개발 및 온디바이스 AI 실험 환경(Jetson·AI 모델) 구축 지원',
+      en: 'Micro-Pipette Real-Time OCR & Motor Control + Jetson Orin Nano Experimental Environment Setup (Co-Author)',
     },
     organization: {
       ko: '한국전자통신연구원(ETRI) 산학연계 · KIIT · Jetson Orin Nano',
@@ -107,10 +107,10 @@ export const awardsData: AwardItem[] = [
     },
     date: '2025.11',
     description: {
-      ko: '산학연계 과제에서 YOLO+CNN+PaddleOCR 기반 마이크로피펫 인식 및 모터 제어 로직을 담당하고 TensorRT 최적화로 지연을 300ms→80ms(73.3%↓) 단축했으며, Jetson Orin Nano 온디바이스 TLS 추론 성능 분석 논문에 공저자로 참여했습니다.',
-      en: 'Owned YOLO+CNN+PaddleOCR micro-pipette recognition and motor control logic (cutting latency 300ms→80ms via TensorRT), and co-authored a Jetson Orin Nano on-device HTTPS/TLS inference study.',
+      ko: '산학연계 과제에서 YOLO+CNN+PaddleOCR 기반 마이크로피펫 인식 및 모터 제어 로직을 담당하고 TensorRT 최적화로 지연을 300ms→80ms(73.3%↓) 단축했으며, 연구실 온디바이스 AI 연구용 Jetson Orin Nano 및 AI 모델 실험 환경 세팅을 지원해 공저자로 참여했습니다.',
+      en: 'Owned YOLO+CNN+PaddleOCR micro-pipette recognition and motor control logic (cutting latency 300ms→80ms via TensorRT), and set up Jetson Orin Nano hardware and AI model testbeds for lab research (co-author).',
     },
-    tags: ['ETRI 25ZD1170', 'TensorRT', 'Motor Control', 'Jetson Orin Nano', 'YOLOv11n'],
+    tags: ['ETRI 25ZD1170', 'TensorRT', 'Motor Control', 'Jetson Orin Nano'],
   },
   {
     id: 'kiit-silver-2025',

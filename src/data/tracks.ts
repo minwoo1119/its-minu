@@ -1018,8 +1018,8 @@ export const tracksData: Record<TrackId, TrackData> = {
           en: '2026 KIIT Summer Gold Award (1st Author, DPO Alignment) & 2026 KIIT Fall Bronze Award (Offline Local RAG)',
         },
         {
-          ko: '2025 KIIT 하계 은상 (저속노화 도메인 LLM) / 2025 ETRI 산학(마이크로피펫 OCR·모터 제어) & 추계 공저(On-Device TLS 추론) / 2024 추계 동상 (제1저자)',
-          en: '2025 KIIT Summer Silver (Domain LLM), 2025 ETRI Micro-Pipette OCR & Motor Control / Fall Co-Author (On-Device TLS), & 2024 Fall Bronze (1st Author)',
+          ko: '2025 KIIT 하계 은상 (저속노화 도메인 LLM) / 2025 ETRI 산학(마이크로피펫 OCR·모터 제어, Jetson 실험 환경 세팅) / 2024 추계 동상 (제1저자)',
+          en: '2025 KIIT Summer Silver (Domain LLM), 2025 ETRI Micro-Pipette OCR, Motor Control & Jetson Testbed Setup, & 2024 Fall Bronze (1st Author)',
         },
         {
           ko: 'KCI 등재 학술지 논문 2편 게재 (2026.10 제1저자 Vol. 24 No. 10 / 2025.04 제2저자 Vol. 23 No. 4)',

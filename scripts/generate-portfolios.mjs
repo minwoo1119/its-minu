@@ -214,15 +214,16 @@ const projects = [
     ],
   },
   {
-    title: t('LLM Alignment, On-Device TLS & Domain Fine-Tuning Research', 'LLM Alignment, On-Device TLS & Domain Fine-Tuning Research'),
-    meta: t('역할 제1저자·공동연구 (2024–2026) | 핵심 기술 Python · PyTorch · Jetson Orin Nano · YOLOv11n · Gemma · SFT/DPO · LoRA', 'Role First Author / Co-Researcher (2024–2026) | Core Python · PyTorch · Jetson Orin Nano · YOLOv11n · Gemma · SFT/DPO · LoRA'),
+    title: t('LLM Alignment & Domain Fine-Tuning Research (KIIT 금상 · 은상 · KCI 2편)', 'LLM Alignment & Domain Fine-Tuning Research (KIIT Gold · Silver · 2 KCI Papers)'),
+    meta: t('역할 제1저자·주도 연구 (2024–2026) | 핵심 기술 Python · PyTorch · Gemma · Unsloth · SFT/DPO · QLoRA · Jetson Orin Nano', 'Role First Author / Lead Researcher (2024–2026) | Core Python · PyTorch · Gemma · Unsloth · SFT/DPO · QLoRA · Jetson Orin Nano'),
     sections: [
-      { title: t('1. LLM Alignment & Domain Fine-Tuning (2026 금상 · 2025 은상)', '1. LLM Alignment & Domain Fine-Tuning (2026 Gold · 2025 Silver)'), bullets: [
-        t('2026 KIIT 하계 금상(제1저자): Gemma-4-E2B-it에 7,000+ SFT와 ~1,200 DPO 쌍을 순차 적용해 200문항(자동 8/15/15, GPT-5-mini 종합 128/3/10·동점 59)으로 이미 정렬된 모델에 대한 추가 DPO의 한계를 실증했습니다.', '2026 KIIT Summer Gold (1st Author): Evaluated sequential SFT (7,000+) & DPO (~1,200 pairs) on Gemma-4-E2B-it across 200 samples (8/15/15 auto; 128/3/10 GPT-5-mini).'),
-        t('2025 KIIT 하계 은상: 건강·식단 문헌 JSONL Q&A 구축 및 Unsloth LoRA 경량 파인튜닝 수행 (KCI 등재 논문 2편 별도 완주: 2026.10 제1저자 · 2025.04 제2저자).', '2025 KIIT Summer Silver: Curated health-literature JSONL Q&A and fine-tuned Gemma with Unsloth LoRA (plus 2 KCI journal publications: Oct 2026 1st author, Apr 2025 2nd author).'),
+      { title: t('1. Instruction-Tuned LLM DPO Alignment (2026 KIIT 하계 금상 · 제1저자)', '1. Instruction-Tuned LLM DPO Alignment (2026 KIIT Summer Gold · 1st Author)'), bullets: [
+        t('Gemma-4-E2B-it에 7,000+ SFT 데이터와 ~1,200개 선호도 쌍(Chosen/Rejected)을 순차 적용하고, 200개 평가 문항에 대해 자동 매칭 및 GPT-5-mini LLM-as-a-Judge 평가를 수행했습니다.', 'Sequentially applied 7,000+ SFT examples and ~1,200 preference pairs to Gemma-4-E2B-it, then evaluated 200 prompts via automatic matching and GPT-5-mini LLM-as-a-Judge.'),
+        t('자동 매칭(Base/SFT/DPO 8/15/15) 및 GPT-5-mini 종합 우세(128/3/10, 동점 59) 결과를 통해 이미 정렬된 Instruction-Tuned 모델에 대한 추가 DPO의 한계를 실증했습니다.', 'Demonstrated the limits of extra DPO on already instruction-tuned models via automatic match (8/15/15) and GPT-5-mini overall win counts (128/3/10, 59 ties).'),
       ]},
-      { title: t('2. 온디바이스 AI TLS 추론 성능 분석 (2025 KIIT 추계 공저)', '2. On-Device AI HTTPS/TLS Inference Analysis (2025 KIIT Fall Co-Author)'), bullets: [
-        t('Jetson Orin Nano(YOLOv11n) 환경에서 5종 HTTPS/TLS 암호화 알고리즘을 통제 비교해 CHACHA20-POLY1305(3.69 FPS) vs AES-128-GCM(3.13 FPS, 15.6 ms RTT) 간 FPS 최대 17.9%·RTT 12% 차이를 규명했습니다.', 'Benchmarked 5 HTTPS/TLS cipher suites on Jetson Orin Nano (YOLOv11n), measuring up to 17.9% FPS and 12% RTT variance.'),
+      { title: t('2. Slow-Aging Domain Fine-Tuning (2025 하계 은상) & 연구실 환경 지원', '2. Slow-Aging Fine-Tuning (2025 Summer Silver) & Lab Testbed Setup'), bullets: [
+        t('비정형 건강·식단 문헌을 정제해 도메인 특화 JSONL Q&A 데이터셋을 구축하고 Unsloth LoRA 경량 파인튜닝을 수행했습니다(KCI 등재 논문 2편 별도 완주: 2026.10 제1저자 · 2025.04 제2저자).', 'Curated health-literature JSONL Q&A datasets and fine-tuned Gemma with Unsloth LoRA (plus 2 KCI journal publications: Oct 2026 1st author, Apr 2025 2nd author).'),
+        t('ETRI 산학(25ZD1170) 연구에서는 연구실 온디바이스 AI 실험을 위한 Jetson Orin Nano 하드웨어·AI 모델·실행 환경 세팅을 지원했습니다.', 'In ETRI project 25ZD1170, configured Jetson Orin Nano hardware, experimental AI models, and runtime environments for lab research.'),
       ]},
     ],
     figures: [
@@ -265,7 +266,7 @@ const projects = [
       ['PatchCore Edge AI', t('ONNX/TensorRT C++17 · Coreset · 비동기 타일 CUDA', 'ONNX/TensorRT C++17, Coreset, async tiled CUDA'), t('MVTec 15종 0.9833 AUROC · bottle 28.43× · 4,000프레임', '15-cat 0.9833 AUROC · bottle 28.43× · 4,000 frames')],
       ['Micro-Pipette OCR', t('YOLO ROI + Custom CNN + PaddleOCR + TensorRT + 모터 제어', 'YOLO ROI + Custom CNN + PaddleOCR + TensorRT + Motor Control'), t('실시간 영상 인식 300→80 ms (73.3%↓, 3.75×)', 'Video recognition 300→80 ms (73.3%↓, 3.75×)')],
       ['SEM & VideoOCR', t('CLAHE·Watershed·Feret 계측 / 4-Layer 로컬 ONNX OCR', 'CLAHE/Watershed/Feret / 4-Layer local ONNX OCR'), t('51 xUnit (L1–L5 F1>0.70) / 18 xUnit · Velopack v1.0.0', '51 xUnit (L1–L5 F1>0.70) / 18 xUnit · Velopack v1.0.0')],
-      ['LLM & Offline RAG', t('Gemma SFT·DPO / dograc 로컬 RAG / On-Device TLS 분석', 'Gemma SFT·DPO / dograc Offline RAG / On-Device TLS'), t('2026 금상 / 트랩 거절 5/5 (환각 0.0%) / TLS 17.9% FPS 차이', '2026 Gold / 5/5 trap refusal (0.0% halluc.) / 17.9% TLS var')],
+      ['LLM & Offline RAG', t('Gemma SFT·DPO / dograc Zero-Data-Egress 로컬 RAG', 'Gemma SFT·DPO / dograc Zero-Data-Egress Offline RAG'), t('2026 금상 (200문항) / 트랩 거절 5/5 (환각 0.0%)', '2026 Gold (200-sample) / 5/5 trap refusal (0.0% halluc.)')],
     ]},
     extraSection: {
       title: t('3. 학술 성과 · 학력 및 자격 (Publications, Awards & Credentials)', '3. Publications, Awards & Credentials'),

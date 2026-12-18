@@ -495,10 +495,10 @@ These projects are secondary evidence for system design, product delivery, mobil
 - Topic: Zero-Data-Egress Offline Local-Model RAG System (`dograc`)
 - Organization: Korean Institute of Information Technology
 
-### 2025 ETRI Industry-Academic Project & KIIT Fall Conference (Co-Author)
+### 2025 ETRI Industry-Academic Project & Jetson Testbed Support
 
 - ETRI-Supported Project (`25ZD1170`): Owned YOLO/CNN/PaddleOCR micro-pipette recognition (`300 ms → 80 ms` via TensorRT) and motor control logic. (Note: AprilTag/FastSAM/KCF tracking in the companion paper was implemented by a teammate and is excluded from personal claims.)
-- On-Device AI Security-Inference Study (3rd Author): Quantitative analysis of 5 HTTPS/TLS cipher suites on Jetson Orin Nano (`YOLOv11n`), measuring up to 17.9% FPS and 12% RTT variance.
+- On-Device AI Testbed Setup (3rd Author): Configured Jetson Orin Nano hardware, experimental AI models, and runtime environments to enable lab members' HTTPS/TLS inference benchmarks; the TLS benchmark analysis itself was conducted by lab teammates.
 
 ### 2025 KIIT Summer Conference Silver Award
 
