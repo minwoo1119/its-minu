@@ -105,12 +105,12 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       en: 'Micro-Pipette Detection & OCR System',
     },
     oneLiner: {
-      ko: 'YOLO 객체 탐지, Custom CNN, PaddleOCR 파이프라인과 ONNX Runtime·TensorRT 추론 최적화를 결합한 영상 인식 시스템',
-      en: 'A vision recognition pipeline combining YOLO detection, Custom CNN, and PaddleOCR, optimized with ONNX Runtime and TensorRT.',
+      ko: '회전 로봇 팔 환경에서 YOLO 검출·EfficientNet-B0+PaddleOCR 하이브리드 인식(정확도 98.7%)과 TensorRT 최적화(300→80ms)·폐루프 모터 제어를 통합한 산학연계 비전 시스템',
+      en: 'Industry-academic vision & control system combining YOLO detection, hybrid EfficientNet-B0+PaddleOCR (98.7% accuracy), TensorRT optimization (300→80 ms), and closed-loop motor control.',
     },
     overview: {
-      ko: '학부연구생 시절 수행한 마이크로피펫 분주량 자동 인식 프로젝트입니다. 데이터 수집·라벨링부터 YOLO 객체 탐지, Custom CNN, PaddleOCR 결합 인식 파이프라인 구현, ONNX Runtime 및 TensorRT 기반 추론 최적화까지 수행해 실측 처리 시간을 300ms에서 80ms로 약 73.3% 단축했습니다.',
-      en: 'An undergraduate research project for automated micro-pipette volume recognition. Built the pipeline from dataset labeling and combined YOLO, Custom CNN, and PaddleOCR recognition to ONNX Runtime and TensorRT inference optimization, reducing measured latency from 300ms to 80ms (~73.3% reduction).',
+      ko: '로봇 팔 회전축에 의해 카메라 앞 마이크로피펫이 실시간으로 교체·이동하는 환경에서 분주량을 자동 인식하고 제어한 산학연계 프로젝트입니다. 실험실 실데이터를 직접 수집·라벨링해 YOLO 객체 검출 및 크롭 파이프라인과 EfficientNet-B0 기반 OCR 모델을 학습했으며, 조명 편차 보완을 위해 PaddleOCR을 하이브리드로 결합해 98.7% 정확도를 달성했습니다. 또한 TensorRT 최적화로 지연을 300ms에서 80ms로 단축(73.3%↓)하고, 목표값-현재값 차이 기반 순차 폐루프 모터 제어 로직을 구현했습니다.',
+      en: 'An industry-academic project automating volume readout and dial actuation for moving micro-pipettes rotated by a robotic arm axis. Collected and manually labeled real lab imagery to train a YOLO ROI detector/cropper and an EfficientNet-B0 OCR model, then paired it with PaddleOCR in a hybrid pipeline to handle lighting variance—achieving 98.7% accuracy. Optimized inference with TensorRT (300 ms → 80 ms, 73.3%↓) and implemented closed-loop iterative motor control reducing target-minus-current error.',
     },
     problemStatement: {
       ko: '실험실 및 바이오 공정 환경에서 작업자가 마이크로피펫의 분주량 눈금을 수동으로 확인하면 오독과 작업 병목이 발생합니다. 곡면 투명창의 반사광과 조명 변화 속에서 숫자를 안정적으로 검출·판독하는 동시에, 300ms 수준이던 초기 추론 지연을 실시간 운용 가능한 수준으로 단축해야 했습니다.',
@@ -151,10 +151,10 @@ export const projectsDetailData: ProjectDetailInfo[] = [
       },
       {
         step: '03',
-        title: { ko: 'Custom CNN & PaddleOCR Hybrid Recognition', en: 'Custom CNN & PaddleOCR Hybrid Recognition' },
+        title: { ko: 'EfficientNet-B0 & PaddleOCR Hybrid + Closed-Loop Motor Control', en: 'EfficientNet-B0 & PaddleOCR Hybrid + Closed-Loop Motor Control' },
         description: {
-          ko: '도메인 숫자 분류용 Custom CNN(EfficientNet 계열 비교 실험)과 PaddleOCR를 결합해 분주량 수치 판독',
-          en: 'Combining a domain-trained Custom CNN (with EfficientNet backbone comparisons) and PaddleOCR for numeric readout.',
+          ko: '실데이터 학습 EfficientNet-B0 OCR과 PaddleOCR 하이브리드 결합(정확도 98.7%) 및 목표값-현재값 오차 기반 순차 모터 제어 연동',
+          en: 'Combining lab-trained EfficientNet-B0 OCR with PaddleOCR (98.7% accuracy) and closed-loop target-minus-current iterative motor control.',
         },
       },
       {
@@ -186,8 +186,8 @@ export const projectsDetailData: ProjectDetailInfo[] = [
     },
     teamInfo: { ko: '학부연구생 영상 인식 프로젝트', en: 'Undergraduate Vision Research' },
     contribution: {
-      ko: '피펫 눈금 데이터셋 구축·라벨링, YOLO 객체 탐지, Custom CNN 분류 및 PaddleOCR 결합 파이프라인 구현, ONNX Runtime·TensorRT 추론 최적화를 수행했습니다.',
-      en: 'Handled dataset collection and labeling, YOLO detection, Custom CNN and PaddleOCR hybrid recognition pipeline implementation, and ONNX Runtime/TensorRT inference optimization.',
+      ko: '실험실 실데이터 수집·라벨링, 움직이는 피펫 YOLO 검출·크롭, EfficientNet-B0+PaddleOCR 하이브리드 OCR(98.7%), TensorRT 최적화(300→80ms) 및 오차 기반 모터 제어 로직을 구현했습니다.',
+      en: 'Owned lab dataset collection/labeling, YOLO moving-pipette detection/crop, hybrid EfficientNet-B0+PaddleOCR (98.7%), TensorRT optimization (300→80 ms), and error-driven motor control.',
     },
     images: [
       image('/img/tech/pipet_detection.png', '피펫 눈금 데이터셋 라벨링 및 YOLO 검출 결과', 'Pipette scale labeling and YOLO detection output'),
@@ -303,11 +303,11 @@ export const projectsDetailData: ProjectDetailInfo[] = [
         },
       },
       {
-        label: { ko: '파이프라인 통합', en: 'Pipeline Integration' },
-        value: { ko: 'YOLO + CNN + PaddleOCR', en: 'YOLO + CNN + PaddleOCR' },
+        label: { ko: '하이브리드 OCR 정확도', en: 'Hybrid OCR Accuracy' },
+        value: { ko: '98.7% (EfficientNet-B0 + PaddleOCR)', en: '98.7% (EfficientNet-B0 + PaddleOCR)' },
         description: {
-          ko: '검출·분류·OCR과 엣지 실시간 추론 실행까지 단일 흐름으로 연결',
-          en: 'Connected detection, classification, OCR, and edge inference into one workflow',
+          ko: '실데이터 학습 EfficientNet-B0·PaddleOCR 하이브리드 및 오차 기반 순차 모터 제어 연동',
+          en: 'Lab-trained EfficientNet-B0 + PaddleOCR hybrid with closed-loop error-driven motor control',
         },
       },
     ],

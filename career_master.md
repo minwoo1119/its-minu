@@ -232,22 +232,24 @@ Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, 
 
 #### Problem
 
-- Reflections, curved-window distortion, and small digit regions made pipette-volume recognition unreliable.
-- The original inference path exceeded the response target for interactive use.
+- A robotic arm axis rotated to swap micro-pipettes in front of the camera, requiring real-time detection of moving pipettes alongside reflections, curved-window distortion, and lighting shifts.
+- The original inference path (300 ms) exceeded real-time response targets, and volume adjustment required closed-loop motor control.
 
 #### Design and Implementation
 
-- Built a pipeline combining YOLO region detection, Custom CNN recognition, PaddleOCR, and preprocessing/post-processing.
+- Collected and manually labeled real laboratory image data to train a YOLO detector that locates and crops the moving pipette ROI.
+- Trained an EfficientNet-B0-based OCR model on collected lab data, and combined it in a hybrid pipeline with PaddleOCR to overcome illumination variations.
 - Exported models to ONNX and optimized execution with ONNX Runtime and TensorRT.
+- Implemented closed-loop iterative motor control that sequentially minimizes the error (`target - current` volume) until convergence.
 
 #### Verified Result
 
-- Reduced measured processing latency from 300 ms to 80 ms, a 73.3% reduction and 3.75× speedup.
-- Connected detection, classification, OCR, and optimized inference into one pipeline.
+- Achieved **98.7% OCR accuracy** via the hybrid EfficientNet-B0 + PaddleOCR pipeline (user-confirmed).
+- Reduced measured processing latency from 300 ms to 80 ms, a 73.3% reduction and 3.75× speedup (user-confirmed).
 
 #### English resume bullet
 
-- Engineered a YOLO, Custom CNN, and PaddleOCR vision pipeline and optimized ONNX Runtime/TensorRT execution, reducing measured latency from 300 ms to 80 ms (73.3%, 3.75×).
+- Engineered a YOLO, EfficientNet-B0 + PaddleOCR hybrid recognition (98.7% accuracy) and closed-loop motor-control system for moving robotic-arm pipettes, cutting TensorRT latency from 300 ms to 80 ms (73.3%↓, 3.75×).
 
 ### 7.2 SEM Particle Analyzer
 
@@ -524,7 +526,7 @@ These projects are secondary evidence for system design, product delivery, mobil
 
 ### Tier A — Consistent in active sources
 
-- Micro-Pipette real-time video recognition: user-confirmed 300 ms → 80 ms after TensorRT conversion, a 73.3% reduction and 3.75× speedup.
+- Micro-Pipette real-time video recognition: user-confirmed 98.7% hybrid EfficientNet-B0 + PaddleOCR accuracy, 300 ms → 80 ms after TensorRT conversion (73.3%↓, 3.75×), and closed-loop error-driven motor control.
 - Vision Intelligence Platform: user-confirmed seven inspection machines, three PCs per machine (21 PCs total), operating on field equipment for three months.
 - Universal AVI audit: 330-candidate HALCON feature-backend p50 76.3 ms → 44.8 ms (41%) with bit-identical output across 288 synthetic variants at `bf87e22`.
 - dograc tests: 50 xUnit + 68 pytest.

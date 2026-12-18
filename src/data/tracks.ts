@@ -135,8 +135,8 @@ const allCards = {
       en: 'Micro-Pipette Detection & OCR System',
     },
     description: {
-      ko: '학부연구생 시절 수행한 영상 인식 프로젝트. YOLO 객체 탐지, Custom CNN, PaddleOCR 파이프라인에 ONNX Runtime·TensorRT 추론 최적화를 적용해 실측 처리 시간을 300ms에서 80ms로 약 73.3% 단축했습니다.',
-      en: 'Undergraduate vision research combining YOLO detection, Custom CNN, and PaddleOCR, optimized with ONNX Runtime and TensorRT to reduce measured latency from 300ms to 80ms (~73.3% reduction).',
+      ko: '로봇 팔 회전축으로 교체되는 마이크로피펫 대상 실데이터 직접 라벨링, YOLO 검출·크롭, EfficientNet-B0+PaddleOCR 하이브리드(정확도 98.7%), TensorRT(300→80ms) 및 오차 기반 폐루프 모터 제어 구현.',
+      en: 'Industry-academic vision & control system for moving robotic-arm pipettes: lab-labeled YOLO detection/crop, hybrid EfficientNet-B0+PaddleOCR (98.7% accuracy), TensorRT (300→80 ms), and closed-loop motor control.',
     },
     period: {
       ko: '2025.05 ~ 2026.02',
@@ -995,8 +995,8 @@ export const tracksData: Record<TrackId, TrackData> = {
           tech: 'Python, YOLO, Custom CNN, PaddleOCR, ONNX Runtime, TensorRT, OpenCV',
           bullets: [
             {
-              ko: 'YOLO·Custom CNN·PaddleOCR 파이프라인을 구축하고 ONNX Runtime·TensorRT로 실측 처리 시간 300ms→80ms(73.3%) 단축',
-              en: 'Built a YOLO/CNN/PaddleOCR pipeline and reduced measured latency from 300ms to 80ms (73.3%) using ONNX Runtime and TensorRT.',
+              ko: '로봇 팔 회전축 피펫 대상 실데이터 라벨링, YOLO 크롭, EfficientNet-B0+PaddleOCR 하이브리드(정확도 98.7%), TensorRT 300→80ms 단축 및 오차 기반 폐루프 모터 제어 구현',
+              en: 'Labeled lab data for robotic-arm pipettes; built YOLO crop, hybrid EfficientNet-B0+PaddleOCR (98.7% acc.), TensorRT 300→80ms speedup, and closed-loop motor control.',
             },
           ],
         },

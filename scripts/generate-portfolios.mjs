@@ -135,16 +135,19 @@ const projects = [
     meta: t('역할 단독 개발 | 핵심 기술 Python · YOLO · Custom CNN · PaddleOCR · OpenCV · ONNX Runtime · TensorRT', 'Role Independent development | Core Python · YOLO · Custom CNN · PaddleOCR · OpenCV · ONNX Runtime · TensorRT'),
     sections: [
       { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [
-        t('마이크로피펫의 곡면 유리창 왜곡, 조명 반사광, 미세 눈금·숫자 ROI가 혼재해 일반 OCR 단독 적용 시 오인식이 빈번했습니다.', 'Curved-window distortion, specular glare, and tiny scale/digit ROIs made standalone OCR unreliable.'),
-        t('실시간 영상 스트림에서 탐지·분류·OCR 다단계 모델을 순차 실행할 때 300 ms 지연이 발생해 대화형 응답 기준을 초과했습니다.', 'Sequential multi-stage execution (detection + CNN + OCR) on live video incurred 300 ms latency, exceeding real-time targets.'),
+        t('로봇 팔 회전축에 의해 다른 마이크로피펫이 선택·회전하며 카메라 앞에 위치하는 동적 환경에서, 곡면 유리창 반사광과 조명 편차 속 분주량 숫자를 정확히 인식해야 했습니다.', 'A robotic arm axis rotates to swap micro-pipettes in front of the camera, requiring robust volume readout despite curved-window glare and illumination shifts.'),
+        t('실시간 영상 스트림에서 300 ms 지연이 발생했으며, 인식 결과를 바탕으로 분주량 다이얼을 목표치로 맞추는 모터 제어 로직이 필요했습니다.', 'Live video inference incurred 300 ms latency, and volume adjustment required closed-loop motor control based on recognized values.'),
       ]},
-      { title: t('2. 파이프라인 설계 및 추론 최적화', '2. Pipeline Design & Inference Optimization'), bullets: [
-        t('직접 수집·라벨링한 데이터로 YOLO 피펫·ROI 검출기를 학습해 배경 간섭을 제거하고, ROI 유형별 전처리 후 Custom CNN·PaddleOCR로 분주량을 판독했습니다.', 'Trained a YOLO pipette/ROI detector on directly labeled data to isolate ROIs, then applied ROI preprocessing with Custom CNN and PaddleOCR.'),
-        t('PyTorch 모델을 ONNX로 변환한 뒤 ONNX Runtime과 TensorRT 엔진으로 최적화해 실측 처리 지연을 300 ms에서 80 ms로 73.3%(3.75×) 단축했습니다.', 'Exported PyTorch models to ONNX and compiled TensorRT engines, cutting measured video recognition latency from 300 ms to 80 ms (73.3%, 3.75×).'),
+      { title: t('2. 파이프라인 설계 · 추론 최적화 · 모터 제어', '2. Pipeline Design, TensorRT & Motor Control'), bullets: [
+        t('실험실 실데이터를 직접 수집·라벨링해 YOLO로 움직이는 피펫 ROI를 검출·크롭하고, 실데이터로 학습한 EfficientNet-B0 OCR에 조명 편차 보완용 PaddleOCR을 하이브리드로 결합해 98.7% 정확도를 달성했습니다.', 'Collected and labeled lab data for YOLO ROI detection/cropping, trained an EfficientNet-B0 OCR model, and combined it with PaddleOCR in a hybrid pipeline (98.7% accuracy).'),
+        t('ONNX Runtime·TensorRT 변환으로 추론 지연을 300 ms→80 ms(73.3%↓, 3.75×)로 단축하고, 목표값-현재값 차이(error)를 순차적으로 줄여 수렴시키는 폐루프 모터 제어 로직을 구현했습니다.', 'Optimized inference via ONNX Runtime/TensorRT (300→80 ms, 3.75×) and implemented closed-loop iterative motor control minimizing target-minus-current error.'),
       ]},
     ],
-    table: { title: t('3. 검증 결과', '3. Validation Result'), headers: [t('지표', 'Metric'), t('최적화 전', 'Before'), t('최적화 후', 'After')], rows: [[t('실시간 영상 인식 지연', 'Video recognition latency'), '300 ms', '80 ms (−73.3%, 3.75×)']]},
-    note: t('사용자 실측 확인값입니다. 정확도·데이터 규모·하드웨어·warm-up 조건은 남아 있지 않아 추가 수치를 주장하지 않습니다.', 'User-confirmed measurement. Accuracy, dataset scale, hardware, and warm-up details were not retained; no additional metric is claimed.'),
+    table: { title: t('3. 검증 결과', '3. Validation Result'), headers: [t('지표', 'Metric'), t('최적화 전 / 단일', 'Baseline'), t('최적화 후 / 하이브리드', 'Optimized / Hybrid')], rows: [
+      [t('실시간 영상 인식 지연', 'Video recognition latency'), '300 ms', '80 ms (−73.3%, 3.75×)'],
+      [t('하이브리드 OCR 정확도', 'Hybrid OCR accuracy'), t('조명 편차 영향', 'Illumination-sensitive'), '98.7% (EfficientNet-B0 + PaddleOCR)'],
+    ]},
+    note: t('사용자 실측 확인값(로봇 팔 회전축 피펫 환경, 실데이터 직접 라벨링 · 폐루프 모터 제어 포함).', 'User-confirmed measurements on robotic-arm pipette setup with lab-labeled data and closed-loop motor control.'),
     figures: [
       ['pipet_detection.png', t('YOLO 피펫·ROI 검출', 'YOLO pipette and ROI detection')],
       ['pipet_ocr_inference.png', t('CNN·OCR 결합 인식', 'Hybrid CNN/OCR recognition')],
@@ -264,7 +267,7 @@ const projects = [
       ['Industrial Vision SW', t('C++/MFC ROI·Variation 통합, HALCON share+batch', 'C++/MFC ROI/Variation, HALCON share+batch'), t('330후보 p50 76.3→44.8 ms (41%↓, 288 bit-identical)', '330-cand p50 76.3→44.8 ms (41%↓, 288 bit-identical)')],
       ['Vision Platform', t('Named Pipe IPC · WebSocket · HDBSCAN/KDE · DINOv2/v3', 'Named Pipe IPC, WebSocket, HDBSCAN/KDE, DINOv2/v3'), t('7개 호기(21대 PC) 3개월 현장 운용 · UI 프리징 해소', '7 machines (21 PCs) 3-mo live · UI-freeze zero')],
       ['PatchCore Edge AI', t('ONNX/TensorRT C++17 · Coreset · 비동기 타일 CUDA', 'ONNX/TensorRT C++17, Coreset, async tiled CUDA'), t('MVTec 15종 0.9833 AUROC · bottle 28.43× · 4,000프레임', '15-cat 0.9833 AUROC · bottle 28.43× · 4,000 frames')],
-      ['Micro-Pipette OCR', t('YOLO ROI + Custom CNN + PaddleOCR + TensorRT + 모터 제어', 'YOLO ROI + Custom CNN + PaddleOCR + TensorRT + Motor Control'), t('실시간 영상 인식 300→80 ms (73.3%↓, 3.75×)', 'Video recognition 300→80 ms (73.3%↓, 3.75×)')],
+      ['Micro-Pipette OCR', t('YOLO 크롭 + EfficientNet-B0·PaddleOCR + TensorRT + 폐루프 모터 제어', 'YOLO Crop + EfficientNet-B0/PaddleOCR + TensorRT + Motor Control'), t('정확도 98.7% · 300→80 ms (73.3%↓, 3.75×)', '98.7% accuracy · 300→80 ms (73.3%↓, 3.75×)')],
       ['SEM & VideoOCR', t('CLAHE·Watershed·Feret 계측 / 4-Layer 로컬 ONNX OCR', 'CLAHE/Watershed/Feret / 4-Layer local ONNX OCR'), t('51 xUnit (L1–L5 F1>0.70) / 18 xUnit · Velopack v1.0.0', '51 xUnit (L1–L5 F1>0.70) / 18 xUnit · Velopack v1.0.0')],
       ['LLM & Offline RAG', t('Gemma SFT·DPO / dograc Zero-Data-Egress 로컬 RAG', 'Gemma SFT·DPO / dograc Zero-Data-Egress Offline RAG'), t('2026 금상 (200문항) / 트랩 거절 5/5 (환각 0.0%)', '2026 Gold (200-sample) / 5/5 trap refusal (0.0% halluc.)')],
     ]},
