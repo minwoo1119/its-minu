@@ -65,23 +65,23 @@ const projects = [
     ],
   },
   {
-    title: t('Industrial Vision Software Development & Reliability (시냅스이미징)', 'Industrial Vision Software Development & Reliability (Synapse Imaging)'),
-    meta: t('역할 C++/MFC 검사 SW 기능 개발·데이터 구조 개선·안정화 | 핵심 기술 C++ · MFC · Windows · HALCON · Multithreading', 'Role C++/MFC inspection software, data structures, and reliability | Core C++ · MFC · Windows · HALCON · Multithreading'),
+    title: t('UniversalAVI — C++/MFC 검사 SW · Teaching 불량 수집 연동 (시냅스이미징)', 'UniversalAVI — C++/MFC Inspection SW & Teaching Pipeline (Synapse Imaging)'),
+    meta: t('역할 검사 로직·로그·Teaching(불량 수집/학습 연동) 개발 (2026.07~2026.12) | 핵심 기술 C++ · MFC · HALCON · Multithreading · Vision IPC', 'Role Inspection logic, logging & Teaching pipeline integration (2026.07–2026.12) | Core C++ · MFC · HALCON · Multithreading · Vision IPC'),
     sections: [
       { title: t('1. 배경 및 해결 과제', '1. Background & Problem'), bullets: [
-        t('레거시 C++/MFC 검사 실행 경로에 양품조건 ROI 판정과 Variation 분리 로깅을 추가하면서 기존 로그 소비자와의 하위 호환성을 유지해야 했습니다.', 'New ROI decisions and Variation logging had to be added to a legacy C++/MFC inspection path without breaking existing consumers or decision consistency.'),
-        t('고해상도(5120×5120) 환경에서 결함 후보가 급증할 때 HALCON 특징 추출 지연과 멀티스레드 결과 저장 스레드의 메모리 안정성 이슈를 해결해야 했습니다.', 'High-resolution (5120×5120) candidate bursts required cutting HALCON feature-extraction latency while diagnosing multithreaded persistence memory faults.'),
+        t('카메라 모듈 외관 검사기(UniversalAVI)에서 발생한 불량 후보를 Teaching 서버로 전송해 학습에 활용하고, 학습된 시그니처로 현장 과검(오검)을 안전하게 해제(NG→OK)해야 했습니다.', 'Needed to stream defect candidates from a C++/MFC camera-module inspector (UniversalAVI) to a Teaching server and safely override false rejects (NG→OK) in production.'),
+        t('고해상도 검사 사이클의 택타임(Takt Time)을 보호하면서 재시작 복구·디스크 우선 기록·멀티스레드 안전성·기존 로그 호환성을 모두 만족해야 했습니다.', 'Had to protect inspection tact time while guaranteeing crash recovery, disk-first durability, thread safety, and backward-compatible result logging.'),
       ]},
-      { title: t('2. 주요 수행 내용 및 아키텍처', '2. Implementation & Architecture'), bullets: [
-        t('검사 실행·집계·저장 경계를 추적해 양품조건 ROI 판정과 전용 Variation 필드를 기존 결과 구조와 충돌 없이 통합했습니다.', 'Traced inspection, aggregation, and persistence boundaries to integrate good-condition ROI decisions and dedicated Variation fields.'),
-        t('HALCON 특징 백엔드(FeatureBackendV2, bf87e22)에서 채널 공통 Ring/Boundary Region 공유(share)와 Compose3 기반 sobel_amp 일괄 처리(batch)를 적용해 330개 후보 p50을 41% 단축하고 288개 합성 변형에서 bit-identical 출력을 확인했습니다.', 'Applied channel-common Ring/Boundary region sharing (share) and Compose3 sobel_amp batching (batch) in FeatureBackendV2 (bf87e22), cutting 330-candidate p50 by 41% with bit-identical output across 288 synthetic variants.'),
-        t('ResultLog 저장 워커의 객체 수명주기·할당 경계·스레드 간 데이터 전달 흐름을 추적해 Heap Corruption 원인 분석을 진행 중이며, EfficientAD·PatchCore 적용성도 병행 평가하고 있습니다.', 'Investigating result-persistence heap corruption via object lifetime, allocation-boundary, and thread-handoff tracing while evaluating EfficientAD/PatchCore feasibility.'),
+      { title: t('2. 핵심 설계 및 구현 (Teaching 연동 · HALCON 비동기화 · 안정화)', '2. Architecture & Implementation (Teaching · Async HALCON · Reliability)'), bullets: [
+        t('불변 Capture Outbox & 단계적 해제: 재시작 시 미전송분을 복구하는 파일 기반 Outbox(Blob Crop·Mask·ROI 미리보기·Lot/바코드)와 영속적 ROI 자동 식별(roiUid)을 구축하고, COMPARE → SIMULATE → ENFORCE 단계적 운영 및 해제 전 사전 기록 원칙을 적용했습니다.', 'Crash-Safe Capture Outbox & Staged Enforcement: Built a file-based Outbox (crop, mask, ROI preview, barcode/lot metadata) with restart recovery, persistent roiUid mapping, and COMPARE → SIMULATE → ENFORCE rollout logging decisions before NG overrides.'),
+        t('HALCON 백엔드(Core 2.1 / FeatureSet v3) & 택타임 보호: 채널 공통 Ring/Boundary Region 공유와 Compose3 일괄 처리로 특징 추출 지연을 41% 단축(p50 76.3→44.8 ms)하고, OFF/SIMULATE 계산을 작업 큐 워커로 비동기 분리해 검사 스레드 택타임을 보호했습니다.', 'HALCON Backend & Tact Protection: Integrated Core 2.1 (FeatureSet v3), cut feature latency 41% (p50 76.3→44.8 ms) via Region sharing and Compose3 batching, and offloaded OFF/SIMULATE computation to async worker queues.'),
+        t('양품 조건 ROI · 현장 장애 대응: 양품 조건 ROI·OR 판정·Local Align을 연동하고, Variation 분리 로깅·ResultLog 저장 스레드 수명 정리·스레드별 사이클 상태 분리(PR #34)·마스크 BMP 오버런 및 MEDIA_GEOMETRY_MISMATCH 보정을 완료했습니다.', 'Good-Condition ROI & Hardening: Added good-condition ROI with OR/Local Align integration, separated Variation logging, stabilized ResultLog persistence threads, isolated per-thread cycle state (PR #34), and fixed mask BMP overrun and crop geometry mismatches.'),
       ]},
     ],
-    table: { title: t('3. 현황 요약 및 보안 고지', '3. Status & Disclosure'), headers: [t('구분', 'Area'), t('내용', 'Status')], rows: [
-      [t('구현·검증 완료', 'Implemented'), t('ROI 통합, Variation 분리 로깅, HALCON p50 76.3→44.8 ms (41%), 288 변형 bit-identical', 'ROI integration, separated Variation logging, HALCON p50 76.3→44.8 ms (41%), 288 variants bit-identical')],
-      [t('진행 중', 'In progress'), t('Heap Corruption 원인 분석, EfficientAD·PatchCore 적용성 평가', 'Heap-corruption root-cause analysis and EfficientAD/PatchCore feasibility')],
-      [t('보안 정책', 'Security'), t('내부 소스·API·설비 식별자·원시 생산 데이터 비공개', 'Internal source, APIs, equipment identifiers, and raw production data omitted')],
+    table: { title: t('3. 핵심 설계 요약 및 성과', '3. Engineering Summary & Impact'), headers: [t('영역', 'Area'), t('핵심 설계 및 결과', 'Design & Outcome')], rows: [
+      [t('Teaching 연동', 'Teaching Pipeline'), t('재시작 복구형 Capture Outbox, roiUid 영속화, Vision IPC 시그니처 로드(LOAD_MODEL), 3단계 안전 롤아웃', 'Crash-safe Capture Outbox, persistent roiUid, Vision IPC LOAD_MODEL, 3-stage safe rollout')],
+      [t('HALCON · 택타임 보호', 'HALCON & Tact'), t('Region 공유·Compose3 일괄 처리(p50 76.3→44.8 ms, -41%) 및 작업 큐 워커 비동기 분리', 'Region sharing + Compose3 batching (p50 76.3→44.8 ms, -41%) & async worker offloading')],
+      [t('안정화 · 로깅', 'Stability & Logging'), t('양품 조건 ROI, Variation 분리 로깅, ResultLog 스레드 비정상 종료 및 스레드 경합·BMP 오버런 수정', 'Good-condition ROI, separated Variation logs, ResultLog crash fix, thread isolation & BMP overrun fix')],
     ]},
     figures: [['industrial_vision_mfc.png', t('일반화된 검사 처리 구조와 데이터 경계', 'Generalized inspection flow and data boundaries'), true]],
   },
@@ -264,7 +264,7 @@ const projects = [
     ],
     table: { title: t('2. 주요 프로젝트 및 정량 성과 요약 (Project & Benchmark Summary)', '2. Project & Benchmark Summary'), headers: [t('프로젝트', 'Project'), t('핵심 아키텍처 및 구현', 'Architecture & Implementation'), t('주요 성과', 'Measured Result')], rows: [
       ['AlignmentLab', t('C++20/Qt6 7계열·6모델·12구성·3보정 경로', 'C++20/Qt6 7 families, 6 models, 12 configs'), t('합성 4096² Local Warp p50 5.80 ms', 'Synthetic 4096² Local Warp p50 5.80 ms')],
-      ['Industrial Vision SW', t('C++/MFC ROI·Variation 통합, HALCON share+batch', 'C++/MFC ROI/Variation, HALCON share+batch'), t('330후보 p50 76.3→44.8 ms (41%↓, 288 bit-identical)', '330-cand p50 76.3→44.8 ms (41%↓, 288 bit-identical)')],
+      ['UniversalAVI SW', t('불변 Capture Outbox · 단계적 시그니처 해제 · 비동기 HALCON · ResultLog 안정화', 'Crash-safe Capture Outbox, COMPARE→ENFORCE rollout, async HALCON, ResultLog stability'), t('HALCON 지연 41%↓(76.3→44.8 ms) · 스레드·BMP 장애 해결', 'HALCON -41% (76.3→44.8 ms), thread & BMP crashes fixed')],
       ['Vision Platform', t('Named Pipe IPC · WebSocket · HDBSCAN/KDE · DINOv2/v3', 'Named Pipe IPC, WebSocket, HDBSCAN/KDE, DINOv2/v3'), t('7개 호기(21대 PC) 3개월 현장 운용 · UI 프리징 해소', '7 machines (21 PCs) 3-mo live · UI-freeze zero')],
       ['PatchCore Edge AI', t('ONNX/TensorRT C++17 · Coreset · 비동기 타일 CUDA', 'ONNX/TensorRT C++17, Coreset, async tiled CUDA'), t('MVTec 15종 0.9833 AUROC · bottle 28.43× · 4,000프레임', '15-cat 0.9833 AUROC · bottle 28.43× · 4,000 frames')],
       ['Micro-Pipette OCR', t('YOLO 크롭 + EfficientNet-B0·PaddleOCR + TensorRT + 폐루프 모터 제어', 'YOLO Crop + EfficientNet-B0/PaddleOCR + TensorRT + Motor Control'), t('정확도 98.7% · 300→80 ms (73.3%↓, 3.75×)', '98.7% accuracy · 300→80 ms (73.3%↓, 3.75×)')],

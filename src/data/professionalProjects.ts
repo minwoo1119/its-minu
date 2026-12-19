@@ -370,8 +370,8 @@ export const professionalProjects: ProfessionalProject[] = [
       en: 'C++/MFC Inspection Software Feature Development, Data Structure & Reliability',
     },
     summary: {
-      ko: '산업용 검사 SW의 C++/MFC 실행 경로를 분석해 양품조건 ROI와 Variation 분리 로깅을 구현하고, HALCON 특징 백엔드의 330개 후보 처리 p50을 76.3ms에서 44.8ms로 41% 단축했습니다. 멀티스레드 메모리 오류는 원인 분석 중입니다.',
-      en: 'Traced a legacy C++/MFC inspection pipeline, implemented backward-compatible ROI decisions and separated Variation logging, and reduced HALCON feature-backend p50 for 330 candidates from 76.3ms to 44.8ms (41%). Multithreaded memory diagnostics remain in progress.',
+      ko: 'C++/MFC 검사 SW에서 양품 조건 ROI 검사 기능과 재시작 복구 가능한 Teaching 불량 수집·단계적 시그니처 해제(COMPARE→SIMULATE→ENFORCE) 파이프라인을 설계·구현하고, HALCON 특징 계산 비동기화·최적화(-41%) 및 ResultLog 스레드 안정화를 수행했습니다.',
+      en: 'Designed and implemented good-condition ROI rules, a crash-safe Teaching capture Outbox, and staged signature enforcement (COMPARE→SIMULATE→ENFORCE) in C++/MFC, while optimizing HALCON feature extraction (-41%) via async worker offloading and stabilizing ResultLog threads.',
     },
     eyebrow: {
       ko: 'C++ / MFC · Windows · Machine Vision',
@@ -392,20 +392,20 @@ export const professionalProjects: ProfessionalProject[] = [
     ],
     cardContributions: [
       {
-        ko: '양품조건 ROI 판정 기능: 기존 ROI 판정 및 실행 구조를 분석해 특정 영역 결과를 양품으로 처리하는 특수 ROI 조건을 C++/MFC 검사 로직에 통합',
-        en: 'Good-Condition ROI Logic: Analyzed existing ROI decision flows and integrated a special ROI rule treating specified region results as good in C++/MFC.',
+        ko: 'Teaching 연동 · Capture Outbox: 재시작 복구 가능한 파일 기반 불변 Outbox, ROI 자동 식별(roiUid), COMPARE→SIMULATE→ENFORCE 단계적 해제 및 Vision IPC 시그니처 로드 구현',
+        en: 'Teaching & Capture Outbox: Built a crash-safe file Outbox, persistent ROI identification (roiUid), staged COMPARE→SIMULATE→ENFORCE enforcement, and Vision IPC signature loading',
       },
       {
-        ko: 'Variation 결과 로깅 개선: 검사 결과 데이터 구조에 전용 저장 필드를 추가하고 기존 처리 흐름을 유지하면서 Variation 결과를 구분 기록하도록 수정',
-        en: 'Variation Result Logging: Extended the inspection result data structure with dedicated fields to record Variation outcomes separately without breaking existing flows.',
+        ko: 'HALCON 백엔드 · 택타임 보호: Core 2.1(FeatureSet v3) 어댑터 통합, Region 공유·Compose3 일괄 처리(지연 41%↓) 및 OFF/SIMULATE 계산의 작업 큐 비동기 분리',
+        en: 'HALCON Backend & Tact Protection: Integrated Core 2.1 (FeatureSet v3), cut feature latency 41% via Region sharing & Compose3 batching, and offloaded OFF/SIMULATE work to async queues',
       },
       {
-        ko: '안정화 및 디버깅(진행 중): 검사 결과 저장 스레드 관련 Heap Corruption 및 비정상 종료 문제의 원인을 객체 수명주기와 스레드 경계 중심으로 분석 중',
-        en: 'Reliability & Debugging (In Progress): Investigating heap corruption and abnormal termination in the result-saving thread across object lifetimes and thread boundaries.',
+        ko: '양품 조건 ROI · 로그 안정화: 양품 조건 ROI·OR 판정·Local Align 연동, Variation 분리 로깅(LotResult/ContactPoint/DayLotResult) 및 ResultLog 저장 스레드 비정상 종료 수정',
+        en: 'Good-Condition ROI & Log Stability: Implemented good-condition ROI with OR/Local Align integration, separated Variation logging, and fixed ResultLog persistence thread crashes',
       },
       {
-        ko: '이상 탐지 적용성 연구(진행 중): 기존 통계적 이상 검사 구조를 분석하고 EfficientAD·PatchCore 기반 특징 추출 및 이상 점수 계산의 적용 가능성 검토 중',
-        en: 'Anomaly Detection Feasibility (In Progress): Reviewing existing statistical inspection flows and comparing EfficientAD and PatchCore feature extraction and scoring.',
+        ko: '현장 장애 대응: 스레드별 사이클 상태 분리(PR #34), 마스크 BMP 버퍼 오버런 및 MEDIA_GEOMETRY_MISMATCH Crop 경계 보정',
+        en: 'Production Hardening: Isolated per-thread cycle state (PR #34), fixed mask BMP buffer overruns, and resolved MEDIA_GEOMETRY_MISMATCH crop-window rejections',
       },
     ],
     overview: {

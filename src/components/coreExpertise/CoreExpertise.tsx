@@ -10,8 +10,8 @@ const expertise = [
   {
     title: { ko: 'Real-Time C++ Inspection SW', en: 'Real-Time C++ Inspection Software' },
     description: {
-      ko: 'C++/MFC 검사 경로에 ROI 판정·Variation 분리 로깅과 Windows IPC·DLL을 연동하고, HALCON 특징 백엔드 330개 후보 p50을 76.3ms에서 44.8ms로 단축했습니다.',
-      en: 'Extended a C++/MFC inspection pipeline with ROI decisions, separated Variation logging, Windows IPC, and DLL integration while cutting 330-candidate HALCON feature p50 from 76.3ms to 44.8ms.',
+      ko: 'C++/MFC 검사 SW에 재시작 복구 가능한 Capture Outbox·단계적 시그니처 해제(COMPARE→ENFORCE)·양품 조건 ROI를 구축하고, HALCON 특징 백엔드 최적화(-41%) 및 작업 큐 비동기 분리로 검사 택타임을 보호했습니다.',
+      en: 'Built crash-safe Capture Outbox, staged signature enforcement (COMPARE→ENFORCE), and good-condition ROI in C++/MFC, while optimizing HALCON feature extraction (-41%) and offloading non-critical work to async queues.',
     },
     tools: ['C++', 'MFC', 'Windows', 'Named Pipe IPC', 'DLL'],
   },

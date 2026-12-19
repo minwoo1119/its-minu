@@ -774,8 +774,8 @@ export const tracksData: Record<TrackId, TrackData> = {
             en: 'Real-Time Inspection Software & C++',
           },
           description: {
-            ko: '기존 C++/MFC 검사 실행 경로를 추적해 ROI 판정과 Variation 분리 로깅을 구현하고, HALCON 특징 백엔드 330개 후보 처리 p50을 76.3ms에서 44.8ms로 41% 단축(288개 합성 변형 bit-identical 검증)했습니다.',
-            en: 'Extended ROI decisions and separated Variation logging in a legacy C++/MFC inspection pipeline, and cut HALCON feature-backend p50 for 330 candidates from 76.3 ms to 44.8 ms (41%) with bit-identical output across 288 synthetic variants.',
+            ko: 'C++/MFC 검사 SW에서 재시작 복구 가능한 Capture Outbox, 단계적 시그니처 해제(COMPARE→SIMULATE→ENFORCE), 양품 조건 ROI 및 ResultLog 스레드 안정화를 구현하고, HALCON 특징 백엔드 최적화(-41%)와 비동기 큐 분리로 검사 택타임을 보호했습니다.',
+            en: 'Built a crash-safe Capture Outbox, staged signature enforcement (COMPARE→SIMULATE→ENFORCE), good-condition ROI, and ResultLog thread stabilization in C++/MFC, plus HALCON feature optimization (-41%) with async worker offloading.',
           },
         },
         {

@@ -68,8 +68,8 @@ export const experienceData: ExperienceItem[] = [
         en: 'Architected AlignmentLab with seven algorithm families, six models, 12 configurations, and three correction paths; measured 5.80ms median Local Warp on a synthetic 4096² frame with a 500×400 ROI.',
       },
       {
-        ko: 'C++/MFC 검사 SW: 기존 ROI 판정·실행 경로를 추적해 양품조건 ROI와 Variation 분리 로깅을 구현하고, HALCON 특징 백엔드의 330개 후보 처리 p50을 76.3ms에서 44.8ms로 41% 단축',
-        en: 'C++/MFC Inspection SW: Added backward-compatible good-condition ROI decisions and separated Variation logging, then cut HALCON feature-backend p50 for 330 candidates from 76.3ms to 44.8ms (41%).',
+        ko: 'C++/MFC 검사 SW: 파일 기반 불변 Capture Outbox, 단계적 시그니처 해제(COMPARE→SIMULATE→ENFORCE), 양품 조건 ROI·Variation 분리 로깅을 구현하고 HALCON 특징 계산 최적화(-41%)와 비동기 큐 분리로 검사 택타임을 보호',
+        en: 'C++/MFC Inspection SW: Engineered a crash-safe Capture Outbox, staged signature enforcement (COMPARE→SIMULATE→ENFORCE), good-condition ROI/Variation logging, and HALCON optimization (-41%) with async worker offloading',
       },
       {
         ko: 'Vision Platform: WebSocket·Named Pipe IPC, 원자적 모델 배포와 로그 I/O 격리를 구현해 7개 호기·21대 PC에서 3개월간 현장 운용',

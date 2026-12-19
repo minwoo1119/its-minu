@@ -15,8 +15,8 @@ const OUTCOME_BY_ID: Record<number, { ko: string; en: string }> = {
     en: '7 algorithm families · 6 transformation models · 12 registration configurations · synthetic 4096²/500×400 ROI Local Warp p50 5.80ms',
   },
   31: {
-    ko: 'ROI 판정·Variation 분리 로깅 구현 · 330개 후보 p50 76.3→44.8ms(-41%) · Heap Corruption 분석 진행 중',
-    en: 'ROI decisions and separated Variation logging · 330-candidate p50 76.3→44.8ms (-41%) · heap-corruption analysis in progress',
+    ko: '불변 Capture Outbox · 단계적 시그니처 해제(COMPARE→ENFORCE) · 비동기 HALCON 백엔드(-41%) · ResultLog 안정화',
+    en: 'Crash-safe Capture Outbox · Staged signature enforcement (COMPARE→ENFORCE) · Async HALCON backend (-41%) · ResultLog stability',
   },
   30: {
     ko: 'Monitoring·Teaching·Engineering 연동 및 원자적 모델 배포 · 7개 호기·21대 PC, 현장 3개월 운용',

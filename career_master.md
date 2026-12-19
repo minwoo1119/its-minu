@@ -100,9 +100,9 @@ Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, 
 
 - C++20·Qt6 기반 영상 정합 연구 워크벤치에서 7개 알고리즘 계열, 6개 기하 변환 모델, 12개 정합 구성과 ROI 좌표·국소·전체 보정 3개 경로를 통합했습니다.
 - 등록과 보정을 분리한 Qt 비종속 보정 코어를 설계하고, 합성 4096×4096 float 영상의 500×400 ROI 조건에서 Local Warp p50 5.80 ms를 기록했습니다(워밍업 5회·측정 30회, registration·GUI·I/O 제외). 동일 조건의 자체 scalar Full Warp p50 1,041 ms 대비 약 179배 짧았지만, 이는 생산 Tact Time 개선 수치가 아닙니다.
-- 기존 C++/MFC 검사 실행 경로를 추적해 양품조건 ROI를 통합하고 Variation 결과 전용 필드를 추가함으로써 기존 호환성을 유지한 분리 로깅을 구현했습니다.
-- HALCON 특징 추출 백엔드에서 330개 결함 후보 처리 p50을 76.3 ms에서 44.8 ms로 41% 단축하고, 288개 합성 변형 케이스에서 기존 백엔드·독립 Oracle 대비 bit-identical 출력을 확인했습니다. 이 수치는 Universal AVI 감사 문서의 `bf87e22` 기준입니다.
-- 결과 저장 스레드에서 관찰된 Heap Corruption과 비정상 종료를 대상으로 객체 수명주기, 메모리 할당·해제 경계, 스레드 간 데이터 전달 흐름을 분석하고 있습니다. 해결 상태를 과장하지 않고 “원인 분석 진행 중”으로 표기합니다.
+- 카메라 모듈 외관 검사 SW(UniversalAVI)에서 양품 조건 ROI 검사, 재시작 복구 가능한 파일 기반 불변 Capture Outbox, 단계적 시그니처 해제(COMPARE→SIMULATE→ENFORCE) 및 Vision IPC 시그니처 로드(LOAD_MODEL)를 구현했습니다.
+- Teaching Core 2.1(FeatureSet v3) 어댑터 전환 및 HALCON 백엔드 최적화(Region 공유·Compose3 일괄 처리)로 특징 추출 지연을 41% 단축(p50 76.3→44.8 ms)하고, OFF/SIMULATE 계산을 작업 큐 워커로 비동기 분리해 검사 택타임을 보호했습니다.
+- Variation 분리 로깅, ResultLog 저장 스레드 수명·예외 처리 개선, 스레드별 사이클 상태 분리(PR #34), 마스크 BMP 버퍼 오버런 및 MEDIA_GEOMETRY_MISMATCH Crop 보정을 수행했습니다.
 - WebSocket·Windows Named Pipe IPC, 모델 무결성 검증, 원자적 교체, 장애 복구 및 대용량 스트리밍을 구현하고 로그 I/O를 별도 스레드로 분리해 설비 Client UI 프리징을 해결했습니다. 현재 7개 검사 호기, 총 21대 PC가 연결되어 3개월째 현장 설비에서 운용 중입니다.
 - C# 기반 HDBSCAN·Gaussian KDE 결함 분포 분석, 핫스팟 시각화, ROI Workbench와 검사 SW DLL 연동을 구현했습니다. 분석 데이터 규모와 검증 지표는 `[수치 입력 필요]`입니다.
 - DINOv2·DINOv3·CNN Encoder 관리, 임베딩 생성, GOOD/NG 분류 Head 학습·평가, PCA·유사 이미지 검색 및 Experiment Lab을 운영용 임베딩 레시피까지 연결했습니다. Experiment Lab의 현장 데이터 기반 정량 비교는 진행 중이며 아직 성능 수치를 공개하지 않습니다.
@@ -111,9 +111,9 @@ Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, 
 
 - Architected a C++20/Qt6 image-registration research workbench integrating seven algorithm families, six geometric transformation models, 12 registration configurations, and three correction paths: ROI-coordinate, local-warp, and full-warp correction.
 - Decoupled registration from a Qt-independent correction core and recorded 5.80 ms median Local Warp on a synthetic 4096×4096 float frame with a 500×400 ROI (5 warm-ups, 30 measured runs; registration, GUI, and I/O excluded). This was approximately 179× shorter than the custom scalar Full Warp median of 1,041 ms under the same condition, not a production tact-time claim.
-- Traced a legacy C++/MFC inspection pipeline, integrated good-condition ROI rules, and added dedicated Variation fields for backward-compatible result logging.
-- Optimized a HALCON feature-extraction backend for 330 defect candidates, reducing p50 processing time from 76.3 ms to 44.8 ms (41%) while preserving bit-identical output across 288 synthetic variants, as recorded in the Universal AVI audit at `bf87e22`.
-- Investigating heap corruption and abnormal termination in a result-persistence thread by tracing object lifetimes, allocation boundaries, and inter-thread data handoffs; this work remains in progress.
+- Built good-condition ROI inspection, a crash-safe file-based Capture Outbox, staged signature enforcement (COMPARE → SIMULATE → ENFORCE), and Vision IPC signature loading (LOAD_MODEL) in UniversalAVI (C++/MFC).
+- Integrated Teaching Core 2.1 (FeatureSet v3), cut HALCON feature latency by 41% (p50 76.3 → 44.8 ms) via Region sharing and Compose3 batching, and offloaded OFF/SIMULATE work to async worker queues to protect inspection tact time.
+- Added separated Variation logging, stabilized ResultLog persistence threads, isolated per-thread cycle state (PR #34), and resolved mask BMP buffer overruns and MEDIA_GEOMETRY_MISMATCH crop rejections.
 - Implemented WebSocket and Windows Named Pipe IPC, integrity-checked atomic model replacement, crash recovery, and large-file streaming; eliminated equipment-client UI freezes by isolating log I/O. The platform currently connects seven inspection machines and 21 PCs and has operated on production equipment for three months.
 - Built C# HDBSCAN/Gaussian KDE defect-distribution analytics, hotspot visualization, an ROI Workbench, and inspection-software DLL integration; dataset scale and validation metrics: `[수치 입력 필요]`.
 - Connected DINOv2/DINOv3/CNN encoder management, embedding generation, GOOD/NG head training and evaluation, PCA/similarity search, and Experiment Lab runs to operational embedding recipes; field-data performance evaluation remains in progress and no quantitative result is claimed yet.
@@ -190,9 +190,7 @@ Edge AI engineer connecting vision-model development to ONNX/TensorRT runtimes, 
 
 #### Result
 
-- Implemented backward-compatible ROI decision and separated Variation logging.
-- Reduced HALCON feature-backend p50 from 76.3 ms to 44.8 ms for 330 candidates (41%) and confirmed bit-identical results across 288 synthetic variants in the audited `bf87e22` implementation.
-- Heap-corruption root cause and anomaly-detection deployment decision: in progress.
+- Implemented crash-safe Capture Outbox, staged COMPARE→SIMULATE→ENFORCE signature rollout, good-condition ROI/Variation logging, ResultLog thread stabilization, and HALCON feature-backend optimization (-41%, p50 76.3→44.8 ms) with async worker offloading in UniversalAVI.
 
 ### 6.3 Industrial Vision Intelligence Platform
 
